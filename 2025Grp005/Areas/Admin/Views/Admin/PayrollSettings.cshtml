@@ -1,0 +1,374 @@
+@model List<_2025Grp005.Models.PayrollSettingsViewModel>
+@{
+    ViewBag.Title = "Payroll Settings";
+    var staffWithoutSettings = ViewBag.StaffWithoutSettings as List<_2025Grp005.Models.PayrollSettingsViewModel>;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-cog"></i> Payroll Settings
+                    <small>Configure daily rates, bonuses and deductions for staff</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("PayrollDashboard")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="@Url.Action("ProcessPayroll")" class="btn btn-success">
+                        <i class="fa fa-calculator"></i> Process Payroll
+                    </a>
+                </div>
+            </div>
+
+            <!-- Current Staff Settings -->
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-users"></i> Current Staff Payroll Settings
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Staff Member</th>
+                                        <th>Daily Rate</th>
+                                        <th>Monthly Gross</th>
+                                        <th>PAYE</th>
+                                        <th>UIF</th>
+                                        <th>Other Deductions</th>
+                                        <th>Net Salary</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var setting in Model)
+                                    {
+                                        <tr>
+                                            <td>@setting.StaffName</td>
+                                            <td class="text-right">R @setting.DailyRate.ToString("N2")</td>
+                                            <td class="text-right">R @setting.MonthlyGrossSalary.ToString("N2")</td>
+                                            <td class="text-right">
+                                                <span class="text-danger">-R @setting.PAYE.ToString("N2")</span>
+                                            </td>
+                                            <td class="text-right">
+                                                <span class="text-danger">-R @setting.UIF.ToString("N2")</span>
+                                            </td>
+                                            <td class="text-right">
+                                                @if (setting.DeductionAmount > 0)
+                                                {
+                                                    <span class="text-danger">-R @setting.DeductionAmount.ToString("N2")</span>
+                                                    if (!string.IsNullOrEmpty(setting.DeductionDescription))
+                                                    {
+                                                        <br /><small class="text-muted">@setting.DeductionDescription</small>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">None</span>
+                                                }
+                                            </td>
+                                            <td class="text-right">
+                                                <strong>R @setting.NetSalary.ToString("N2")</strong>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-xs btn-primary" onclick="editPayrollSettings(@setting.UserId, '@setting.StaffName', @setting.DailyRate, @setting.BonusAmount, @setting.DeductionAmount, '@setting.BonusDescription', '@setting.DeductionDescription')">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                                <button type="button" class="btn btn-xs btn-info" onclick="viewPayrollBreakdown(@setting.UserId, '@setting.StaffName')">
+                                                    <i class="fa fa-eye"></i> Details
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fa fa-info-circle"></i> No payroll settings configured yet.
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Staff Without Settings -->
+            @if (staffWithoutSettings != null && staffWithoutSettings.Any())
+            {
+                <div class="panel panel-warning">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-exclamation-triangle"></i> Staff Without Payroll Settings
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Staff Member</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var staff in staffWithoutSettings)
+                                    {
+                                        <tr>
+                                                                                         <td>@staff.StaffName</td>
+                                             <td>
+                                                <button type="button" class="btn btn-xs btn-success" onclick="editPayrollSettings(@staff.UserId, '@staff.StaffName', 500.00, 0, 0, '', '')">
+                                                    <i class="fa fa-plus"></i> Set Up Payroll
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            <!-- Tax Information Panel -->
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-info-circle"></i> Tax Deduction Information
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>PAYE (Pay As You Earn)</h4>
+                            <p>PAYE is automatically calculated based on the following simplified tax brackets:</p>
+                            <ul>
+                                <li>R0 - R7,000: 0%</li>
+                                <li>R7,001 - R15,000: 18%</li>
+                                <li>R15,001 - R25,000: R2,700 + 26% of amount above R15,000</li>
+                                <li>R25,001 - R35,000: R5,300 + 31% of amount above R25,000</li>
+                                <li>Above R35,000: R8,400 + 36% of amount above R35,000</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>UIF (Unemployment Insurance Fund)</h4>
+                            <p>UIF is calculated at 1% of gross monthly salary, up to a maximum ceiling of R17,712.00.</p>
+                            <hr>
+                            <h4>Salary Calculation</h4>
+                            <p><strong>Important:</strong> While monthly gross salary is calculated as daily rate × 30 days for tax bracket purposes, actual payment is based on the number of days worked in the period.</p>
+                            <p>Final Net salary = (Daily Rate × Days Worked) + Bonuses - (PAYE + UIF + Other Deductions)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Payroll Settings Modal -->
+<div class="modal fade" id="editPayrollModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            @using (Html.BeginForm("UpdatePayrollSettings", "Admin", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">
+                        <i class="fa fa-edit"></i> Edit Payroll Settings
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editUserId" name="userId" />
+                    
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Staff Member:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static" id="editStaffName"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Daily Rate (R):</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" id="editDailyRate" name="dailyRate" min="0" step="0.01" required />
+                            <p class="help-block">Monthly gross will be calculated as daily rate × 30 days</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Bonus Amount (R):</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" id="editBonusAmount" name="bonusAmount" min="0" step="0.01" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Bonus Description:</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="editBonusDescription" name="bonusDescription" placeholder="e.g., Performance bonus, overtime pay" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Deduction Amount (R):</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" id="editDeductionAmount" name="deductionAmount" min="0" step="0.01" />
+                            <p class="help-block">Additional deductions beyond PAYE and UIF</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Deduction Description:</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="editDeductionDescription" name="deductionDescription" placeholder="e.g., Uniform cost, insurance" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Save Settings
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Payroll Breakdown Modal -->
+<div class="modal fade" id="payrollBreakdownModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">
+                    <i class="fa fa-calculator"></i> Payroll Breakdown
+                    <small id="breakdownStaffName"></small>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr class="active">
+                                <th colspan="2">Monthly Salary Calculation</th>
+                            </tr>
+                            <tr>
+                                <td>Daily Rate</td>
+                                <td class="text-right">R <span id="breakdownDailyRate">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Days in Month</td>
+                                <td class="text-right">30</td>
+                            </tr>
+                            <tr class="info">
+                                <th>Gross Monthly Salary</th>
+                                <th class="text-right">R <span id="breakdownGrossSalary">0.00</span></th>
+                            </tr>
+                            <tr>
+                                <td>Bonus Amount</td>
+                                <td class="text-right">+ R <span id="breakdownBonus">0.00</span></td>
+                            </tr>
+                            <tr class="danger">
+                                <td>PAYE Tax</td>
+                                <td class="text-right">- R <span id="breakdownPAYE">0.00</span></td>
+                            </tr>
+                            <tr class="danger">
+                                <td>UIF Contribution</td>
+                                <td class="text-right">- R <span id="breakdownUIF">0.00</span></td>
+                            </tr>
+                            <tr class="danger">
+                                <td>Other Deductions</td>
+                                <td class="text-right">- R <span id="breakdownDeductions">0.00</span></td>
+                            </tr>
+                            <tr class="success">
+                                <th>Net Salary (Take Home)</th>
+                                <th class="text-right">R <span id="breakdownNetSalary">0.00</span></th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function editPayrollSettings(userId, staffName, dailyRate, bonusAmount, deductionAmount, bonusDescription, deductionDescription) {
+    $('#editUserId').val(userId);
+    $('#editStaffName').text(staffName);
+    $('#editDailyRate').val(dailyRate);
+    $('#editBonusAmount').val(bonusAmount);
+    $('#editDeductionAmount').val(deductionAmount);
+    $('#editBonusDescription').val(bonusDescription);
+    $('#editDeductionDescription').val(deductionDescription);
+    $('#editPayrollModal').modal('show');
+}
+
+function viewPayrollBreakdown(userId, staffName) {
+    // Find the staff member in the model data
+    var staffRow = $('tr').filter(function() {
+        return $(this).find('button[onclick*="' + userId + '"]').length > 0;
+    });
+    
+    if (staffRow.length > 0) {
+        var dailyRate = parseFloat($(staffRow).find('td:eq(1)').text().replace('R ', '').replace(',', ''));
+        var grossSalary = dailyRate * 30;
+        var paye = parseFloat($(staffRow).find('td:eq(3)').text().replace('-R ', '').replace(',', ''));
+        var uif = parseFloat($(staffRow).find('td:eq(4)').text().replace('-R ', '').replace(',', ''));
+        
+        var deductions = 0;
+        var deductionText = $(staffRow).find('td:eq(5)').text();
+        if (deductionText.indexOf('None') === -1) {
+            deductions = parseFloat(deductionText.replace('-R ', '').replace(',', ''));
+        }
+        
+        var netSalary = parseFloat($(staffRow).find('td:eq(6)').text().replace('R ', '').replace(',', ''));
+        var bonus = grossSalary + deductions + uif + paye - netSalary;
+        
+        $('#breakdownStaffName').text(staffName);
+        $('#breakdownDailyRate').text(dailyRate.toFixed(2));
+        $('#breakdownGrossSalary').text(grossSalary.toFixed(2));
+        $('#breakdownBonus').text(bonus.toFixed(2));
+        $('#breakdownPAYE').text(paye.toFixed(2));
+        $('#breakdownUIF').text(uif.toFixed(2));
+        $('#breakdownDeductions').text(deductions.toFixed(2));
+        $('#breakdownNetSalary').text(netSalary.toFixed(2));
+        
+        $('#payrollBreakdownModal').modal('show');
+    }
+}
+</script>

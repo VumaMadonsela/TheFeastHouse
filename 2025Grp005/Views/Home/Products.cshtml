@@ -1,0 +1,46 @@
+﻿@model IEnumerable<_2025Grp005.Models.Product>
+
+@{
+    ViewBag.Title = "Products";
+}
+
+
+<section class="portfolio on-portfolio padd-50 wow animate fadeInUp" style="margin-top:0;">
+    <div class="container">
+        <div class="col-sm-12 text-center">
+            <div id="projects-filter">
+
+            </div>
+        </div>
+        <div class="row" id="portfolio-grid">
+
+            <div class="col-lg-9">
+                @foreach (var item in Model)
+                {
+                    <a href="/home/productdetails?id=@item.Id">
+                        <div class="item col-md-4 col-sm-6 col-xs-12 Vegetarian shop text-center">
+                            <figure>
+                                <img alt="1-image" src="/images/uploads/products/@item.Id/@item.Image" style="height:200px" class="img-responsive">
+                                <div class="new-label btn-bg">New</div>
+                            </figure>
+                            <h2 class="menu-2-b">@item.Name</h2>
+                            <p class="menu-2-p" style="margin-top:0px;">Category : @item.Category.Name.ToUpper()</p>
+                            <div class="divider"></div>
+                            <div class="shop-hover">
+                                <span class="menu-2-span content-subhead">R @item.Price</span>
+                                <hr />
+                                <a href="/home/productdetails?id=@item.Id" class="btn btn-warning">Details</a>
+                                <a href="/home/addtocart?productId=@item.Id" class="btn btn-warning">Add to Cart</a>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+            <div class="col-lg-2">
+                @Html.Action("Categories","Home")
+            </div>
+            
+
+        </div>
+    </div>
+</section>

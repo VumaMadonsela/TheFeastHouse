@@ -1,0 +1,89 @@
+@model _2025Grp005.Models.PerformanceReviewEditViewModel
+@{
+    ViewBag.Title = "Review Performance";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="page-header">
+                <h2><i class="fa fa-check-circle"></i> Review Performance</h2>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @using (Html.BeginForm("EditPerformanceReview", "Admin", FormMethod.Post, new { area = "Admin", @class = "form-horizontal" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+                @Html.HiddenFor(m => m.UserId)
+                @Html.HiddenFor(m => m.PeriodStart)
+                @Html.HiddenFor(m => m.PeriodEnd)
+
+                <div class="form-group">
+                    <label class="control-label col-md-3">Staff Member</label>
+                    <div class="col-md-9">
+                        <p class="form-control-static">@Model.StaffName (@Model.Role)</p>
+                        <p class="form-control-static">Period: @Model.PeriodStart.ToString("dd MMM yyyy") - @Model.PeriodEnd.ToString("dd MMM yyyy")</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AdminRatingOverall, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <div class="btn-group" data-toggle="buttons">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                var active = Model.AdminRatingOverall.HasValue && Model.AdminRatingOverall.Value == i ? "active" : "";
+                                <label class="btn btn-default @active" onclick="document.getElementById('AdminRatingOverall').value='@i'">
+                                    <input type="radio" autocomplete="off"> @i
+                                </label>
+                            }
+                        </div>
+                        @Html.TextBoxFor(m => m.AdminRatingOverall, new { @class = "form-control", type = "number", min = "1", max = "5", id = "AdminRatingOverall", style = "width:100px; margin-top:8px;" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AdminFeedback, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextAreaFor(m => m.AdminFeedback, new { @class = "form-control", rows = "5", placeholder = "Provide detailed feedback" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.Label("Status", new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(m => m.Status, new SelectList(new[] { "In Progress", "Review Complete" }, Model.Status), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-3 col-md-9">
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+                        <button type="submit" name="complete" value="1" formaction="@Url.Action("EditPerformanceReview", "Admin", new { area = "Admin" })" formmethod="post" class="btn btn-success"><i class="fa fa-flag-checkered"></i> Mark Complete</button>
+                        <a href="@Url.Action("PerformanceReviews")" class="btn btn-default">Back</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-info">
+                <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-bar-chart"></i> Metrics Snapshot</h3></div>
+                <div class="panel-body">
+                    <p class="text-muted">Use the Performance Reviews list to see metrics; this page focuses on rating and feedback.</p>
+                    <p>Status: <span class="label @(Model.Status == "Review Complete" ? "label-success" : "label-warning")">@Model.Status</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

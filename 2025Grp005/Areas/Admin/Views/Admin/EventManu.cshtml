@@ -1,0 +1,47 @@
+﻿@model IEnumerable<_2025Grp005.Models.EventMenu>
+
+@{
+    Layout = null;
+}
+
+<p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Item name
+        </th>
+        <th>
+            Item quantity
+        </th>
+        <th>
+
+        </th>
+        <th>
+            More info
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @item.Product.Name
+            </td>
+            <td>
+                @item.Qty
+            </td>
+            <th>
+                <img src="/images/uploads/products/@item.ProductId/@item.Product.Image" style="height:30px" />
+            </th>
+            <th>
+                @item.Moreinfo
+            </th>
+            <td>
+                <a href="/admin/admin/Eventmenuinfo?evid=@item.EventId&id=@item.Id" title="View item info (Custom  and ingredients)" class="btn btn-success btn-sm">ℹ️</a>
+            </td>
+        </tr>
+    }
+
+</table>

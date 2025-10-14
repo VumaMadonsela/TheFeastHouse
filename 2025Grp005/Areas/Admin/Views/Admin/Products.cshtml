@@ -1,0 +1,43 @@
+﻿@model IEnumerable<_2025Grp005.Models.Product>
+
+@{
+    ViewBag.Title = "Products";
+}
+<a href="/admin/admin/addproduct" class="btn btn-warning">Add products or Items</a>
+
+
+
+
+
+
+<section class="portfolio on-portfolio padd-50 wow animate fadeInUp" style="margin-top:0;">
+    <div class="container">
+        <div class="col-sm-12 text-center">
+            <div id="projects-filter">
+                
+            </div>
+        </div>
+        <div class="row" id="portfolio-grid">
+
+            @foreach (var item in Model)
+            {
+                <a href="/admin/admin/productdetails?id=@item.Id">
+                    <div class="item col-md-4 col-sm-6 col-xs-12 Vegetarian shop text-center">
+                        <figure>
+                            <img alt="1-image" src="/images/uploads/products/@item.Id/@item.Image" class="img-responsive">
+                            <div class="new-label btn-bg">New</div>
+                        </figure>
+                        <h2 class="menu-2-b">@item.Name</h2>
+                        <p class="menu-2-p" style="margin-top:0px;">Category : @item.Category.Name.ToUpper()</p>
+                        <div class="divider"></div>
+                        <div class="shop-hover">
+                            <span class="menu-2-span content-subhead">R @item.Price</span>
+                            <div class="shop-a content-subhead btn-bor">Details</div>
+                        </div>
+                    </div>
+                </a>
+            }
+
+        </div>
+        </div>
+</section>

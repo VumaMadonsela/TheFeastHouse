@@ -1,0 +1,107 @@
+﻿@model _2025Grp005.Models.Servicerating
+
+@{
+    ViewBag.Title = "Rate service";
+}
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Rate Our Service</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f2f2f2;
+            }
+
+            .rating-container {
+                text-align: center;
+                margin: 50px;
+            }
+
+            .rating-stars {
+                font-size: 30px;
+            }
+
+                .rating-stars input[type="radio"] {
+                    display: none;
+                }
+
+                .rating-stars label {
+                    cursor: pointer;
+                    padding: 5px;
+                    color: #ccc;
+                    display: inline-block; /* Display stars horizontally */
+                }
+
+                    .rating-stars label:hover,
+                    .rating-stars input[type="radio"]:checked ~ label {
+                        color: #f39c12;
+                    }
+
+            .comment-input {
+                width: 80%;
+                padding: 10px;
+                margin: 20px 0;
+                height: 100px; /* Adjust the height as needed */
+            }
+
+            .rating-result {
+                font-size: 24px;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="rating-container">
+            <div align="center">
+                <label>Select service to rate</label>
+
+                <select name="Servicename" style="width:60%" class="form-control">
+                    <option>Delivery service</option>
+                    <option>Waitor services</option>
+                    <option>Customer care services</option>
+                </select>
+            </div>
+
+
+            <h1>Rate Our Service</h1>
+            <div class="rating-stars" style="direction: rtl;">
+                <input type="radio" id="star5" name="Rating" value="5">
+                <label for="star5">&#9733;</label>
+                <input type="radio" id="star4" name="Rating" value="4">
+                <label for="star4">&#9733;</label>
+                <input type="radio" id="star3" name="Rating" value="3">
+                <label for="star3">&#9733;</label>
+                <input type="radio" id="star2" name="Rating" value="2">
+                <label for="star2">&#9733;</label>
+                <input type="radio" id="star1" name="Rating" value="1">
+                <label for="star1">&#9733;</label>
+            </div>
+            <textarea style="height:250px" name="Comment" class="comment-input"></textarea>
+
+            <br />
+            <input type="submit" class="btn btn-warning" value="Submit feedback or rating" />
+        </div>
+
+        <script>
+        // JavaScript to update the rating display
+        const ratingContainer = document.querySelector('.rating-container');
+        const rating = document.getElementById('rating');
+        const stars = document.querySelectorAll('input[type="radio"]');
+
+        stars.forEach(star => {
+            star.addEventListener('change', () => {
+                rating.innerHTML = star.value;
+            });
+        });
+        </script>
+    </body>
+</html>
+
+}

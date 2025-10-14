@@ -1,0 +1,42 @@
+﻿@model IEnumerable<_2025Grp005.Models.EventMenu>
+
+@{
+    Layout = null; 
+}
+
+<h2>Event Menus</h2>
+
+<p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Item name
+        </th>
+        <th>
+            Item quantity
+        </th>
+        <th></th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.Product.Name
+        </td>
+        <td>
+            @item.Qty
+        </td>
+        <th>
+            <img src="/images/uploads/products/@item.ProductId/@item.Product.Image" style="height:30px" />
+        </th>
+        <td>
+           @*<a href="" class="btn btn-success btn-sm">➕</a>
+           <a href="" class="btn btn-danger btn-sm">➖</a>*@
+           <a href="/Resturant/Addmenuinfo?id=@item.Id&@Request.QueryString" title="Adjust Menu item Quntity and Item Special Requests" class="btn btn-success btn-sm">Add more info</a>
+        </td>
+    </tr>
+}
+
+</table>

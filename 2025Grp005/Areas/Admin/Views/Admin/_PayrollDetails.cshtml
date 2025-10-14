@@ -1,0 +1,164 @@
+@model _2025Grp005.Models.Payroll
+
+<div class="row">
+    <div class="col-md-6">
+        <h5><i class="fa fa-user"></i> Staff Information</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Name:</dt>
+            <dd class="col-sm-8">@(Model.Staff?.Fullname ?? "Unknown")</dd>
+            
+            <dt class="col-sm-4">Role:</dt>
+            <dd class="col-sm-8">@(Model.Staff?.Type == "W" ? "Waiter" : Model.Staff?.Type == "D" ? "Driver" : "Unknown")</dd>
+            
+            <dt class="col-sm-4">Email:</dt>
+            <dd class="col-sm-8">@(Model.Staff?.Email ?? "Unknown")</dd>
+        </dl>
+    </div>
+    
+    <div class="col-md-6">
+        <h5><i class="fa fa-calendar"></i> Payroll Period</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Period:</dt>
+            <dd class="col-sm-8">
+                @Model.PeriodStart.ToString("dd MMM yyyy") to @Model.PeriodEnd.ToString("dd MMM yyyy")
+            </dd>
+            
+            <dt class="col-sm-4">Days Worked:</dt>
+            <dd class="col-sm-8">
+                <span class="badge badge-info">@Model.DaysWorked days</span>
+            </dd>
+            
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+                @{
+                    var statusClass = Model.Status == "Paid" ? "success" : 
+                                   Model.Status == "Approved" ? "warning" : "secondary";
+                }
+                <span class="badge badge-@statusClass">@Model.Status</span>
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-12">
+        <h5><i class="fa fa-calculator"></i> Salary Breakdown</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td><strong>Daily Rate:</strong></td>
+                        <td class="text-right">R @Model.DailyRate.ToString("N2")</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Base Salary (@Model.DaysWorked days):</strong></td>
+                        <td class="text-right">R @Model.BaseSalary.ToString("N2")</td>
+                    </tr>
+                    @if (Model.BonusAmount > 0)
+                    {
+                        <tr class="table-success">
+                            <td><strong>Bonus:</strong></td>
+                            <td class="text-right text-success">+R @Model.BonusAmount.ToString("N2")</td>
+                        </tr>
+                    }
+                    @if (Model.DeductionAmount > 0)
+                    {
+                        <tr class="table-danger">
+                            <td><strong>Deductions:</strong></td>
+                            <td class="text-right text-danger">-R @Model.DeductionAmount.ToString("N2")</td>
+                        </tr>
+                    }
+                    <tr class="table-primary">
+                        <td><strong>Net Salary:</strong></td>
+                        <td class="text-right"><strong>R @Model.NetSalary.ToString("N2")</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if (Model.PayrollItems != null && Model.PayrollItems.Any())
+{
+    <hr />
+    
+    <div class="row">
+        <div class="col-md-12">
+            <h5><i class="fa fa-list"></i> Payroll Items</h5>
+            <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th class="text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PayrollItems.OrderBy(i => i.WorkDate))
+                        {
+                            <tr>
+                                <td>@item.WorkDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <span class="badge badge-@(item.ItemType == "Work" ? "info" : "warning")">
+                                        @item.ItemType
+                                    </span>
+                                </td>
+                                <td>@item.Description</td>
+                                <td class="text-right">R @item.Amount.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <h5><i class="fa fa-info-circle"></i> Additional Information</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Created:</dt>
+            <dd class="col-sm-8">@Model.CreatedDate.ToString("dd MMM yyyy HH:mm")</dd>
+            
+            @if (Model.PaidDate.HasValue)
+            {
+                <dt class="col-sm-4">Paid Date:</dt>
+                <dd class="col-sm-8">@Model.PaidDate.Value.ToString("dd MMM yyyy HH:mm")</dd>
+            }
+            
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <dt class="col-sm-4">Notes:</dt>
+                <dd class="col-sm-8">@Model.Notes</dd>
+            }
+        </dl>
+    </div>
+    
+    <div class="col-md-6">
+        <h5><i class="fa fa-print"></i> Actions</h5>
+        <div class="btn-group-vertical" role="group">
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="printPayroll(@Model.Id)">
+                <i class="fa fa-print"></i> Print Payroll
+            </button>
+            @if (Model.Status == "Approved")
+            {
+                <button type="button" class="btn btn-outline-success btn-sm" onclick="markAsPaid(@Model.Id)">
+                    <i class="fa fa-check"></i> Mark as Paid
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function printPayroll(payrollId) {
+        window.open('@Url.Action("PrintPayroll", "Admin")?id=' + payrollId, '_blank');
+    }
+</script> 

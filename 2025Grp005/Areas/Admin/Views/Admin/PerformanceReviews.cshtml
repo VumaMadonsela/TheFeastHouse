@@ -1,0 +1,164 @@
+@model _2025Grp005.Models.PerformanceReviewsViewModel
+@{
+    ViewBag.Title = "Performance Reviews";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-star"></i> Performance Reviews
+                    <small>Evaluate staff performance</small>
+                </h1>
+            </div>
+
+            <!-- Filters -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-filter"></i> Filters</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("PerformanceReviews", "Admin", FormMethod.Get, new { area = "Admin", @class = "form-inline" }))
+                    {
+                        <div class="form-group" style="margin-right: 10px;">
+                            <label for="start">Start:</label>
+                            <input type="date" id="start" name="start" class="form-control" value="@Model.PeriodStart.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="form-group" style="margin-right: 10px;">
+                            <label for="end">End:</label>
+                            <input type="date" id="end" name="end" class="form-control" value="@Model.PeriodEnd.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="form-group" style="margin-right: 10px;">
+                            <label for="staffId">Staff:</label>
+                            @Html.DropDownList("staffId", Model.StaffOptions, "All", new { @class = "form-control", id = "staffId" })
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-search"></i> Apply
+                        </button>
+                        <button type="button" id="createReviewBtn" class="btn btn-success" style="margin-left:10px;">
+                            <i class="fa fa-plus"></i> Create Review for Selected Staff
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <script>
+                (function(){
+                    var btn = document.getElementById('createReviewBtn');
+                    if (btn) {
+                        btn.addEventListener('click', function(){
+                            var staffSelect = document.getElementById('staffId');
+                            if (!staffSelect || !staffSelect.value) {
+                                alert('Please select a staff member from the Staff filter first.');
+                                return;
+                            }
+                            var start = document.getElementById('start').value;
+                            var end = document.getElementById('end').value;
+                            var url = '@Url.Action("CreatePerformanceReview", "Admin", new { area = "Admin" })' + '?userId=' + encodeURIComponent(staffSelect.value) + '&start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end);
+                            window.location.href = url;
+                        });
+                    }
+                })();
+            </script>
+
+            <!-- Results -->
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-table"></i> Results (@Model.Rows.Count)</h3>
+                </div>
+                <div class="panel-body">
+                    @if (Model.Rows != null && Model.Rows.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Staff</th>
+                                        <th>Role</th>
+                                        <th class="text-center">Days Worked</th>
+                                        <th class="text-center">Clock-ins</th>
+                                        <th class="text-center">Late</th>
+                                        <th class="text-center">Late %</th>
+                                        <th class="text-center">Tasks Assigned</th>
+                                        <th class="text-center">Tasks Completed</th>
+                                        <th class="text-center">Completion %</th>
+                                        <th class="text-center">Avg Hours/Day</th>
+                                        <th class="text-center">Self-Assessment</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in Model.Rows)
+                                    {
+                                        <tr>
+                                            <td>@row.StaffName</td>
+                                            <td>@row.Role</td>
+                                            <td class="text-center">@row.DaysWorked</td>
+                                            <td class="text-center">@row.TotalClockIns</td>
+                                            <td class="text-center">@row.LateClockIns</td>
+                                            <td class="text-center">@row.LateRatePercent.ToString("F1")%</td>
+                                            <td class="text-center">@row.TasksAssigned</td>
+                                            <td class="text-center">@row.TasksCompleted</td>
+                                            <td class="text-center">@row.TaskCompletionRatePercent.ToString("F1")%</td>
+                                            <td class="text-center">@row.AverageHoursPerDay.ToString("F2")</td>
+                                            <td class="text-center">
+                                                @if (row.StaffSubmitted)
+                                                {
+                                                    <span class="label label-success">Submitted</span>
+                                                    if (row.StaffSelfRatingOverall.HasValue)
+                                                    {
+                                                        <br /><small>Rating: @row.StaffSelfRatingOverall.Value/5</small>
+                                                    }
+                                                    if (row.StaffSubmittedDate.HasValue)
+                                                    {
+                                                        <br /><small>@row.StaffSubmittedDate.Value.ToString("dd MMM")</small>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="label label-warning">Pending</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                @if (row.HasReview)
+                                                {
+                                                    <span class="label @(row.ReviewStatus == "Review Complete" ? "label-success" : "label-info")">@(!string.IsNullOrWhiteSpace(row.ReviewStatus) ? row.ReviewStatus : "In Progress")</span>
+                                                    <br />
+                                                    <a href="@Url.Action("EditPerformanceReview", "Admin", new { area = "Admin", id = row.ReviewId })" class="btn btn-xs btn-default" style="margin-top:4px;">
+                                                        <i class="fa fa-edit"></i> Open Review
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("CreatePerformanceReview", "Admin", new { area = "Admin", userId = row.StaffId, start = Model.PeriodStart.ToString("yyyy-MM-dd"), end = Model.PeriodEnd.ToString("yyyy-MM-dd") })" class="btn btn-xs btn-primary">
+                                                        <i class="fa fa-plus"></i> Create Review
+                                                    </a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fa fa-info-circle"></i> No data for the selected period.
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("Index", "Admin")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

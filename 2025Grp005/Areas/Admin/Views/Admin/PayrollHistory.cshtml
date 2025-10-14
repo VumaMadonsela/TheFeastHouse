@@ -1,0 +1,314 @@
+@model IEnumerable<_2025Grp005.Models.Payroll>
+@{
+    ViewBag.Title = "Payroll History";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-history"></i> Payroll History - @ViewBag.SelectedStaffName
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <!-- Staff Filter -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            @using (Html.BeginForm("PayrollHistory", "Admin", FormMethod.Get, new { @class = "form-inline" }))
+                            {
+                                <div class="form-group">
+                                    <label for="staffId" class="mr-2">Filter by Staff:</label>
+                                    @Html.DropDownList("staffId", ViewBag.StaffMembers as SelectList, "All Staff", new { @class = "form-control mr-2", onchange = "this.form.submit();" })
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <a href="@Url.Action("PayrollDashboard", "Admin")" class="btn btn-info">
+                                <i class="fa fa-arrow-left"></i> Back to Dashboard
+                            </a>
+                            <button type="button" class="btn btn-warning ml-2" onclick="approveAllPending()">
+                                <i class="fa fa-check"></i> Approve All Pending
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Export Options -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5><i class="fa fa-download"></i> Export Options</h5>
+                                            <p class="text-muted">
+                                                Export payroll history data to CSV format for reporting and analysis. 
+                                                CSV files can be opened in Excel, Google Sheets, or any spreadsheet application.
+                                                @if (Request.QueryString["staffId"] != null)
+                                                {
+                                                    <span class="text-info">Filtered by selected staff member.</span>
+                                                }
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 text-right">
+                                            <div class="btn-group" role="group">
+                                                <button type="button" onclick="exportPayrollData('csv')" 
+                                                        class="btn btn-primary" title="Export to CSV (.csv)">
+                                                    <i class="fa fa-file-text-o"></i> Export to CSV
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Period</th>
+                                        <th>Days Worked</th>
+                                        <th>Daily Rate</th>
+                                        <th>Base Salary</th>
+                                        <th>Bonus</th>
+                                        <th>Deductions</th>
+                                        <th>Net Salary</th>
+                                        <th>Status</th>
+                                        <th>Created Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var payroll in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@payroll.PeriodStart.ToString("dd MMM yyyy")</strong> to 
+                                                <strong>@payroll.PeriodEnd.ToString("dd MMM yyyy")</strong>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-info">@payroll.DaysWorked days</span>
+                                            </td>
+                                            <td>R @payroll.DailyRate.ToString("N2")</td>
+                                            <td>R @payroll.BaseSalary.ToString("N2")</td>
+                                            <td>
+                                                @if (payroll.BonusAmount > 0)
+                                                {
+                                                    <span class="text-success">+R @payroll.BonusAmount.ToString("N2")</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (payroll.DeductionAmount > 0)
+                                                {
+                                                    <span class="text-danger">-R @payroll.DeductionAmount.ToString("N2")</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <strong class="text-primary">R @payroll.NetSalary.ToString("N2")</strong>
+                                            </td>
+                                            <td>
+                                                @{
+                                                    var statusClass = payroll.Status == "Paid" ? "success" : 
+                                                                   payroll.Status == "Approved" ? "warning" : "secondary";
+                                                }
+                                                <span class="badge badge-@statusClass">@payroll.Status</span>
+                                            </td>
+                                            <td>
+                                                <small>@payroll.CreatedDate.ToString("dd MMM yyyy HH:mm")</small>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <button type="button" class="btn btn-sm btn-outline-info" 
+                                                            onclick="viewPayrollDetails(@payroll.Id)" 
+                                                            title="View Details">
+                                                        <i class="fa fa-eye"></i>
+                                                    </button>
+                                                    @if (payroll.Status == "Approved")
+                                                    {
+                                                        <button type="button" class="btn btn-sm btn-outline-success" 
+                                                                onclick="markAsPaid(@payroll.Id)" 
+                                                                title="Mark as Paid">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Summary Statistics -->
+                        <div class="row mt-4">
+                            <div class="col-md-3">
+                                <div class="panel panel-info">
+                                    <div class="panel-body text-center">
+                                        <h4>@Model.Count()</h4>
+                                        <p><strong>Total Records</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="panel panel-success">
+                                    <div class="panel-body text-center">
+                                        <h4>@Model.Where(p => p.Status == "Paid").Count()</h4>
+                                        <p><strong>Paid</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="panel panel-warning">
+                                    <div class="panel-body text-center">
+                                        <h4>@Model.Where(p => p.Status == "Approved").Count()</h4>
+                                        <p><strong>Approved</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="panel panel-primary">
+                                    <div class="panel-body text-center">
+                                        <h4>R @Model.Sum(p => p.NetSalary).ToString("N2")</h4>
+                                        <p><strong>Total Paid</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info text-center">
+                            <i class="fa fa-info-circle fa-2x"></i>
+                            <h4>No Payroll Records Found</h4>
+                            <p>There are no payroll records for the selected criteria.</p>
+                            <a href="@Url.Action("ProcessPayroll", "Admin")" class="btn btn-primary">
+                                <i class="fa fa-plus"></i> Process New Payroll
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payroll Details Modal -->
+<div class="modal fade" id="payrollDetailsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Payroll Details</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="payrollDetailsContent">
+                <!-- Content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function approveAllPending() {
+            if (!confirm('Approve all pending payrolls' + (getQueryParam('staffId') ? ' for selected staff' : ' for everyone') + '?')) {
+                return;
+            }
+            const staffId = getQueryParam('staffId');
+            $.post('@Url.Action("ApproveAllPayrolls", "Admin")', { staffId: staffId || '' }, function (result) {
+                if (result.success) {
+                    location.reload();
+                } else {
+                    alert('Error: ' + (result.message || 'Failed to approve'));
+                }
+            });
+        }
+        function viewPayrollDetails(payrollId) {
+            // Load payroll details via AJAX
+            $.get('@Url.Action("GetPayrollDetails", "Admin")', { id: payrollId }, function(data) {
+                $('#payrollDetailsContent').html(data);
+                $('#payrollDetailsModal').modal('show');
+            });
+        }
+
+        function markAsPaid(payrollId) {
+            if (confirm('Are you sure you want to mark this payroll as paid?')) {
+                $.post('@Url.Action("MarkPayrollAsPaid", "Admin")', { id: payrollId }, function(result) {
+                    if (result.success) {
+                        location.reload();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                });
+            }
+        }
+
+        // Export functionality
+        function exportPayrollData(format) {
+            const staffId = getQueryParam('staffId');
+            const exportUrl = '@Url.Action("ExportPayrollHistoryToCsv", "Admin")';
+            
+            // Show loading state
+            const btn = event.target.closest('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Exporting...';
+            btn.disabled = true;
+            
+            // Create a temporary form to handle the export
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = exportUrl;
+            
+            if (staffId) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'staffId';
+                input.value = staffId;
+                form.appendChild(input);
+            }
+            
+            // Add anti-forgery token
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            if (token) {
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = token.value;
+                form.appendChild(tokenInput);
+            }
+            
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+            
+            // Reset button after a delay
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+    </script>
+} 

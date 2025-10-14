@@ -1,0 +1,37 @@
+@model IEnumerable<_2025Grp005.Models.User>
+@{
+    ViewBag.Title = "Chefs";
+}
+
+<div class="container">
+    <h3>Chefs</h3>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Fullname</td>
+                    <td>@u.Email</td>
+                    <td>@(string.IsNullOrWhiteSpace(u.Status) ? "-" : u.Status)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div> 

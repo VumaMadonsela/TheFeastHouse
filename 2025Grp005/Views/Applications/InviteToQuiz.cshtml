@@ -1,0 +1,42 @@
+﻿@model _2025Grp005.Models.JobApplication
+
+@{
+    ViewBag.Title = "Invite Candidate to Quiz";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-envelope-check"></i> Invite Candidate to Quiz
+            </h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">
+                You are about to invite
+                <strong>@Model.FullName</strong>
+                (<a href="mailto:@Model.Email">@Model.Email</a>)
+                for the position of
+                <strong>@Model.JobVacancy.Title</strong>.
+            </p>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                An email will be sent to the candidate with a secure link to take the quiz.
+            </div>
+
+            @using (Html.BeginForm("InviteToQuiz", "Applications", FormMethod.Post, new { @class = "mt-3" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", Model.Id)
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-send"></i> Send Quiz Invitation
+                    </button>
+                    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-outline-secondary" })
+                </div>
+            }
+        </div>
+    </div>
+</div>

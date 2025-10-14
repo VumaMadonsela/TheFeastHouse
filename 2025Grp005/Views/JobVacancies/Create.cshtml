@@ -1,0 +1,107 @@
+﻿@model _2025Grp005.Models.JobVacancy
+
+@{
+    ViewBag.Title = "Create New Vacancy";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary">Create a New Job Vacancy</h2>
+    <hr />
+
+    <!-- Validation Summary -->
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    @using (Html.BeginForm("Create", "JobVacancies", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- Job Title -->
+        <div class="mb-3">
+            <label for="Title" class="form-label fw-bold">Job Title</label>
+            <select name="Title" id="Title" class="form-control">
+                <option value="">-- Select Job Title --</option>
+                <option value="Waiter">Waiter</option>
+                <option value="Chef">Chef</option>
+                <option value="Host / Hostess">Host / Hostess</option>
+                <option value="Cleaner">Cleaner</option>
+                <option value="Delivery Driver">Delivery Driver</option>
+
+            </select>
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Department -->
+        <div class="mb-3">
+            <label for="Department" class="form-label fw-bold">Department</label>
+            <select name="Department" id="Department" class="form-control">
+                <option value="">-- Select Department --</option>
+                <option value="Front of House">Front of House</option>
+                <option value="Hospitality">Hospitality</option>
+                <option value="Support department">Support Department</option>
+                <option value="Logistics">Logistics</option>
+            </select>
+            @Html.ValidationMessageFor(m => m.Department, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Location -->
+        <div class="mb-3">
+            <label for="Location" class="form-label fw-bold">Location</label>
+            <select name="Location" id="Location" class="form-control">
+                <option value="">-- Select Location --</option>
+                <option value="Durban">Durban</option>
+                <option value="Johannesburg">Johannesburg</option>
+                <option value="Cape Town">Cape Town</option>
+                <option value="Pretoria">Pretoria</option>
+                <option value="Port Elizabeth">Port Elizabeth</option>
+            </select>
+            @Html.ValidationMessageFor(m => m.Location, "", new { @class = "text-danger" })
+        </div>
+       
+        <!-- Closing Date -->
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ClosingDate, new { @class = "form-label fw-bold" })
+            @Html.TextBoxFor(m => m.ClosingDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", min = DateTime.Now.ToString("yyyy-MM-dd") })
+            @Html.ValidationMessageFor(m => m.ClosingDate, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Requires Driver’s License -->
+        <div class="form-check mb-3">
+            @Html.CheckBoxFor(m => m.RequiresDriverLicense, new { @class = "form-check-input", id = "RequiresDriverLicense" })
+            <label for="RequiresDriverLicense" class="form-check-label fw-bold">This position requires a valid driver’s license</label>
+        </div>
+
+        <!-- Job Description -->
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Description, "Job Description", new { @class = "form-label fw-bold" })
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 5, placeholder = "Describe the role, duties, and requirements..." })
+            @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Is Active -->
+        <div class="form-check mb-3">
+            @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input", id = "IsActive" })
+            <label for="IsActive" class="form-check-label fw-bold">Make this vacancy active</label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary w-100">Create Vacancy</button>
+    }
+</div>
+
+<!-- DRIVER LICENSE LOGIC -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        function toggleLicenseCheck() {
+            const selectedTitle = $("#Title").val().toLowerCase();
+            if (selectedTitle.includes("driver")) {
+                $("#RequiresDriverLicense").prop("checked", true);
+            } else {
+                $("#RequiresDriverLicense").prop("checked", false);
+            }
+        }
+
+        toggleLicenseCheck();
+        $("#Title").on("change", toggleLicenseCheck);
+    });
+</script>

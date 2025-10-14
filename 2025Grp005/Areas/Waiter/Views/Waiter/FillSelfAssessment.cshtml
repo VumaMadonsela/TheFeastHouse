@@ -1,0 +1,58 @@
+@model _2025Grp005.Models.SelfAssessmentViewModel
+@{
+    ViewBag.Title = "Self-Assessment";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <h2><i class="fa fa-pencil"></i> Self-Assessment</h2>
+            <p class="text-muted">Period: @Model.PeriodStart.ToString("dd MMM yyyy") - @Model.PeriodEnd.ToString("dd MMM yyyy")</p>
+            <hr />
+
+            @using (Html.BeginForm("FillSelfAssessment", "Waiter", FormMethod.Post, new { area = "Waiter", @class = "form-horizontal" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ReviewId)
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.StaffSelfRatingOverall, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <div class="btn-group" data-toggle="buttons">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                var active = Model.StaffSelfRatingOverall.HasValue && Model.StaffSelfRatingOverall.Value == i ? "active" : "";
+                                <label class="btn btn-default @active" onclick="document.getElementById('StaffSelfRatingOverall').value='@i'">
+                                    <input type="radio" autocomplete="off"> @i
+                                </label>
+                            }
+                        </div>
+                        @Html.TextBoxFor(m => m.StaffSelfRatingOverall, new { @class = "form-control", type = "number", min = "1", max = "5", id = "StaffSelfRatingOverall", style = "width:100px; margin-top:8px;" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.StaffSelfFeedback, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextAreaFor(m => m.StaffSelfFeedback, new { @class = "form-control", rows = "5", placeholder = "Describe your performance, achievements, and areas for improvement" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-3 col-md-9">
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Draft</button>
+                        <button type="submit" name="submit" value="1" class="btn btn-success"><i class="fa fa-paper-plane"></i> Submit</button>
+                        <a href="@Url.Action("SelfAssessments")" class="btn btn-default">Back</a>
+                    </div>
+                </div>
+
+                if (Model.IsSubmitted)
+                {
+                    <div class="alert alert-info">
+                        <i class="fa fa-info-circle"></i> You have already submitted this assessment. You can update your submission until the admin marks the review complete.
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div> 

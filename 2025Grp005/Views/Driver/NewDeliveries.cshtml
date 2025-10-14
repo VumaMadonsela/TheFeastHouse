@@ -1,0 +1,141 @@
+﻿@model IEnumerable<_2025Grp005.Models.DeliveryVM>
+
+@{
+    ViewBag.Title = "Deliveries";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-truck"></i> My Deliveries
+                    <small>Manage your delivery orders</small>
+                </h1>
+            </div>
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("Index", "Driver")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="/driver/Scan" class="btn btn-info">
+                        <i class="fa fa-qrcode"></i> Scan To Deliver
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bolt"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("MyTasks", "Driver")" class="btn btn-warning btn-block">
+                                <i class="fa fa-tasks"></i><br />
+                                My Tasks
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("MySchedule", "Driver")" class="btn btn-info btn-block">
+                                <i class="fa fa-calendar"></i><br />
+                                My Schedule
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("TimeRecords", "Driver")" class="btn btn-success btn-block">
+                                <i class="fa fa-history"></i><br />
+                                Time Records
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Index", "Driver")" class="btn btn-primary btn-block">
+                                <i class="fa fa-tachometer"></i><br />
+                                Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>My Order Deliveries</h2>
+
+<br />
+<br />
+
+<table class="table">
+    <tr>
+
+
+        <th>
+            @Html.DisplayNameFor(model => model.OrderId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NumberPlate)
+        </th>
+        <th>
+            Driver Name
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Destination)
+        </th>
+        <th>
+            Time /Date
+        </th>
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumberPlate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DriverName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Destination)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PickUpTime)
+            </td>
+
+
+            <td>
+                @if (item.Orderstatusnum != 5)
+                {
+                    <a href="/Driver/StartDelivery?id=@item.Id" class="btn btn-danger">DELIVER TO CUSTOMER ADDRESS</a>
+                }
+                else
+                {
+                    <p>ORDER DELIVERED</p>
+                }
+
+            </td>
+        </tr>
+    }
+
+</table>
+
+</div>
+</div>
+</div>

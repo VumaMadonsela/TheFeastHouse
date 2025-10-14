@@ -1,0 +1,266 @@
+@model IEnumerable<_2025Grp005.Models.LeaveListViewModel>
+
+@{
+    ViewBag.Title = "My Leave Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-calendar-times-o"></i> My Leave Requests
+                    <small>View your leave request history</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("Index", "Waiter", new { area = "Waiter" })" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="@Url.Action("RequestLeave")" class="btn btn-success">
+                        <i class="fa fa-plus"></i> Request New Leave
+                    </a>
+                </div>
+            </div>
+
+            <!-- Summary Statistics -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="row">
+                    @{
+                        var pendingCount = Model.Count(l => l.Status == "Pending");
+                        var approvedCount = Model.Count(l => l.Status == "Approved");
+                        var rejectedCount = Model.Count(l => l.Status == "Rejected");
+                        var totalCount = Model.Count();
+                        var totalApprovedDays = Model.Where(l => l.Status == "Approved").Sum(l => l.TotalDays);
+                    }
+                    
+                    <div class="col-md-3">
+                        <div class="panel panel-info">
+                            <div class="panel-body text-center">
+                                <h2>@totalCount</h2>
+                                <p><strong>Total Requests</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-warning">
+                            <div class="panel-body text-center">
+                                <h2>@pendingCount</h2>
+                                <p><strong>Pending</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-success">
+                            <div class="panel-body text-center">
+                                <h2>@approvedCount</h2>
+                                <p><strong>Approved</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-primary">
+                            <div class="panel-body text-center">
+                                <h2>@totalApprovedDays</h2>
+                                <p><strong>Days Taken</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Leave Requests Table -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-list"></i> Your Leave Requests
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fa fa-tag"></i> Type</th>
+                                        <th><i class="fa fa-calendar"></i> Dates</th>
+                                        <th><i class="fa fa-clock-o"></i> Days</th>
+                                        <th><i class="fa fa-comment"></i> Reason</th>
+                                        <th><i class="fa fa-info-circle"></i> Status</th>
+                                        <th><i class="fa fa-calendar-plus-o"></i> Requested</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var leave in Model.OrderByDescending(l => l.RequestDate))
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="label label-info">@leave.LeaveType</span>
+                                            </td>
+                                            <td>
+                                                <strong>From:</strong> @leave.StartDate.ToString("dd MMM yyyy")<br />
+                                                <strong>To:</strong> @leave.EndDate.ToString("dd MMM yyyy")
+                                            </td>
+                                            <td>
+                                                <span class="badge">@leave.TotalDays day(s)</span>
+                                            </td>
+                                            <td>
+                                                <small>@leave.Reason</small>
+                                            </td>
+                                            <td>
+                                                @if (leave.Status == "Pending")
+                                                {
+                                                    <span class="label label-warning">
+                                                        <i class="fa fa-clock-o"></i> Pending
+                                                    </span>
+                                                    <br /><small class="text-muted">Awaiting review</small>
+                                                }
+                                                else if (leave.Status == "Approved")
+                                                {
+                                                    <span class="label label-success">
+                                                        <i class="fa fa-check"></i> Approved
+                                                    </span>
+                                                    if (!string.IsNullOrEmpty(leave.ApprovedByName))
+                                                    {
+                                                        <br /><small class="text-muted">by @leave.ApprovedByName</small>
+                                                    }
+                                                    if (leave.ApprovalDate.HasValue)
+                                                    {
+                                                        <br /><small class="text-muted">@leave.ApprovalDate.Value.ToString("dd MMM yyyy")</small>
+                                                    }
+                                                }
+                                                else if (leave.Status == "Rejected")
+                                                {
+                                                    <span class="label label-danger">
+                                                        <i class="fa fa-times"></i> Rejected
+                                                    </span>
+                                                    if (!string.IsNullOrEmpty(leave.ApprovedByName))
+                                                    {
+                                                        <br /><small class="text-muted">by @leave.ApprovedByName</small>
+                                                    }
+                                                    if (leave.ApprovalDate.HasValue)
+                                                    {
+                                                        <br /><small class="text-muted">@leave.ApprovalDate.Value.ToString("dd MMM yyyy")</small>
+                                                    }
+                                                }
+                                                
+                                                @if (!string.IsNullOrEmpty(leave.AdminComments))
+                                                {
+                                                    <br />
+                                                    <button type="button" class="btn btn-xs btn-info" data-toggle="modal" data-target="#commentsModal@(leave.Id)">
+                                                        <i class="fa fa-comment"></i> View Comments
+                                                    </button>
+                                                    
+                                                    <!-- Comments Modal -->
+                                                    <div class="modal fade" id="commentsModal@(leave.Id)" tabindex="-1" role="dialog">
+                                                        <div class="modal-dialog" role="document">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                    <h4 class="modal-title">Admin Comments</h4>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <p><strong>Leave Request:</strong> @leave.LeaveType (@leave.StartDate.ToString("dd MMM") - @leave.EndDate.ToString("dd MMM yyyy"))</p>
+                                                                    <p><strong>Status:</strong> @leave.Status</p>
+                                                                    <hr />
+                                                                    <p><strong>Comments from @leave.ApprovedByName:</strong></p>
+                                                                    <div class="well well-sm">
+                                                                        @leave.AdminComments
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td>
+                                                <small>@leave.RequestDate.ToString("dd MMM yyyy HH:mm")</small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="panel panel-default">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-calendar-times-o fa-5x text-muted"></i>
+                        <h3 class="text-muted">No Leave Requests</h3>
+                        <p class="text-muted">You haven't submitted any leave requests yet.</p>
+                        <a href="@Url.Action("RequestLeave")" class="btn btn-success btn-lg">
+                            <i class="fa fa-plus"></i> Submit Your First Leave Request
+                        </a>
+                    </div>
+                </div>
+            }
+
+            <!-- Quick Actions -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bolt"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <a href="@Url.Action("RequestLeave")" class="btn btn-success btn-block">
+                                <i class="fa fa-calendar-plus-o"></i><br />
+                                Request New Leave
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("MySchedule")" class="btn btn-info btn-block">
+                                <i class="fa fa-calendar"></i><br />
+                                View My Schedule
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("Index", "Waiter", new { area = "Waiter" })" class="btn btn-primary btn-block">
+                                <i class="fa fa-tachometer"></i><br />
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

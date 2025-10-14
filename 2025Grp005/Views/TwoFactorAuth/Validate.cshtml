@@ -1,0 +1,82 @@
+@{
+    ViewBag.Title = "Verify Two-Factor Authentication";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-shield"></i> Security Verification Required
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                        </div>
+                    }
+                    
+                    <div class="text-center" style="margin-bottom: 30px;">
+                        <div style="font-size: 80px; color: #337ab7; margin-bottom: 20px;">
+                            <i class="fa fa-lock"></i>
+                        </div>
+                        <h4>Two-Factor Authentication Required</h4>
+                        <p class="text-muted">Please enter the verification code from your authenticator app to continue.</p>
+                    </div>
+                    
+                    @using (Html.BeginForm("Validate", "TwoFactorAuth", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                        
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">Verification Code:</label>
+                            <div class="col-md-6">
+                                <input type="text" name="verificationCode" class="form-control input-lg" 
+                                       placeholder="Enter 6-digit code" required autofocus
+                                       maxlength="6" pattern="\d{6}" title="Please enter a 6-digit code" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-6">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                                    <i class="fa fa-check"></i> Verify and Continue
+                                </button>
+                            </div>
+                        </div>
+                    }
+                    
+                    <div class="text-center" style="margin-top: 20px;">
+                        <p class="text-muted">
+                            <i class="fa fa-info-circle"></i> 
+                            Open your authenticator app to view your verification code
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f5f5f5;
+    }
+    
+    .panel {
+        margin-top: 50px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .panel-heading {
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+</style> 

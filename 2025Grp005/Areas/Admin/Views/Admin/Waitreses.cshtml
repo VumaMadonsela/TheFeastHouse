@@ -1,0 +1,52 @@
+﻿@model IEnumerable<_2025Grp005.Models.Waitressprofile>
+
+@{
+    Layout = null;
+}
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Surname)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Ratting)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Numberoforders)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.Language)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Surname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Ratting)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Numberoforders)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.Language)
+        </td>
+        <td>
+           <a href="/admin/admin/SaveWaitressassign?@Request.QueryString&wid=@item.Id" class="btn btn-warning">Assign to this event</a>
+        </td>
+    </tr>
+}
+
+</table>

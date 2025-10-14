@@ -1,0 +1,254 @@
+﻿@section Styles {
+    <link href="/Content/modern-landing.css" rel="stylesheet" type="text/css">
+    <style>
+        body { 
+            margin: 0 !important; 
+            padding: 0 !important; 
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        #wrapper {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        /* About Page Specific Styles */
+        .about-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://res.cloudinary.com/do0brz4wo/image/upload/restaurantoutdoor_t7paz7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .about-content {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            width: 100%;
+            color: white;
+        }
+        
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+        
+        .about-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .about-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .back-home-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        
+        @@media (max-width: 768px) {
+            .about-content {
+                padding: 0 2rem;
+            }
+            
+            .about-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .back-home-btn {
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+    </style>
+}
+
+<div class="about-hero">
+    <a href="/" class="back-home-btn">← Back to Home</a>
+    
+    <div class="about-content">
+        <div class="about-text">
+            <h1 class="about-title fade-in">Our Story</h1>
+            <p class="about-subtitle slide-up">
+                A culinary journey that began with a simple passion for exceptional food and unforgettable dining experiences.
+            </p>
+            
+            <div class="about-description slide-up">
+                <p>
+                    Founded in 2020, The Feast House has been at the heart of culinary excellence, 
+                    bringing together traditional flavors and modern innovation. What started as a 
+                    small family restaurant has grown into a beloved destination for food enthusiasts 
+                    seeking authentic, high-quality dining experiences.
+                </p>
+                
+                <p>
+                    Our commitment to using the finest ingredients, combined with our dedication to 
+                    exceptional service, has made us a cornerstone of the local dining community. 
+                    Every dish tells a story, every meal creates memories, and every visit feels like 
+                    coming home.
+                </p>
+            </div>
+            
+            <div class="about-features">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🍽️</div>
+                    <h3 class="feature-title">Culinary Excellence</h3>
+                    <p class="feature-text">
+                        Our award-winning chefs create dishes that blend traditional techniques with contemporary flair.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">Fresh Ingredients</h3>
+                    <p class="feature-text">
+                        We source the finest local and seasonal ingredients to ensure every meal is fresh and flavorful.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Community Focus</h3>
+                    <p class="feature-text">
+                        We're proud to be part of our local community, supporting local farmers and businesses.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add home-page class to body and animation delays for staggered effect
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add home-page class to body
+        document.body.classList.add('home-page');
+        
+        // Hide any existing header/footer elements
+        const header = document.querySelector('#header');
+        const footer = document.querySelector('.footer-3-bg, .footer-pay-bg');
+        const errorImg = document.querySelector('.error-img');
+        
+        if (header) header.style.display = 'none';
+        if (footer) footer.style.display = 'none';
+        if (errorImg) errorImg.style.display = 'none';
+        
+        // Ensure body takes full height
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        
+        // Add animation delays for staggered effect
+        const animatedElements = document.querySelectorAll('.fade-in, .slide-up');
+        
+        animatedElements.forEach((element, index) => {
+            element.style.animationDelay = (index * 0.2) + 's';
+        });
+    });
+</script>

@@ -1,0 +1,202 @@
+@model _2025Grp005.Models.PayrollDashboardViewModel
+@{
+    ViewBag.Title = "Payroll Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-money"></i> Payroll Dashboard
+                    <small>Manage staff salaries and payments</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Quick Stats -->
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <h2>@Model.TotalStaff</h2>
+                            <p><strong>Total Staff</strong></p>
+                            <p><small>Waiters & Drivers</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <h2>@Model.PendingPayrolls</h2>
+                            <p><strong>Pending</strong></p>
+                            <p><small>Awaiting Approval</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <h2>@Model.ApprovedPayrolls</h2>
+                            <p><strong>Approved</strong></p>
+                            <p><small>Ready to Pay</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <h2>@Model.PaidPayrolls</h2>
+                            <p><strong>Paid</strong></p>
+                            <p><small>Completed</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-danger">
+                        <div class="panel-body text-center">
+                            <h2>R @Model.TotalPendingAmount.ToString("N2")</h2>
+                            <p><strong>Pending Amount</strong></p>
+                            <p><small>Total Pending</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-default">
+                        <div class="panel-body text-center">
+                            <h2>R @Model.TotalPaidThisMonth.ToString("N2")</h2>
+                            <p><strong>Paid This Month</strong></p>
+                            <p><small>@DateTime.Now.ToString("MMM yyyy")</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bolt"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("PayrollSettings")" class="btn btn-primary btn-block">
+                                <i class="fa fa-cog"></i><br />
+                                Payroll Settings
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("ProcessPayroll")" class="btn btn-success btn-block">
+                                <i class="fa fa-calculator"></i><br />
+                                Process Payroll
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("PayrollHistory")" class="btn btn-info btn-block">
+                                <i class="fa fa-history"></i><br />
+                                Payroll History
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("PayrollHistory", new { status = "Pending" })" class="btn btn-warning btn-block">
+                                <i class="fa fa-clock-o"></i><br />
+                                Pending Approvals (@Model.PendingPayrolls)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Payrolls -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-list"></i> Recent Payroll Records
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (Model.RecentPayrolls.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Staff Member</th>
+                                        <th>Role</th>
+                                        <th>Period</th>
+                                        <th>Days Worked</th>
+                                        <th>Net Salary</th>
+                                        <th>Status</th>
+                                        <th>Created Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var payroll in Model.RecentPayrolls)
+                                    {
+                                        <tr>
+                                            <td>@payroll.StaffName</td>
+                                            <td>
+                                                <span class="label @(payroll.Role == "Driver" ? "label-info" : payroll.Role == "Waiter" ? "label-success" : payroll.Role == "Chef" ? "label-warning" : payroll.Role == "Cleaner" ? "label-default" : payroll.Role == "Manager" ? "label-primary" : "label-default")">
+                                                    @payroll.Role
+                                                </span>
+                                            </td>
+                                            <td>@payroll.PeriodStart.ToString("dd MMM") - @payroll.PeriodEnd.ToString("dd MMM yyyy")</td>
+                                            <td class="text-center">@payroll.DaysWorked</td>
+                                            <td class="text-right">R @payroll.NetSalary.ToString("N2")</td>
+                                            <td>
+                                                @if (payroll.Status == "Pending")
+                                                {
+                                                    <span class="label label-warning">@payroll.Status</span>
+                                                }
+                                                else if (payroll.Status == "Approved")
+                                                {
+                                                    <span class="label label-info">@payroll.Status</span>
+                                                }
+                                                else if (payroll.Status == "Paid")
+                                                {
+                                                    <span class="label label-success">@payroll.Status</span>
+                                                }
+                                            </td>
+                                            <td>@payroll.CreatedDate.ToString("dd MMM yyyy")</td>
+                                            <td>
+                                                <a href="@Url.Action("PayrollHistory", new { staffId = payroll.Id })" class="btn btn-xs btn-info">
+                                                    <i class="fa fa-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fa fa-info-circle"></i> No payroll records found. 
+                            <a href="@Url.Action("ProcessPayroll")">Process your first payroll</a>.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+﻿@model _2025Grp005.Models.EventMenu
+
+@{
+    ViewBag.Title = "Add menu info";
+}
+
+
+
+<div class="row">
+
+    <div class="col-sm-6">
+        @using (Html.BeginForm("Addmenuinfo", "Resturant", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.EventId)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ProductId, "Item name", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Model.Product.Name
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Qty, "Number Of Items To Order", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Qty, new { htmlAttributes = new { @class = "form-control", } })
+                        @Html.ValidationMessageFor(model => model.Qty, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Moreinfo, "More info", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <textarea style="height:200px;" class="form-control" name="Moreinfo">@Model.Moreinfo</textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.doesItApplyToAll, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+
+                        <input type="text" style="display:none" id="chkk" value="@Model.doesItApplyToAll.ToString()" />
+
+                        @Html.EditorFor(model => model.doesItApplyToAll, new { htmlAttributes = new { @class = "form-control", onclick = "showapplyto()" } })
+
+                        @Html.ValidationMessageFor(model => model.Qty, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group" id="aplqty">
+                    @Html.LabelFor(model => model.ApplyToQty, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ApplyToQty, new { htmlAttributes = new { @class = "form-control", } })
+                        @Html.ValidationMessageFor(model => model.ApplyToQty, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save Info" class="btn btn-warning" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-sm-6">
+        <h2>Modify item (Remove some ingredies)</h2>
+        <div style="height:380px">
+            @Html.Action("ModifyItemIgres", "Resturant")
+        </div>
+
+        <div align="right" style="padding:20px;color:red">
+            <h5 style="color:red">
+                Total item Price : R @Model.Price
+            </h5>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+<script>
+
+
+    $(document).ready(function () {
+
+        var aplqty = document.getElementById("aplqty");
+
+        if ($("#chkk").val() === "True") {
+            aplqty.style.display = "none";
+        }
+       
+    });
+
+    var aplqty = document.getElementById("aplqty");
+
+    function showapplyto() {
+        if (aplqty.style.display == "block" || aplqty.style.display == "") {
+            aplqty.style.display = "none";
+        }
+        else {
+            aplqty.style.display = "block";
+
+        }
+    }
+
+
+
+
+
+</script>
+
+
+<div>
+    <a href="/Resturant/EventManu?evid=@Request.QueryString["evid"]">Back To Event Menu</a>
+</div>

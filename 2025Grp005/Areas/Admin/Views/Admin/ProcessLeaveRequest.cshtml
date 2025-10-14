@@ -1,0 +1,227 @@
+@model _2025Grp005.Models.LeaveApprovalViewModel
+
+@{
+    ViewBag.Title = "Process Leave Request";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-edit"></i> Process Leave Request
+                    <small>Approve or reject staff leave request</small>
+                </h1>
+            </div>
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("ViewLeaveRequests")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Leave Requests
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Leave Request Details -->
+                <div class="col-md-6">
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-info-circle"></i> Leave Request Details
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <dl class="dl-horizontal">
+                                <dt>Staff Member:</dt>
+                                <dd><strong>@Model.StaffName</strong></dd>
+                                
+                                <dt>Leave Type:</dt>
+                                <dd><span class="label label-info">@Model.LeaveType</span></dd>
+                                
+                                <dt>Start Date:</dt>
+                                <dd>@Model.StartDate.ToString("dddd, dd MMMM yyyy")</dd>
+                                
+                                <dt>End Date:</dt>
+                                <dd>@Model.EndDate.ToString("dddd, dd MMMM yyyy")</dd>
+                                
+                                <dt>Total Days:</dt>
+                                <dd><span class="badge badge-primary">@Model.TotalDays day(s)</span></dd>
+                                
+                                <dt>Request Date:</dt>
+                                <dd>@Model.RequestDate.ToString("dd MMM yyyy HH:mm")</dd>
+                                
+                                <dt>Status:</dt>
+                                <dd><span class="label label-warning">@Model.Status</span></dd>
+                            </dl>
+                            
+                            <hr />
+                            
+                            <h5><i class="fa fa-comment"></i> Reason for Leave:</h5>
+                            <div class="well well-sm">
+                                @Model.Reason
+                            </div>
+                            
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <h5><i class="fa fa-sticky-note"></i> Additional Notes:</h5>
+                                <div class="well well-sm">
+                                    @{
+                                        var notesToDisplay = Model.Notes;
+                                        var hasStudyProof = Model.Notes.Contains("StudyProof:");
+                                        if (hasStudyProof)
+                                        {
+                                            var parts = Model.Notes.Split(new[] { "StudyProof:" }, StringSplitOptions.None);
+                                            notesToDisplay = parts[0];
+                                        }
+                                    }
+                                    @notesToDisplay
+                                </div>
+                                
+                                if (Model.LeaveType == "Study Leave" && Model.Notes.Contains("StudyProof:"))
+                                {
+                                    <div class="alert alert-info">
+                                        <h5><i class="fa fa-file-pdf-o"></i> Study Leave Documentation</h5>
+                                        <p>This leave request includes supporting documentation.</p>
+                                        <a href="@Url.Action("DownloadStudyLeaveAttachment", new { id = Model.LeaveId })" class="btn btn-primary">
+                                            <i class="fa fa-download"></i> Download Attachment
+                                        </a>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approval Form -->
+                <div class="col-md-6">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-check-circle"></i> Approval Decision
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            @using (Html.BeginForm("ProcessLeaveRequest", "Admin", FormMethod.Post, new { @class = "form-horizontal" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.HiddenFor(m => m.LeaveId)
+                                @Html.HiddenFor(m => m.StaffName)
+                                @Html.HiddenFor(m => m.LeaveType)
+                                @Html.HiddenFor(m => m.StartDate)
+                                @Html.HiddenFor(m => m.EndDate)
+                                @Html.HiddenFor(m => m.TotalDays)
+                                @Html.HiddenFor(m => m.Reason)
+                                @Html.HiddenFor(m => m.Notes)
+                                @Html.HiddenFor(m => m.RequestDate)
+                                @Html.HiddenFor(m => m.Status)
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Decision, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        <div class="radio">
+                                            <label>
+                                                @Html.RadioButtonFor(m => m.Decision, "Approve", new { id = "approve" })
+                                                <span class="text-success">
+                                                    <i class="fa fa-check"></i> <strong>Approve</strong> this leave request
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="radio">
+                                            <label>
+                                                @Html.RadioButtonFor(m => m.Decision, "Reject", new { id = "reject" })
+                                                <span class="text-danger">
+                                                    <i class="fa fa-times"></i> <strong>Reject</strong> this leave request
+                                                </span>
+                                            </label>
+                                        </div>
+                                        @Html.ValidationMessageFor(m => m.Decision, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.AdminComments, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.TextAreaFor(m => m.AdminComments, new { @class = "form-control", rows = "4", placeholder = "Add comments about your decision (optional)" })
+                                        @Html.ValidationMessageFor(m => m.AdminComments, "", new { @class = "text-danger" })
+                                        <p class="help-block">
+                                            <i class="fa fa-info-circle"></i> These comments will be visible to the staff member.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-9">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fa fa-check"></i> Submit Decision
+                                        </button>
+                                        <a href="@Url.Action("ViewLeaveRequests")" class="btn btn-default btn-lg">
+                                            <i class="fa fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Panel -->
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-exclamation-triangle"></i> Important Information
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <ul>
+                        <li><strong>Approval:</strong> Approving this request will grant the staff member leave for the specified dates.</li>
+                        <li><strong>Rejection:</strong> Rejecting this request will deny the leave and notify the staff member.</li>
+                        <li><strong>Comments:</strong> Your comments will be visible to the staff member and help them understand your decision.</li>
+                        <li><strong>Final Decision:</strong> Once processed, this decision cannot be easily changed.</li>
+                        @if (Model.LeaveType == "Study Leave")
+                        {
+                            <li><strong>Study Documentation:</strong> For study leave requests, please review the attached documentation before making a decision.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Auto-focus on the first radio button
+        $('#approve').focus();
+        
+        // Highlight the selected decision
+        $('input[name="Decision"]').change(function() {
+            $('input[name="Decision"]').closest('.radio').removeClass('bg-success bg-danger');
+            
+            if ($(this).val() === 'Approve') {
+                $(this).closest('.radio').addClass('bg-success');
+            } else if ($(this).val() === 'Reject') {
+                $(this).closest('.radio').addClass('bg-danger');
+            }
+        });
+        
+        // Confirmation before submitting
+        $('form').on('submit', function(e) {
+            var decision = $('input[name="Decision"]:checked').val();
+            if (!decision) {
+                alert('Please select a decision (Approve or Reject).');
+                e.preventDefault();
+                return false;
+            }
+            
+            var confirmMessage = 'Are you sure you want to ' + decision.toLowerCase() + ' this leave request?';
+            if (!confirm(confirmMessage)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    });
+</script>

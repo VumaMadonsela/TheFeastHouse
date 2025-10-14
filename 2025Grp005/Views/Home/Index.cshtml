@@ -1,0 +1,411 @@
+﻿@section Styles {
+    <style>
+        /* Import Google Fonts */
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Force hide all old layout elements */
+        #header,
+        .footer-3-bg,
+        .footer-pay-bg,
+        .error-img,
+        .container-fluid,
+        .container,
+        .row,
+        .col-md-12,
+        .col-sm-6,
+        .col-sm-12,
+        .main-content,
+        .content-area,
+        .page-content {
+            display: none !important;
+        }
+        
+        /* Reset body and wrapper */
+        body { 
+            margin: 0 !important; 
+            padding: 0 !important; 
+            overflow: hidden !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        #wrapper {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999 !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+        
+        /* Navigation */
+        .hero-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .brand-logo-img {
+            height: 8.1rem;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .nav-separator {
+            width: 1px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        /* Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            width: 100%;
+        }
+        
+        .hero-text {
+            max-width: 800px;
+            color: white;
+        }
+        
+        .hero-tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .hero-tagline::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: white;
+            margin-top: 1rem;
+            opacity: 0.6;
+        }
+        
+        .hero-headline {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: white;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .bottom-tagline {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out forwards;
+        }
+        
+        @@keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @@keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .hero-nav {
+                padding: 1.5rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                padding: 0 2rem;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .bottom-tagline {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @@media (max-width: 480px) {
+            .hero-nav {
+                padding: 1rem;
+            }
+            
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .hero-headline {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+}
+
+<section class="hero-section" style="background-image: url('https://res.cloudinary.com/do0brz4wo/image/upload/restaurantoutdoor_t7paz7.jpg');">
+    <!-- Background Image -->
+    <div class="hero-background"></div>
+    
+    <!-- Navigation -->
+    <nav class="hero-nav">
+        <a href="/" class="brand-logo">
+            <img src="https://res.cloudinary.com/do0brz4wo/image/upload/fhlogo_gqkws7.png" alt="The Feast House Logo" class="brand-logo-img">
+            The Feast House
+        </a>
+        
+        <div class="nav-links">
+            <a href="/Home/About">About</a>
+            <div class="nav-separator"></div>
+            <a href="/Home/Products">Our Menu</a>
+            <div class="nav-separator"></div>
+            <a href="/Home/Contact">Contact</a>
+            <a href="/Account/Login" class="contact-btn">Sign In</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Content -->
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-tagline fade-in">A New Way to Experience Dining</div>
+            <h1 class="hero-headline slide-up">No Reservations<br>Just Great Food</h1>
+            <p class="hero-description slide-up">
+                Get the best of dining without the hassle. No waiting lists, no complicated bookings, 
+                just exceptional food and memorable experiences.
+            </p>
+            <a href="/Home/Products" class="cta-button slide-up">Explore Our Menu</a>
+        </div>
+    </div>
+    
+    <!-- Bottom Tagline -->
+    <div class="bottom-tagline fade-in">
+        [For Food Lovers Who Go Further]
+    </div>
+</section>
+
+<script>
+    // Force hide old layout and ensure modern design displays
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add home-page class to body
+        document.body.classList.add('home-page');
+        
+        // Aggressively hide all old layout elements
+        const elementsToHide = [
+            '#header',
+            '.footer-3-bg',
+            '.footer-pay-bg',
+            '.error-img',
+            '.container-fluid',
+            '.container',
+            '.row',
+            '.col-md-12',
+            '.col-sm-6',
+            '.col-sm-12',
+            '.main-content',
+            '.content-area',
+            '.page-content'
+        ];
+        
+        elementsToHide.forEach(selector => {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+                el.style.display = 'none';
+                el.style.visibility = 'hidden';
+            });
+        });
+        
+        // Reset body and wrapper
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        
+        const wrapper = document.getElementById('wrapper');
+        if (wrapper) {
+            wrapper.style.margin = '0';
+            wrapper.style.padding = '0';
+            wrapper.style.overflow = 'hidden';
+        }
+        
+        // Ensure hero section is visible and positioned correctly
+        const heroSection = document.querySelector('.hero-section');
+        if (heroSection) {
+            heroSection.style.position = 'fixed';
+            heroSection.style.top = '0';
+            heroSection.style.left = '0';
+            heroSection.style.width = '100vw';
+            heroSection.style.height = '100vh';
+            heroSection.style.zIndex = '9999';
+        }
+        
+        // Add animation delays for staggered effect
+        const animatedElements = document.querySelectorAll('.fade-in, .slide-up');
+        
+        animatedElements.forEach((element, index) => {
+            element.style.animationDelay = (index * 0.2) + 's';
+        });
+    });
+</script>

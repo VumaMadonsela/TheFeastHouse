@@ -1,0 +1,116 @@
+﻿@model _2025Grp005.Models.JobApplication
+
+@{
+    ViewBag.Title = "Application Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4 border-0">
+        <h2 class="text-primary mb-3">Candidate Details</h2>
+        <hr />
+
+        <table class="table table-bordered">
+            <tr>
+                <th>Full Name</th>
+                <td>@Model.FullName</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+            <tr>
+                <th>Phone</th>
+                <td>@Model.Phone</td>
+            </tr>
+            <tr>
+                <th>Job Title</th>
+                <td>@(Model.JobVacancy != null ? Model.JobVacancy.Title : "N/A")</td>
+            </tr>
+            <tr>
+                <th>Department</th>
+                <td>@(Model.JobVacancy != null ? Model.JobVacancy.Department : "N/A")</td>
+            </tr>
+            <tr>
+                <th>Location</th>
+                <td>@(Model.JobVacancy != null ? Model.JobVacancy.Location : "N/A")</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>
+                    @switch (Model.Status)
+                    {
+                        case "Passed Quiz":
+                            <span class="badge bg-success">Passed Quiz</span>; break;
+                        case "Failed Quiz":
+                            <span class="badge bg-danger">Failed Quiz</span>; break;
+                        case "Video Requested":
+                            <span class="badge bg-warning text-dark">Video Requested</span>; break;
+                        case "Video Uploaded":
+                            <span class="badge bg-success">Video Uploaded</span>; break;
+                        default:
+                            <span class="badge bg-secondary">Pending</span>; break;
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Applied Date</th>
+                <td>@Model.AppliedDate.ToString("dd MMM yyyy")</td>
+            </tr>
+            <tr>
+                <th>Quiz Score</th>
+                <td>@(Model.QuizScore > 0 ? $"{Model.QuizScore}%" : "Not Taken")</td>
+            </tr>
+            <tr>
+                <th>Resume</th>
+                <td>
+                    @if (!string.IsNullOrEmpty(Model.ResumeFile))
+                    {
+                        <a href="@Url.Content("~/Uploads/Resumes/" + Model.ResumeFile)" target="_blank" class="btn btn-sm btn-outline-primary">
+                            📄 View Resume
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Resume Uploaded</span>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Video</th>
+                <td>
+                    @if (!string.IsNullOrEmpty(Model.VideoFile))
+                    {
+                        <a href="@Url.Action("DownloadVideo", "Applications", new { id = Model.Id })"
+                           class="btn btn-sm btn-outline-dark"> Download</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Video Uploaded</span>
+                    }
+                </td>
+            </tr>
+        </table>
+
+        <hr />
+
+        <div class="d-flex justify-content-between mt-3">
+            <!-- Back Button -->
+            <a href="@Url.Action("Index", "Applications")" class="btn btn-secondary">
+                ← Back to Applications
+            </a>
+
+            <!-- Delete Button -->
+            @using (Html.BeginForm("DeleteConfirmed", "Applications", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", Model.Id)
+
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to permanently delete this application?');">
+                     Delete Application
+                </button>
+            }
+
+        </div>
+    </div>
+</div>

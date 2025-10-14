@@ -1,0 +1,56 @@
+﻿@model _2025Grp005.Models.QuizViewModel
+
+@{
+    ViewBag.Title = "Candidate Quiz";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-question-circle"></i> Candidate Quiz
+            </h4>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                Please answer all questions carefully. Once submitted, your answers cannot be changed.
+            </p>
+
+            @using (Html.BeginForm("Submit", "Quiz", FormMethod.Post, new { @class = "mt-3" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ApplicationId)
+
+                <ol class="list-group list-group-numbered">
+                    @for (int i = 0; i < Model.Questions.Count; i++)
+                    {
+                        <li class="list-group-item mb-3">
+                            <p class="fw-bold">@Model.Questions[i].Question</p>
+                            @Html.HiddenFor(m => m.Questions[i].CorrectAnswer)
+
+                            <div class="ms-3">
+                                @for (int j = 0; j < Model.Questions[i].Options.Count; j++)
+                                {
+                                    var option = Model.Questions[i].Options[j];
+                                    <div class="form-check">
+                                        @Html.RadioButtonFor(m => m.Questions[i].SelectedAnswer, option,
+                                            new { @class = "form-check-input", id = $"q{i}_opt{j}" })
+                                        <label class="form-check-label" for=@($"q{i}_opt{j}")>
+                                            @option
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ol>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Submit Quiz
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@model _2025Grp005.Models.Product
+@using _2025Grp005.Models
+
+
+@{
+    ViewBag.Title = "Product details";
+}
+
+
+<div class="container padd-70 padd-bottom">
+
+    <div class="col-md-6 shop-cat-img">
+        <img src="/images/uploads/products/@Model.Id/@Model.Image" class="img-responsive" />
+    </div>
+
+    <div class="col-md-6">
+
+        <h2 class="story-top-head">@Model.Name</h2>
+        <div class="item-info">
+            <div class="available content-subhead">
+                <span>Availability</span> : in stock - @Model.Quantity
+            </div>
+            <div class="review">
+                <span>Review</span> : &nbsp;
+
+                <div class="star"><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star-o" aria-hidden="true"></i></div>
+
+            </div>
+            <div class="clearfix"></div>
+            <div class="tag">
+                <span>Tags</span> Category : @Global.GetcanameById(Model.CategoryId).ToUpper()
+            </div>
+
+            <a href="/home/addtocart?productId=@Model.Id" class="btn btn-warning">Add to Cart</a>
+
+        </div>
+
+        <div class="item-desc">
+            <h3>DESCRIPTION</h3>
+            <p>
+                @Model.Description
+            </p>
+        </div>
+
+
+
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="col-md-offset-1 col-md-10 text-center shop-des">
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"><a href="#home" aria-controls="home" role="tab" data-toggle="tab" class="shop-description tab-hover">DESCRIPTION</a></li>
+
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="home">
+                <div class="item-desc">
+                    <h3>DESCRIPTION</h3>
+                    <p>
+                        @Model.Description
+                    </p>
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+

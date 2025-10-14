@@ -1,0 +1,225 @@
+@{
+    ViewBag.Title = "Waiter Dashboard";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Welcome, @ViewBag.CurrentUser.Fullname!</h2>
+            <p class="lead">Waiter Dashboard - @DateTime.Today.ToString("dddd, MMMM dd, yyyy")</p>
+            <hr />
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong>Success!</strong> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong>Error!</strong> @TempData["Error"]
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Clock In/Out Section -->
+        <div class="col-md-6">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-clock-o"></i> Time Tracking
+                    </h3>
+                </div>
+                <div class="panel-body text-center">
+                    @if (ViewBag.IsCurrentlyClockedIn)
+                    {
+                        <div class="alert alert-info">
+                            <h4><i class="fa fa-check-circle"></i> Currently Clocked In</h4>
+                            <p><strong>Clock In Time:</strong> @(ViewBag.ClockInTime != null ? ((DateTime)ViewBag.ClockInTime).ToString("hh:mm tt") : "N/A")</p>
+                            <p><strong>Duration:</strong> <span id="duration"></span></p>
+                        </div>
+                        
+                        <a href="@Url.Action("ClockOutForm", "Waiter")" class="btn btn-danger btn-lg">
+                            <i class="fa fa-sign-out"></i> Clock Out
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <h4><i class="fa fa-clock-o"></i> Ready to Start</h4>
+                            <p>Click the button below to clock in for your shift.</p>
+                        </div>
+                        
+                        <a href="@Url.Action("ClockInForm", "Waiter")" class="btn btn-success btn-lg">
+                            <i class="fa fa-sign-in"></i> Clock In
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-tasks"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="list-group">
+                        <a href="@Url.Action("TimeRecords", "Waiter")" class="list-group-item">
+                            <i class="fa fa-history"></i> View Time Records
+                        </a>
+                        <a href="@Url.Action("MySchedule", "Waiter")" class="list-group-item">
+                            <i class="fa fa-calendar"></i> View My Schedule
+                        </a>
+                        <a href="@Url.Action("MyTasks", "Waiter")" class="list-group-item">
+                            <i class="fa fa-tasks"></i> My Tasks
+                        </a>
+                        <a href="@Url.Action("RequestLeave", "Waiter")" class="list-group-item">
+                            <i class="fa fa-calendar-plus-o"></i> Request Leave
+                        </a>
+                        <a href="@Url.Action("MyLeaveRequests", "Waiter")" class="list-group-item">
+                            <i class="fa fa-calendar-times-o"></i> My Leave Requests
+                        </a>
+                        <a href="@Url.Action("CurrentMonthPayroll", "Waiter")" class="list-group-item">
+                            <i class="fa fa-calendar"></i> Current Month Payroll
+                        </a>
+                        <a href="@Url.Action("MyPayrollHistory", "Waiter")" class="list-group-item">
+                            <i class="fa fa-money"></i> My Payroll History
+                        </a>
+                        <a href="@Url.Action("SelfAssessments", "Waiter", new { area = "Waiter" })" class="list-group-item">
+                            <i class="fa fa-star"></i> My Performance Reviews
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Records Section -->
+    @if (ViewBag.TodaysRecords != null && ((List<_2025Grp005.Models.TimeTracking>)ViewBag.TodaysRecords).Any())
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-calendar-o"></i> Today's Time Records
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Clock In</th>
+                                        <th>Clock Out</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var record in (List<_2025Grp005.Models.TimeTracking>)ViewBag.TodaysRecords)
+                                    {
+                                        <tr>
+                                            <td>@record.ClockInTime.ToString("hh:mm tt")</td>
+                                            <td>
+                                                @if (record.ClockOutTime.HasValue)
+                                                {
+                                                    @record.ClockOutTime.Value.ToString("hh:mm tt")
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (record.TotalHours.HasValue)
+                                                {
+                                                    var totalMinutes = (int)(record.TotalHours.Value * 60);
+                                                    var hours = totalMinutes / 60;
+                                                    var minutes = totalMinutes % 60;
+                                                    
+                                                    if (hours == 0)
+                                                    {
+                                                        <strong>@minutes minutes</strong>
+                                                    }
+                                                    else
+                                                    {
+                                                        <strong>@hours:@minutes.ToString("D2")</strong>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (record.Status == "Clocked In")
+                                                {
+                                                    <span class="label label-success">@record.Status</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="label label-default">@record.Status</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        @if (ViewBag.IsCurrentlyClockedIn && ViewBag.ClockInTime != null)
+        {
+            @:$(document).ready(function() {
+                @:// Update duration every second
+                @:function updateDuration() {
+                    @:var clockInTimeStr = '@(((DateTime)ViewBag.ClockInTime).ToString("yyyy-MM-ddTHH:mm:ss"))';
+                    @:var clockInTime = new Date(clockInTimeStr);
+                    @:var now = new Date();
+                    @:var diff = now - clockInTime;
+                    @:
+                    @:// Debug logging
+                    @:console.log('Clock in time:', clockInTimeStr);
+                    @:console.log('Current time:', now);
+                    @:console.log('Difference:', diff);
+                    @:
+                    @:if (diff >= 0) {
+                        @:var hours = Math.floor(diff / (1000 * 60 * 60));
+                        @:var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        @:var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        @:
+                        @:$('#duration').text(hours + 'h ' + minutes + 'm ' + seconds + 's');
+                    @:} else {
+                        @:$('#duration').text('Calculating...');
+                    @:}
+                @:}
+                @:
+                @:// Update immediately and then every second
+                @:updateDuration();
+                @:setInterval(updateDuration, 1000);
+            @:});
+        }
+    </script>
+}

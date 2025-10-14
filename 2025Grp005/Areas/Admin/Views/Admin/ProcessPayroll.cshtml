@@ -1,0 +1,367 @@
+@model _2025Grp005.Models.ProcessPayrollViewModel
+@{
+    ViewBag.Title = "Process Payroll";
+    var staffOptions = ViewBag.StaffOptions as List<SelectListItem>;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-calculator"></i> Process Payroll
+                    <small>Calculate and process staff salaries based on actual days worked</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Navigation & Bulk Action -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("PayrollDashboard")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="@Url.Action("PayrollSettings")" class="btn btn-info">
+                        <i class="fa fa-cog"></i> Payroll Settings
+                    </a>
+                    @using (Html.BeginForm("ProcessPayrollAll", "Admin", FormMethod.Post, new { @class = "d-inline", area = "Admin" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success" style="margin-left:8px;">
+                            <i class="fa fa-users"></i> Process Payroll for All Staff
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @if (Model.UserId == 0)
+            {
+                <!-- Staff Selection -->
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-user"></i> Select Staff Member
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        @using (Html.BeginForm("ProcessPayroll", "Admin", FormMethod.Get, new { @class = "form-horizontal" }))
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Staff Member:</label>
+                                <div class="col-sm-6">
+                                    <select name="userId" class="form-control" required>
+                                        <option value="">-- Select Staff Member --</option>
+                                        @if (staffOptions != null)
+                                        {
+                                            foreach (var option in staffOptions)
+                                            {
+                                                <option value="@option.Value">@option.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa fa-calculator"></i> Calculate Payroll
+                                    </button>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="alert alert-info">
+                            <i class="fa fa-info-circle"></i>
+                            <strong>Payroll Calculation:</strong> Salaries are calculated based on actual days worked. Each staff member is paid their daily rate for each day they worked, with automatic deduction of PAYE and UIF taxes, plus any configured bonuses minus additional deductions.
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Payroll Calculation Results -->
+                using (Html.BeginForm("ProcessPayroll", "Admin", FormMethod.Post, new { @class = "form-horizontal", area = "Admin" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.UserId)
+                    @Html.HiddenFor(m => m.StaffName)
+                    @Html.HiddenFor(m => m.Role)
+                    @Html.HiddenFor(m => m.PeriodStart)
+                    @Html.HiddenFor(m => m.PeriodEnd)
+                    @Html.HiddenFor(m => m.DaysWorked)
+                    @Html.HiddenFor(m => m.DailyRate)
+                    @Html.HiddenFor(m => m.BaseSalary)
+                    @Html.HiddenFor(m => m.BonusAmount)
+                    @Html.HiddenFor(m => m.DeductionAmount)
+                    @Html.HiddenFor(m => m.PAYE)
+                    @Html.HiddenFor(m => m.UIF)
+                    @Html.HiddenFor(m => m.NetSalary)
+                    @Html.HiddenFor(m => m.BonusDescription)
+                    @Html.HiddenFor(m => m.DeductionDescription)
+
+                    <!-- Staff Information -->
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-user"></i> Staff Information
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="dl-horizontal">
+                                        <dt>Staff Member:</dt>
+                                        <dd>@Model.StaffName</dd>
+                                        
+                                        <dt>Role:</dt>
+                                        <dd>
+                                            <span class="label @(Model.Role == "Driver" ? "label-info" : Model.Role == "Waiter" ? "label-success" : Model.Role == "Chef" ? "label-warning" : "label-default")">
+                                                @Model.Role
+                                            </span>
+                                        </dd>
+                                        
+                                        <dt>Daily Rate:</dt>
+                                        <dd>R @Model.DailyRate.ToString("N2")</dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="dl-horizontal">
+                                        <dt>Period:</dt>
+                                        <dd>@Model.PeriodStart.ToString("dd MMM yyyy") - @Model.PeriodEnd.ToString("dd MMM yyyy")</dd>
+                                        
+                                        <dt>Days Worked:</dt>
+                                        <dd><strong>@Model.DaysWorked</strong> days</dd>
+                                        
+                                        <dt>Work Percentage:</dt>
+                                        <dd>@Math.Round((double)Model.DaysWorked / 30 * 100, 1)% of period</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Salary Breakdown -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">
+                                        <i class="fa fa-list"></i> Payroll Items Breakdown
+                                    </h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>Item</th>
+                                                    <th>Description</th>
+                                                    <th class="text-right">Amount</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Base Salary -->
+                                                <tr>
+                                                    <td><span class="label label-primary">Base Salary</span></td>
+                                                    <td>Salary for @Model.DaysWorked days (Daily rate × @Model.DaysWorked days)</td>
+                                                    <td class="text-right">
+                                                        <span class="text-success">R @Model.BaseSalary.ToString("N2")</span>
+                                                    </td>
+                                                </tr>
+                                                
+                                                <!-- Bonus -->
+                                                @if (Model.BonusAmount > 0)
+                                                {
+                                                    <tr>
+                                                        <td><span class="label label-success">Bonus</span></td>
+                                                        <td>@(string.IsNullOrEmpty(Model.BonusDescription) ? "Performance bonus" : Model.BonusDescription)</td>
+                                                        <td class="text-right">
+                                                            <span class="text-success">+R @Model.BonusAmount.ToString("N2")</span>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                                
+                                                <!-- PAYE Tax -->
+                                                <tr>
+                                                    <td><span class="label label-danger">PAYE Tax</span></td>
+                                                    <td>Pay As You Earn tax deduction</td>
+                                                    <td class="text-right">
+                                                        <span class="text-danger">-R @Model.PAYE.ToString("N2")</span>
+                                                    </td>
+                                                </tr>
+                                                
+                                                <!-- UIF -->
+                                                <tr>
+                                                    <td><span class="label label-danger">UIF</span></td>
+                                                    <td>Unemployment Insurance Fund (1%)</td>
+                                                    <td class="text-right">
+                                                        <span class="text-danger">-R @Model.UIF.ToString("N2")</span>
+                                                    </td>
+                                                </tr>
+                                                
+                                                <!-- Other Deductions -->
+                                                @if (Model.DeductionAmount > 0)
+                                                {
+                                                    <tr>
+                                                        <td><span class="label label-danger">Deduction</span></td>
+                                                        <td>@(string.IsNullOrEmpty(Model.DeductionDescription) ? "Additional deductions" : Model.DeductionDescription)</td>
+                                                        <td class="text-right">
+                                                            <span class="text-danger">-R @Model.DeductionAmount.ToString("N2")</span>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                                
+                                                <!-- Net Salary -->
+                                                <tr class="success">
+                                                    <th>Net Salary</th>
+                                                    <th>Take-home pay</th>
+                                                    <th class="text-right">
+                                                        <strong>R @Model.NetSalary.ToString("N2")</strong>
+                                                    </th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Salary Summary -->
+                            <div class="panel panel-success">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">
+                                        <i class="fa fa-money"></i> Salary Summary
+                                    </h3>
+                                </div>
+                                <div class="panel-body">
+                                    <dl class="dl-horizontal">
+                                        <dt>Base Salary:</dt>
+                                        <dd>R @Model.BaseSalary.ToString("N2")</dd>
+                                        
+                                        @if (Model.BonusAmount > 0)
+                                        {
+                                            <dt>Bonus:</dt>
+                                            <dd class="text-success">+R @Model.BonusAmount.ToString("N2")</dd>
+                                        }
+                                        
+                                        <dt>Gross Salary:</dt>
+                                        <dd>R @((Model.BaseSalary + Model.BonusAmount).ToString("N2"))</dd>
+                                        
+                                        <dt>PAYE Tax:</dt>
+                                        <dd class="text-danger">-R @Model.PAYE.ToString("N2")</dd>
+                                        
+                                        <dt>UIF:</dt>
+                                        <dd class="text-danger">-R @Model.UIF.ToString("N2")</dd>
+                                        
+                                        @if (Model.DeductionAmount > 0)
+                                        {
+                                            <dt>Other Deductions:</dt>
+                                            <dd class="text-danger">-R @Model.DeductionAmount.ToString("N2")</dd>
+                                        }
+                                        
+                                        <dt><strong>Net Salary:</strong></dt>
+                                        <dd><strong class="text-success">R @Model.NetSalary.ToString("N2")</strong></dd>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            <!-- Additional Notes -->
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">
+                                        <i class="fa fa-sticky-note"></i> Notes
+                                    </h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="form-group">
+                                        <textarea name="notes" class="form-control" rows="4" placeholder="Add any additional notes about this payroll..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="panel panel-default">
+                        <div class="panel-body text-center">
+                            <a href="@Url.Action("ProcessPayroll")" class="btn btn-default">
+                                <i class="fa fa-arrow-left"></i> Select Different Staff
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fa fa-check"></i> Process Payroll (R @Model.NetSalary.ToString("N2"))
+                            </button>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Debug form submission
+            $('form').on('submit', function(e) {
+                console.log('Form submitted');
+                console.log('Form action:', $(this).attr('action'));
+                console.log('Form method:', $(this).attr('method'));
+                
+                // Check if all required fields are filled
+                var userId = $('input[name="UserId"]').val();
+                var staffName = $('input[name="StaffName"]').val();
+                var netSalary = $('input[name="NetSalary"]').val();
+                
+                console.log('UserId:', userId);
+                console.log('StaffName:', staffName);
+                console.log('NetSalary:', netSalary);
+                
+                if (!userId || userId == '0') {
+                    // Allow bulk form (no userId) to pass without alerting
+                    if ($(this).attr('action').toLowerCase().indexOf('processpayrollall') === -1) {
+                        alert('Error: UserId is missing or invalid');
+                        e.preventDefault();
+                        return false;
+                    }
+                }
+                
+                if (!staffName && $(this).attr('action').toLowerCase().indexOf('processpayrollall') === -1) {
+                    alert('Error: StaffName is missing');
+                    e.preventDefault();
+                    return false;
+                }
+                
+                if (!netSalary && $(this).attr('action').toLowerCase().indexOf('processpayrollall') === -1) {
+                    alert('Error: NetSalary is missing or invalid');
+                    e.preventDefault();
+                    return false;
+                }
+                
+                console.log('Form validation passed, proceeding with submission...');
+            });
+            
+            // Debug button click
+            $('button[type="submit"]').on('click', function(e) {
+                console.log('Submit button clicked');
+                console.log('Button text:', $(this).text());
+            });
+        });
+    </script>
+}

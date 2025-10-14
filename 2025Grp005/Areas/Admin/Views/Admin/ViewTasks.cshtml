@@ -1,0 +1,260 @@
+@model _2025Grp005.Models.TaskListViewModel
+
+@{
+    ViewBag.Title = "View Tasks";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-tasks"></i> Task Management
+                    <small>View and manage assigned tasks</small>
+                    <a href="@Url.Action("AssignTask", "Admin")" class="btn btn-primary pull-right">
+                        <i class="fa fa-plus"></i> Assign New Task
+                    </a>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Filters -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-filter"></i> Filter Tasks
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("ViewTasks", "Admin", FormMethod.Get, new { @class = "form-inline" }))
+                    {
+                        <div class="form-group">
+                            <label for="filterDate">Date:</label>
+                            @Html.TextBox("filterDate", Model.FilterDate?.ToString("yyyy-MM-dd"), new { @class = "form-control", @type = "date" })
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterStaffId">Staff:</label>
+                            @Html.DropDownList("filterStaffId", Model.StaffMembers, new { @class = "form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterStatus">Status:</label>
+                            @Html.DropDownList("filterStatus", Model.StatusOptions, new { @class = "form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterPriority">Priority:</label>
+                            @Html.DropDownList("filterPriority", Model.PriorityOptions, new { @class = "form-control" })
+                        </div>
+
+                        <button type="submit" class="btn btn-info">
+                            <i class="fa fa-search"></i> Filter
+                        </button>
+                        <a href="@Url.Action("ViewTasks", "Admin")" class="btn btn-default">
+                            <i class="fa fa-refresh"></i> Clear
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Tasks Summary -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-tasks fa-2x"></i>
+                            <h4>@Model.Tasks.Count</h4>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-clock-o fa-2x"></i>
+                            <h4>@Model.Tasks.Count(t => t.Status == "Assigned")</h4>
+                            <p>Assigned</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-spinner fa-2x"></i>
+                            <h4>@Model.Tasks.Count(t => t.Status == "In Progress")</h4>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-check-circle fa-2x"></i>
+                            <h4>@Model.Tasks.Count(t => t.Status == "Completed")</h4>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-list"></i> Tasks List
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (Model.Tasks != null && Model.Tasks.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fa fa-list-ol"></i> #</th>
+                                        <th><i class="fa fa-tasks"></i> Task</th>
+                                        <th><i class="fa fa-user"></i> Assigned To</th>
+                                        <th><i class="fa fa-calendar"></i> Date</th>
+                                        <th><i class="fa fa-flag"></i> Priority</th>
+                                        <th><i class="fa fa-info-circle"></i> Status</th>
+                                        <th><i class="fa fa-cogs"></i> Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int counter = 1; }
+                                    @foreach (var task in Model.Tasks)
+                                    {
+                                        var priorityClass = task.Priority == "Urgent" ? "danger" : 
+                                                           task.Priority == "High" ? "warning" : 
+                                                           task.Priority == "Medium" ? "info" : "default";
+                                        
+                                        var statusClass = task.Status == "Completed" ? "success" :
+                                                         task.Status == "In Progress" ? "info" :
+                                                         task.Status == "Cancelled" ? "danger" : "warning";
+                                        
+                                        <tr>
+                                            <td>@counter</td>
+                                            <td>
+                                                <strong>@task.Title</strong><br />
+                                                <small class="text-muted">@task.Description</small>
+                                                @if (!string.IsNullOrEmpty(task.Notes))
+                                                {
+                                                    <br /><em class="text-info">Notes: @task.Notes</em>
+                                                }
+                                            </td>
+                                            <td>
+                                                <strong>@(string.IsNullOrWhiteSpace(task.AssignedToUser?.Fullname) ? (string.IsNullOrWhiteSpace(task.AssignedToUser?.Email) ? ("User #" + task.AssignedToUserId) : task.AssignedToUser.Email) : task.AssignedToUser.Fullname)</strong><br />
+                                                <small class="text-muted">
+                                                    @(
+                                                        task.AssignedToUser?.Type == "W" ? "Waiter" :
+                                                        task.AssignedToUser?.Type == "D" ? "Driver" :
+                                                        "Unknown"
+                                                    )
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <strong>@task.TaskDate.ToString("dddd")</strong><br />
+                                                <small>@task.TaskDate.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                            <td>
+                                                <span class="label label-@priorityClass">
+                                                    @task.Priority
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="label label-@statusClass">
+                                                    @task.Status
+                                                </span>
+                                                @if (task.CompletedDate.HasValue)
+                                                {
+                                                    <br /><small class="text-muted">Completed: @task.CompletedDate.Value.ToString("MMM dd, hh:mm")</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (task.Status != "Completed" && task.Status != "Cancelled")
+                                                {
+                                                    using (Html.BeginForm("UpdateTaskStatus", "Admin", FormMethod.Post, new { style = "display:inline" }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        @Html.Hidden("taskId", task.Id)
+                                                        @Html.Hidden("status", "Completed")
+                                                        <button type="submit" class="btn btn-success btn-xs" 
+                                                                onclick="return confirm('Mark this task as completed?')">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    }
+                                                    
+                                                    using (Html.BeginForm("UpdateTaskStatus", "Admin", FormMethod.Post, new { style = "display:inline" }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        @Html.Hidden("taskId", task.Id)
+                                                        @Html.Hidden("status", "Cancelled")
+                                                        <button type="submit" class="btn btn-danger btn-xs" 
+                                                                onclick="return confirm('Cancel this task?')">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <em class="text-muted">Final</em>
+                                                }
+                                            </td>
+                                        </tr>
+                                        counter++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info text-center">
+                            <i class="fa fa-info-circle fa-3x"></i>
+                            <h4>No Tasks Found</h4>
+                            <p>No tasks match your current filter criteria. Try adjusting the filters or assign a new task.</p>
+                            <a href="@Url.Action("AssignTask", "Admin")" class="btn btn-primary">
+                                <i class="fa fa-plus"></i> Assign First Task
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-group {
+        margin-right: 15px;
+    }
+    .form-group label {
+        margin-right: 5px;
+        font-weight: bold;
+    }
+    tr.danger {
+        background-color: #f2dede !important;
+    }
+    .table > tbody > tr.danger > td {
+        background-color: #f2dede;
+    }
+</style>

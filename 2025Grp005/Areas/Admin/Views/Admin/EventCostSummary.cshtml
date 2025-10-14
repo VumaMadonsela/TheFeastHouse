@@ -1,0 +1,96 @@
+﻿@model _2025Grp005.Models.EventBooking
+
+@{
+    ViewBag.Title = "Event Cost Summary";
+}
+
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NumberofGuests)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NumberofGuests)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Eventdatetime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Eventdatetime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Eventtime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Eventtime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.End)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.End)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MenuCost)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MenuCost)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BookingFee)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BookingFee)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EventCost)
+        </dt>
+
+        <dd>
+            <h3>R @Html.DisplayFor(model => model.EventCost)</h3> 
+        </dd>
+        <a href="/admin/admin/AutoAssignWaitresses?evid=@Model.Id" class="btn btn-info btn-sm">Continue to View Assigned Waitresses</a>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Back to List", "neweventbookings")
+</p>

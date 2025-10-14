@@ -1,0 +1,73 @@
+﻿@model IEnumerable<_2025Grp005.Models.Ingredient>
+@{
+    Layout = null;
+}
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Id)
+        </th>
+        <th>
+            Name
+        </th>
+        <th>
+            Price
+        </th>
+        <th>
+            Barcode
+        </th>
+        <th>
+            Barcode Image
+        </th>
+        <th>
+            Quantity
+        </th>
+        <th>
+            Supplier
+        </th>
+        <th>
+            Info
+        </th>
+        <th>
+
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Id)
+        </td>
+        <td>
+            @item.Name
+        </td>
+        <td>
+            @item.Price
+        </td>
+        <td>
+            @item.Barcode
+        </td>
+        <td>
+            <img src="/images/uploads/barcodes/@item.BarcodeImage" style="height:50px;width:100px" />
+        </td>
+        <td>
+            @item.Quantity
+        </td>
+        <td>
+            @item.Supplier.Name
+        </td>
+        <td>
+            <a href="#" title="@item.Description">ℹ️</a>
+        </td>
+        <th>
+            <a href="/admin/admin/UpdateIngredientinfo?id=@item.Id" class="btn btn-group-sm">Update</a>
+        </th>
+    </tr>
+    }
+
+
+
+</table>

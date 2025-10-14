@@ -1,0 +1,92 @@
+﻿@model IEnumerable<_2025Grp005.Models.JobVacancy>
+
+@{
+    ViewBag.Title = "Available Vacancies";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">Available Vacancies</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No job vacancies available at the moment.</div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>Department</th>
+                        <th>Location</th>
+                        <th>Closing Date</th>
+                        <th>Description</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var job in Model)
+                    {
+                        <tr>
+                            <td><strong>@job.Title</strong></td>
+                            <td>@job.Department</td>
+                            <td>@job.Location</td>
+                            <td>@job.ClosingDate.ToString("dd MMM yyyy")</td>
+
+                            <td style="max-width: 300px;">
+                                <div>
+                                    @{
+                                        var shortDesc = job.Description?.Length > 150
+                                            ? job.Description.Substring(0, 150) + "..."
+                                            : job.Description;
+                                    }
+                                    <span>@shortDesc</span>
+
+                                    @if (!string.IsNullOrEmpty(job.Description) && job.Description.Length > 150)
+                                    {
+                                        <a href="javascript:void(0);" class="text-decoration-none text-primary view-more" data-full="@job.Description">
+                                            View More
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+
+                            <td>
+                                @{
+                                    bool hasApplied = ViewBag.AppliedJobIds != null &&
+                                                      ((List<int>)ViewBag.AppliedJobIds).Contains(job.Id);
+                                }
+
+                                @if (hasApplied)
+                                {
+                                    <a href="@Url.Action("Track", "Applications", new { jobId = job.Id })"
+                                       class="btn btn-sm btn-info">Track Application</a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Apply", "Applications", new { jobId = job.Id })"
+                                       class="btn btn-sm btn-success">Apply</a>
+                                }
+                            </td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Script for expanding job descriptions -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".view-more").click(function () {
+            var fullText = $(this).data("full");
+            var cell = $(this).closest("td");
+            cell.html("<span>" + fullText + "</span>");
+        });
+    });
+</script>

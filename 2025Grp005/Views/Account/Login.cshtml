@@ -1,0 +1,297 @@
+﻿@model _2025Grp005.Models.Loginvm
+
+@section Styles {
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body, html {
+            height: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden !important;
+        }
+        #header, .footer-3-bg, .footer-pay-bg, .error-img, .container-fluid, .container, .row, .col-md-12, .col-sm-6, .col-sm-12, .main-content, .content-area, .page-content {
+            display: none !important;
+        }
+        .login-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+        .login-image-side {
+            flex: 1;
+            position: relative;
+            background-image: url('https://res.cloudinary.com/do0brz4wo/image/upload/loginfood_nr5pn3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .login-image-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        .login-image-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        .login-image-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+        .login-image-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        .back-home-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .back-home-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        .login-form-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            padding: 2rem;
+        }
+        .login-form-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .login-form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .login-form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+        .login-form-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-input.error {
+            border-color: #e53e3e;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .checkbox-input {
+            margin-right: 0.75rem;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            cursor: pointer;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        .create-account-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .create-account-btn:hover {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+        }
+        .validation-message {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .validation-summary {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .login-container { flex-direction: column; }
+            .login-image-side { flex: none; height: 40vh; }
+            .login-form-side { flex: 1; padding: 1rem; }
+            .login-form-container { padding: 2rem 1.5rem; margin: 0; border-radius: 0; box-shadow: none; }
+            .login-image-title { font-size: 2rem; }
+            .login-form-title { font-size: 1.75rem; }
+        }
+        @@media (max-width: 480px) {
+            .login-image-side { height: 30vh; }
+            .login-form-container { padding: 1.5rem 1rem; }
+            .login-image-title { font-size: 1.75rem; }
+            .login-form-title { font-size: 1.5rem; }
+        }
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        .slide-up { animation: slideUp 0.6s ease-out; }
+        @@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+}
+
+<div class="login-container">
+    <!-- Left Side - Image -->
+    <div class="login-image-side fade-in">
+        <a href="/" class="back-home-link">← Back to Home</a>
+        <div class="login-image-content">
+            <h1 class="login-image-title">Welcome Back</h1>
+            <p class="login-image-subtitle">Experience the finest dining at The Feast House. Sign in to access your account and explore our exclusive menu.</p>
+        </div>
+    </div>
+    <!-- Right Side - Login Form -->
+    <div class="login-form-side">
+        <div class="login-form-container slide-up">
+            <div class="login-form-header">
+                <h2 class="login-form-title">Sign In</h2>
+                <p class="login-form-subtitle">Enter your credentials to access your account</p>
+            </div>
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="validation-summary">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    </div>
+                }
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-input", placeholder = "Enter your email" } })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "validation-message" })
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-input", placeholder = "Enter your password", type = "password" } })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "validation-message" })
+                </div>
+                <div class="checkbox-group">
+                    @Html.EditorFor(model => model.Rememberme, new { htmlAttributes = new { @class = "checkbox-input" } })
+                    <label class="checkbox-label">Remember me</label>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+                <a href="/account/createaccount" class="create-account-btn">Create New Account</a>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    // Add animation delays for staggered effect and ensure proper styling
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hide any existing header/footer elements
+        const header = document.querySelector('#header');
+        const footer = document.querySelector('.footer-3-bg, .footer-pay-bg');
+        const errorImg = document.querySelector('.error-img');
+        if (header) header.style.display = 'none';
+        if (footer) footer.style.display = 'none';
+        if (errorImg) errorImg.style.display = 'none';
+        // Ensure body takes full height
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        // Add animation delays for staggered effect
+        const animatedElements = document.querySelectorAll('.fade-in, .slide-up');
+        animatedElements.forEach((element, index) => {
+            element.style.animationDelay = (index * 0.2) + 's';
+        });
+    });
+</script>

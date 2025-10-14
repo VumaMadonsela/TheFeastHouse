@@ -1,0 +1,31 @@
+﻿@model IEnumerable<_2025Grp005.Models.EventWaitress>
+
+@{
+    ViewBag.Title = "Event Waitresses";
+}
+
+
+
+<table class="table">
+    <tr>
+        <th>
+            Surname
+        </th>
+        <th>
+            Name
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.Waitressprofile.Surname
+        </td>
+        <td>
+            @item.Waitressprofile.Name
+        </td>
+       
+    </tr>
+}
+
+</table>

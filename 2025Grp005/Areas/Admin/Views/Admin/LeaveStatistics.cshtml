@@ -1,0 +1,245 @@
+@model _2025Grp005.Models.LeaveStatisticsViewModel
+@{
+    ViewBag.Title = "Leave Statistics";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-bar-chart"></i> Leave Statistics
+                    <small>Overview of leave requests for @Model.CurrentYear</small>
+                </h1>
+            </div>
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("ViewLeaveRequests")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Leave Requests
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Statistics -->
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <h2>@Model.TotalRequests</h2>
+                            <p><strong>Total Requests</strong></p>
+                            <p><small>@Model.CurrentYear</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <h2>@Model.PendingRequests</h2>
+                            <p><strong>Pending</strong></p>
+                            <p><small>Awaiting Review</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <h2>@Model.ApprovedRequests</h2>
+                            <p><strong>Approved</strong></p>
+                            <p><small>@Model.CurrentYear</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-danger">
+                        <div class="panel-body text-center">
+                            <h2>@Model.RejectedRequests</h2>
+                            <p><strong>Rejected</strong></p>
+                            <p><small>@Model.CurrentYear</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <h2>@Model.TotalLeaveDays</h2>
+                            <p><strong>Leave Days</strong></p>
+                            <p><small>Approved @Model.CurrentYear</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="panel panel-default">
+                        <div class="panel-body text-center">
+                            @{
+                                var approvalRate = Model.TotalRequests > 0 ? Math.Round((double)Model.ApprovedRequests / Model.TotalRequests * 100, 1) : 0;
+                            }
+                            <h2>@approvalRate%</h2>
+                            <p><strong>Approval Rate</strong></p>
+                            <p><small>@Model.CurrentYear</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Charts -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-pie-chart"></i> Request Status Distribution
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            @if (Model.TotalRequests > 0)
+                            {
+                                <div class="progress" style="height: 30px; margin-bottom: 20px;">
+                                    @{
+                                        var approvedPercentage = Math.Round((double)Model.ApprovedRequests / Model.TotalRequests * 100, 1);
+                                        var rejectedPercentage = Math.Round((double)Model.RejectedRequests / Model.TotalRequests * 100, 1);
+                                        var pendingPercentage = Math.Round((double)Model.PendingRequests / Model.TotalRequests * 100, 1);
+                                    }
+                                    
+                                    <div class="progress-bar progress-bar-success" style="width: @approvedPercentage%">
+                                        @if (approvedPercentage > 10)
+                                        {
+                                            <span>Approved (@approvedPercentage%)</span>
+                                        }
+                                    </div>
+                                    <div class="progress-bar progress-bar-warning" style="width: @pendingPercentage%">
+                                        @if (pendingPercentage > 10)
+                                        {
+                                            <span>Pending (@pendingPercentage%)</span>
+                                        }
+                                    </div>
+                                    <div class="progress-bar progress-bar-danger" style="width: @rejectedPercentage%">
+                                        @if (rejectedPercentage > 10)
+                                        {
+                                            <span>Rejected (@rejectedPercentage%)</span>
+                                        }
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p>
+                                            <span class="badge" style="background-color: #5cb85c;">@Model.ApprovedRequests</span>
+                                            Approved (@approvedPercentage%)
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p>
+                                            <span class="badge" style="background-color: #f0ad4e;">@Model.PendingRequests</span>
+                                            Pending (@pendingPercentage%)
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p>
+                                            <span class="badge" style="background-color: #d9534f;">@Model.RejectedRequests</span>
+                                            Rejected (@rejectedPercentage%)
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted text-center">
+                                    <i class="fa fa-info-circle"></i> No leave requests available for @Model.CurrentYear
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-calendar"></i> Key Metrics
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <dl class="dl-horizontal">
+                                <dt>Total Requests:</dt>
+                                <dd>@Model.TotalRequests requests in @Model.CurrentYear</dd>
+                                
+                                <dt>Approval Rate:</dt>
+                                <dd>@approvalRate% of requests approved</dd>
+                                
+                                <dt>Average Days:</dt>
+                                <dd>
+                                    @if (Model.ApprovedRequests > 0)
+                                    {
+                                        @Math.Round((double)Model.TotalLeaveDays / Model.ApprovedRequests, 1)
+                                    }
+                                    else
+                                    {
+                                        @:0
+                                    }
+                                    days per approved request
+                                </dd>
+                                
+                                <dt>Pending Review:</dt>
+                                <dd>
+                                    @Model.PendingRequests request(s) awaiting decision
+                                    @if (Model.PendingRequests > 0)
+                                    {
+                                        <a href="@Url.Action("ViewLeaveRequests", new { filterStatus = "Pending" })" class="btn btn-xs btn-warning">
+                                            <i class="fa fa-eye"></i> Review
+                                        </a>
+                                    }
+                                </dd>
+                                
+                                <dt>This Year:</dt>
+                                <dd>@Model.TotalLeaveDays total leave days approved</dd>
+                                
+                                <dt>Last Updated:</dt>
+                                <dd>@DateTime.Now.ToString("dd MMM yyyy HH:mm")</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bolt"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("ViewLeaveRequests")" class="btn btn-primary btn-block">
+                                <i class="fa fa-list"></i><br />
+                                All Leave Requests
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("ViewLeaveRequests", new { filterStatus = "Pending" })" class="btn btn-warning btn-block">
+                                <i class="fa fa-clock-o"></i><br />
+                                Pending Requests (@Model.PendingRequests)
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("ViewLeaveRequests", new { filterStatus = "Approved" })" class="btn btn-success btn-block">
+                                <i class="fa fa-check"></i><br />
+                                Approved Requests
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Index")" class="btn btn-info btn-block">
+                                <i class="fa fa-tachometer"></i><br />
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,202 @@
+﻿@model _2025Grp005.Models.EventBooking
+
+@{
+    ViewBag.Title = "Approve booking";
+}
+
+
+<head>
+    <meta charset="UTF-8" />
+    <link href="w3.css" type="text/css" rel="stylesheet" />
+
+    <style type="text/css">
+        .m-signature-pad--body canvas {
+            position: relative;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 250px;
+            border: 1px solid #CCCCCC;
+        }
+    </style>
+
+</head>
+<div class="mt-3">
+    @Html.ActionLink("BACK", "EventIngredients", new { evid = Request.QueryString["evid"] }, new { @class = "btn btn-info me-2" })
+
+</div>
+@using (Html.BeginForm("Approvebooking", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "myForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.Id)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NumberofGuests, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.NumberofGuests, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NumberofGuests, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Eventdatetime, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.Eventdatetime, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Eventdatetime, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.End, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.End, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.End, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Trackingstatus, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.Trackingstatus, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Trackingstatus, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MenuCost, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.MenuCost, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MenuCost, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            @Html.Label("Approval signature", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+
+                <div id="signature-pad" class="m-signature-pad">
+                    <div class="m-signature-pad--body">
+                        <canvas></canvas>
+                        <input type="hidden" hidden name="signature" id="signature" value="">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="SUBMIT" class="btn btn-warning" />
+            </div>
+        </div>
+    </div>
+}
+
+<div class="mt-3">
+    @Html.ActionLink("BACK", "EventIngredients", new { evid = Request.QueryString["evid"] }, new { @class = "btn btn-info me-2" })
+</div>
+
+
+<script src="~/Sign/signature_pad.js"></script>
+<script type="text/javascript">
+    var wrapper = document.getElementById("signature-pad"),
+        canvas = wrapper.querySelector("canvas"),
+        signaturePad;
+
+    /**
+    *  Behandlung der Größenänderung der Unterschriftenfelds
+    */
+    function resizeCanvas() {
+        var oldContent = signaturePad.toData();
+        var ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        signaturePad.clear();
+        signaturePad.fromData(oldContent);
+    }
+
+
+    /**
+    *  Speichern des Inhaltes als Bild
+    */
+    function download(filename) {
+        var blob = dataURLToBlob(signaturePad.toDataURL());
+        var url = window.URL.createObjectURL(blob);
+
+        var a = document.createElement("a");
+        a.style = "display: none";
+        a.href = url;
+        a.download = filename;
+
+        document.body.appendChild(a);
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+    }
+
+    /**
+    * DataURL in Binär umwandeln
+    */
+    function dataURLToBlob(dataURL) {
+        // Code von https://github.com/ebidel/filer.js
+        var parts = dataURL.split(';base64,');
+        var contentType = parts[0].split(":")[1];
+        var raw = window.atob(parts[1]);
+        var rawLength = raw.length;
+        var uInt8Array = new Uint8Array(rawLength);
+
+        for (var i = 0; i < rawLength; ++i) {
+            uInt8Array[i] = raw.charCodeAt(i);
+        }
+
+        return new Blob([uInt8Array], { type: contentType });
+    }
+
+    /**
+    * Behanlung beim Absenden, damit der Inhalt des Canvas
+    * übermittelt werden kann, wird dieser als DataURL dem
+    * versteckten Feld zugewiesen
+    */
+    function submitForm() {
+
+        document.getElementById('signature').value = signaturePad.toDataURL();
+
+
+
+        $("#myForm").submit();
+    }
+
+
+    var signaturePad = new SignaturePad(canvas);
+    signaturePad.minWidth = 1; //minimale Breite des Stiftes
+    signaturePad.maxWidth = 5; //maximale Breite des Stiftes
+    signaturePad.penColor = "#000000"; //Stiftfarbe
+    signaturePad.backgroundColor = "#FFFFFF"; //Hintergrundfarbe
+
+    window.onresize = resizeCanvas;
+    resizeCanvas();
+
+</script>
+

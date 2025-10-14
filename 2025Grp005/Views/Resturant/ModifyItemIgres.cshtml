@@ -1,0 +1,32 @@
+﻿@model IEnumerable<_2025Grp005.Models.CustomMenuItemIngre>
+
+@{
+    Layout = null;
+}
+
+<table class="table">
+    <tr>
+        <th>
+            Name
+        </th>
+        <th>
+            Price
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.Ingredient.Name
+        </td>
+        <td>
+           R @item.Ingredient.Price
+        </td>
+        <td>
+            <a href="/Resturant/RemoveMenuIngr?evid=@item.EventMenu.EventId&cmiiid=@item.Id" class="btn btn-danger btn-sm" >Remove ❌</a>
+        </td>
+    </tr>
+}
+
+</table>

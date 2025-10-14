@@ -1,0 +1,255 @@
+@model _2025Grp005.Models.TaskAssignmentViewModel
+
+@{
+    ViewBag.Title = "Assign Task";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-tasks"></i> Assign Task
+                    <small>Assign tasks to staff members</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Task Assignment Form -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-plus-circle"></i> New Task Assignment
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("AssignTask", "Admin", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <!-- Task Date moved to the top -->
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TaskDate, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(model => model.TaskDate, new { @class = "form-control", @type = "date", @id = "taskDate" })
+                                @Html.ValidationMessageFor(model => model.TaskDate, "", new { @class = "text-danger" })
+                                <div id="scheduledDatesInfo" class="help-block" style="display: none;">
+                                    <i class="fa fa-info-circle"></i> <span class="text-info">Available scheduled dates will be shown here</span>
+                                </div>
+                                <div id="noScheduleWarning" class="help-block" style="display: none;">
+                                    <i class="fa fa-exclamation-triangle text-warning"></i>
+                                    <span class="text-warning">This staff member has no upcoming scheduled shifts</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Staff selection -->
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.AssignedToUserId, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.DropDownListFor(model => model.AssignedToUserId, Model.StaffMembers, "-- Select Staff Member --", new { @class = "form-control", @id = "staffSelect" })
+                                @Html.ValidationMessageFor(model => model.AssignedToUserId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Title with suggestions -->
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Title, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control", placeholder = "Type a title or choose a suggestion", list = "taskTitleSuggestions" })
+                                <datalist id="taskTitleSuggestions">
+                                    <option value="Prep ingredients"></option>
+                                    <option value="Clean workstation"></option>
+                                    <option value="Inventory count"></option>
+                                    <option value="Serve tables"></option>
+                                    <option value="Deliver orders"></option>
+                                </datalist>
+                                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Description, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = "4", placeholder = "Provide detailed task description" })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Priority, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.DropDownListFor(model => model.Priority, Model.Priorities, "-- Select Priority --", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Priority, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-check"></i> Assign Task
+                                </button>
+                                <a href="@Url.Action("ViewTasks", "Admin")" class="btn btn-default">
+                                    <i class="fa fa-list"></i> View All Tasks
+                                </a>
+                                <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-left"></i> Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Quick Help -->
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-info-circle"></i> Task Assignment Guidelines
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5><i class="fa fa-lightbulb-o"></i> Best Practices:</h5>
+                            <ul>
+                                <li>Use clear, specific task titles</li>
+                                <li>Provide detailed descriptions</li>
+                                <li>Set realistic due times</li>
+                                <li>Choose appropriate priority levels</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fa fa-flag"></i> Priority Levels:</h5>
+                            <ul>
+                                <li><strong>Urgent:</strong> Needs immediate attention</li>
+                                <li><strong>High:</strong> Important, complete today</li>
+                                <li><strong>Medium:</strong> Standard priority</li>
+                                <li><strong>Low:</strong> Can be done when time permits</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    var scheduledDates = [];
+
+    // Handle staff member selection change
+    $('#staffSelect').change(function() {
+        var staffId = $(this).val();
+        
+        if (staffId) {
+            // Clear previous dates info
+            $('#scheduledDatesInfo').hide();
+            $('#noScheduleWarning').hide();
+            
+            // Get scheduled dates for selected staff member
+            $.get('@Url.Action("GetScheduledDates", "Admin")', { staffId: staffId })
+                .done(function(response) {
+                    if (response.success) {
+                        scheduledDates = response.dates;
+                        
+                        if (scheduledDates.length > 0) {
+                            // Show available dates
+                            var datesHtml = '<strong>Scheduled work dates:</strong><br/>';
+                            datesHtml += '<div class="scheduled-dates-list">';
+                            
+                            scheduledDates.forEach(function(dateInfo) {
+                                datesHtml += '<div class="scheduled-date-item" data-date="' + dateInfo.date + '" style="margin: 5px 0; padding: 8px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; background: #f9f9f9;">';
+                                datesHtml += '<strong>' + dateInfo.displayDate + '</strong> ';
+                                datesHtml += '<span class="text-muted">(' + dateInfo.startTime + ' - ' + dateInfo.endTime + ', ' + dateInfo.shiftType + ')</span>';
+                                datesHtml += '</div>';
+                            });
+                            
+                            datesHtml += '</div>';
+                            datesHtml += '<small class="text-info"><i class="fa fa-hand-pointer-o"></i> Click on a date above to select it</small>';
+                            
+                            $('#scheduledDatesInfo').html('<i class="fa fa-calendar"></i> ' + datesHtml).show();
+                            
+                            // Set first available date as default
+                            $('#taskDate').val(scheduledDates[0].date);
+                            
+                            // Make date items clickable
+                            $('.scheduled-date-item').click(function() {
+                                var selectedDate = $(this).data('date');
+                                $('#taskDate').val(selectedDate);
+                                
+                                // Highlight selected date
+                                $('.scheduled-date-item').css('background', '#f9f9f9').css('border-color', '#ddd');
+                                $(this).css('background', '#d9edf7').css('border-color', '#337ab7');
+                            });
+                            
+                            // Highlight the default selected date
+                            $('.scheduled-date-item').first().css('background', '#d9edf7').css('border-color', '#337ab7');
+                        } else {
+                            $('#noScheduleWarning').show();
+                            $('#taskDate').val(''); // Clear date field
+                        }
+                    } else {
+                        console.error('Error fetching scheduled dates:', response.message);
+                        alert('Error: ' + response.message);
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    console.error('AJAX failed - Status:', status, 'Error:', error);
+                    alert('Failed to fetch scheduled dates. Please try again.');
+                });
+        } else {
+            // No staff selected, hide all info
+            $('#scheduledDatesInfo').hide();
+            $('#noScheduleWarning').hide();
+            $('#taskDate').val('');
+            scheduledDates = [];
+        }
+    });
+    
+    // Validate task date on change
+    $('#taskDate').change(function() {
+        var selectedDate = $(this).val();
+        var staffId = $('#staffSelect').val();
+        
+        if (staffId && selectedDate && scheduledDates.length > 0) {
+            var isValidDate = scheduledDates.some(function(dateInfo) {
+                return dateInfo.date === selectedDate;
+            });
+            
+            if (!isValidDate) {
+                alert('Warning: The selected date does not match any scheduled shifts for this staff member. Please choose from the available scheduled dates.');
+                // Reset to first available date
+                $('#taskDate').val(scheduledDates[0].date);
+            }
+        }
+    });
+    
+    // Trigger change event if staff is pre-selected
+    if ($('#staffSelect').val()) {
+        $('#staffSelect').trigger('change');
+    }
+});
+</script>

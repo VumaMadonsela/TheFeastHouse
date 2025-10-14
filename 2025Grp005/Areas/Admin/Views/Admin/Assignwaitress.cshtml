@@ -1,0 +1,14 @@
+﻿
+@{
+    ViewBag.Title = "Assign waitress";
+}
+
+<h2>Waitresses Assigned to This Event</h2>
+
+@Html.Action("EventWaitress", "Admin")
+
+<br />
+
+<h2>All Waitress Available</h2>
+
+@Html.Action("Waitreses", "Admin")

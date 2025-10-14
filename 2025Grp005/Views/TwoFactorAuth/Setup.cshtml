@@ -1,0 +1,96 @@
+@{
+    ViewBag.Title = "Set Up Two-Factor Authentication";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Set Up Two-Factor Authentication</h2>
+            <hr />
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+            
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-lock"></i> Enhance Your Account Security
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <h4>Follow These Steps:</h4>
+                            <ol>
+                                <li>
+                                    <strong>Download an authenticator app</strong> if you don't already have one:
+                                    <ul>
+                                        <li><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Google Authenticator</a> (Android)</li>
+                                        <li><a href="https://apps.apple.com/us/app/google-authenticator/id388497605" target="_blank">Google Authenticator</a> (iOS)</li>
+                                        <li><a href="https://play.google.com/store/apps/details?id=com.microsoft.authenticator" target="_blank">Microsoft Authenticator</a> (Android)</li>
+                                        <li><a href="https://apps.apple.com/us/app/microsoft-authenticator/id983156458" target="_blank">Microsoft Authenticator</a> (iOS)</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Scan the QR code</strong> with your authenticator app
+                                    <br />
+                                    <small class="text-muted">Or manually enter the secret key below</small>
+                                </li>
+                                <li>
+                                    <strong>Enter the 6-digit verification code</strong> from your authenticator app
+                                </li>
+                            </ol>
+                            
+                            <div class="alert alert-info">
+                                <strong>Important:</strong> Keep your authenticator app safe. You'll need it every time you clock in.
+                            </div>
+                            
+                            @using (Html.BeginForm("Verify", "TwoFactorAuth", FormMethod.Post, new { @class = "form-horizontal" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                                
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Verification Code:</label>
+                                    <div class="col-md-8">
+                                        <input type="text" name="verificationCode" class="form-control" 
+                                               placeholder="Enter the 6-digit code" required maxlength="6" 
+                                               pattern="\d{6}" title="Please enter a 6-digit code" />
+                                        <span class="help-block">Enter the 6-digit code from your authenticator app</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fa fa-check"></i> Verify and Enable
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                        <div class="col-md-5 text-center">
+                            <div class="qrcode-container" style="background-color: white; padding: 20px; display: inline-block; margin-bottom: 20px;">
+                                <img src="@ViewBag.QrCodeImage" alt="QR Code" style="max-width: 200px;" />
+                            </div>
+                            
+                            <div class="secret-key-container">
+                                <p><strong>Secret Key</strong> (if you can't scan the QR code):</p>
+                                <p class="secret-key" style="font-family: monospace; font-size: 18px; letter-spacing: 2px; background-color: #f5f5f5; padding: 10px; border-radius: 4px;">
+                                    @ViewBag.SecretKey
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

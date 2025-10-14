@@ -1,0 +1,14 @@
+﻿@model IEnumerable<_2025Grp005.Models.Category>
+@{
+    Layout = null;
+}
+<a class="menu-style menu-li-a" style="color:red" href="/home/products">All items</a>
+<br />
+<hr/>
+<br />
+
+@foreach (var item in Model)
+{
+    <a class="menu-style menu-li-a" style="color:red" href="/home/products?cid=@item.Id">@item.Name</a>
+    <hr />
+}

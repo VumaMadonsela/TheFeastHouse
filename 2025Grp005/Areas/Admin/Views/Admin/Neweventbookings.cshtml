@@ -1,0 +1,105 @@
+﻿@model IEnumerable<_2025Grp005.Models.EventBooking>
+
+@{
+    ViewBag.Title = "Event bookings";
+}
+
+<p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NumberofGuests)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.Eventdatetime)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.End)
+        </th>
+        <th>
+            Status
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        @if (item.Statusnum < 0)
+        {
+        <div style="color:red">
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumberofGuests)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Eventdatetime)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.End)
+            </td>
+            <td>
+                @item.Trackingstatus
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+
+            <td>
+                <a href="/admin/admin/Neweventbookingdetails?evid=@item.Id" class="btn btn-success btn-sm">details</a>
+                @if (item.Statusnum == -1)
+                {
+                    <a href="/admin/admin/BookingRefundRequest?evid=@item.Id" class="btn btn-success btn-sm">View refund details</a>
+                }
+
+            </td>
+        </div>
+        }
+        else
+        {
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumberofGuests)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Eventdatetime)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.End)
+            </td>
+            <td>
+                @item.Trackingstatus
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+
+            <td>
+                <a href="/admin/admin/Neweventbookingdetails?evid=@item.Id" class="btn btn-success btn-sm">details</a>
+               
+            </td>
+        }
+
+
+    </tr>
+}
+
+</table>

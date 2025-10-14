@@ -1,0 +1,179 @@
+@model List<_2025Grp005.Models.Notification>
+@{
+    ViewBag.Title = "Communications";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fa fa-envelope-o"></i> Staff Communications</h2>
+            <a href="@Url.Action("CreateNotification", "Admin", new { area = "Admin" })" class="btn btn-primary">
+                <i class="fa fa-plus"></i> Create New Notification
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div class="card-body">
+                <h1 class="display-4 text-primary">@Model.Count</h1>
+                <p class="card-text">Total Notifications</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div class="card-body">
+                <h1 class="display-4 text-success">@Model.Count(n => n.Status == "Sent")</h1>
+                <p class="card-text">Sent</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div class="card-body">
+                <h1 class="display-4 text-warning">@Model.Count(n => n.Status == "Draft")</h1>
+                <p class="card-text">Drafts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div class="card-body">
+                <h1 class="display-4 text-danger">@Model.Count(n => n.Status == "Failed")</h1>
+                <p class="card-text">Failed</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <div class="card-header bg-light">
+        <h3 class="mb-0">Notification History</h3>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Recipients</th>
+                        <th>Created</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var notification in Model.OrderByDescending(n => n.CreatedDate))
+                        {
+                            <tr>
+                                <td>@notification.Title</td>
+                                <td>
+                                    @{
+                                        string recipientInfo = "Unknown";
+                                        if (notification.RecipientType == "All")
+                                        {
+                                            recipientInfo = "All Staff";
+                                        }
+                                        else if (notification.RecipientType == "Role")
+                                        {
+                                            recipientInfo = notification.RecipientRole ?? "Unknown Role";
+                                        }
+                                        else if (notification.RecipientType == "Users")
+                                        {
+                                            recipientInfo = "Selected Staff";
+                                        }
+                                        else if (notification.RecipientType == "Emails")
+                                        {
+                                            var emailCount = !string.IsNullOrEmpty(notification.RecipientEmails) 
+                                                ? notification.RecipientEmails.Split(new[] { ',', '\n' }, StringSplitOptions.RemoveEmptyEntries).Length 
+                                                : 0;
+                                            recipientInfo = $"{emailCount} email(s)";
+                                        }
+                                    }
+                                    @recipientInfo
+                                </td>
+                                <td>@notification.CreatedDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td>
+                                    @if (notification.Status == "Sent")
+                                    {
+                                        <span class="badge badge-success">Sent</span>
+                                    }
+                                    else if (notification.Status == "Draft")
+                                    {
+                                        <span class="badge badge-warning">Draft</span>
+                                    }
+                                    else if (notification.Status == "Failed")
+                                    {
+                                        <span class="badge badge-danger">Failed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">@notification.Status</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="@Url.Action("EditNotification", "Admin", new { area = "Admin", id = notification.Id })" class="btn btn-sm btn-outline-primary">
+                                            <i class="fa fa-edit"></i> Edit
+                                        </a>
+                                        @if (notification.Status == "Draft")
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-success send-notification" data-id="@notification.Id">
+                                                <i class="fa fa-paper-plane"></i> Send
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <div class="alert alert-info mb-0">
+                                    <i class="fa fa-info-circle"></i> No notifications found. Create your first notification to get started.
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function() {
+            $('.send-notification').on('click', function() {
+                var notificationId = $(this).data('id');
+                if (confirm('Are you sure you want to send this notification now?')) {
+                    $.ajax({
+                        url: '@Url.Action("SendNotification", "Admin", new { area = "Admin" })',
+                        type: 'POST',
+                        data: { id: notificationId },
+                        success: function(result) {
+                            if (result.success) {
+                                alert('Notification sent successfully!');
+                                location.reload();
+                            } else {
+                                alert('Failed to send notification: ' + result.message);
+                            }
+                        },
+                        error: function() {
+                            alert('An error occurred while sending the notification.');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}
+
+

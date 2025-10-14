@@ -1,0 +1,236 @@
+@using _2025Grp005.Models
+@{
+    ViewBag.Title = "Security Settings";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Security Settings</h2>
+            <p class="lead">Manage security settings and two-factor authentication for your organization</p>
+            <hr />
+            
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+        </div>
+    </div>
+    
+    <!-- Two-Factor Authentication Overview -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-shield"></i> Two-Factor Authentication Status
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="well well-sm">
+                                <h2>@(ViewBag.TwoFactorPercentage ?? 0)%</h2>
+                                <p>Staff with 2FA Enabled</p>
+                                <div class="progress">
+                                    <div class="progress-bar @((ViewBag.TwoFactorPercentage ?? 0) < 50 ? "progress-bar-warning" : "progress-bar-success")" 
+                                         role="progressbar" 
+                                         aria-valuenow="@(ViewBag.TwoFactorPercentage ?? 0)" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100" 
+                                         style="width: @(ViewBag.TwoFactorPercentage ?? 0)%">
+                                    </div>
+                                </div>
+                                <small class="text-muted">@(ViewBag.UsersWithTwoFactor ?? 0) of @(ViewBag.TotalUsers ?? 0) staff members</small>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4>Two-Factor Authentication Policy</h4>
+                            <p>
+                                Current policy: 
+                                @if (ViewBag.Require2FA == true)
+                                {
+                                    <span class="label label-success">Required</span>
+                                }
+                                else
+                                {
+                                    <span class="label label-default">Optional</span>
+                                }
+                            </p>
+                            
+                            <p>
+                                @if (ViewBag.Require2FA == true)
+                                {
+                                    <text>Staff members are required to set up two-factor authentication before they can clock in.</text>
+                                }
+                                else
+                                {
+                                    <text>Staff members can choose whether to enable two-factor authentication for their accounts.</text>
+                                }
+                            </p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("RequireStaff2FA", "Admin", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="0" />
+                                        <input type="hidden" name="require" value="true" />
+                                        
+                                        <button type="submit" class="btn btn-success btn-block" @(ViewBag.Require2FA == true ? "disabled" : "")>
+                                            <i class="fa fa-lock"></i> Make 2FA Required
+                                        </button>
+                                    }
+                                </div>
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("RequireStaff2FA", "Admin", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="0" />
+                                        <input type="hidden" name="require" value="false" />
+                                        
+                                        <button type="submit" class="btn btn-default btn-block" @(ViewBag.Require2FA != true ? "disabled" : "")>
+                                            <i class="fa fa-unlock"></i> Make 2FA Optional
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-question-circle"></i> What is 2FA?
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <p>
+                        <strong>Two-Factor Authentication (2FA)</strong> adds an extra layer of security to your staff accounts.
+                    </p>
+                    <p>
+                        When enabled, staff will need to enter a verification code from their authenticator app when clocking in.
+                    </p>
+                    <p>
+                        This helps prevent unauthorized access even if a password is compromised.
+                    </p>
+                    <hr />
+                    <p>
+                        <a href="https://support.google.com/accounts/answer/1066447" target="_blank" class="btn btn-info btn-sm">
+                            <i class="fa fa-info-circle"></i> Learn More About 2FA
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Staff with 2FA -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-history"></i> Recent 2FA Activities
+                    </h3>
+                </div>
+                <div class="panel-body">
+                                         @if (ViewBag.RecentTwoFactorActivities != null)
+                     {
+                         var activities = ViewBag.RecentTwoFactorActivities as IEnumerable<TwoFactorActivityViewModel>;
+                         if (activities != null && activities.Any())
+                         {
+                             <div class="table-responsive">
+                                 <table class="table table-striped">
+                                     <thead>
+                                         <tr>
+                                             <th>Staff Member</th>
+                                             <th>Email</th>
+                                             <th>Role</th>
+                                             <th>Last Used</th>
+                                         </tr>
+                                     </thead>
+                                     <tbody>
+                                         @foreach (var activity in activities)
+                                         {
+                                             <tr>
+                                                 <td>@activity.Name</td>
+                                                 <td>@activity.Email</td>
+                                                 <td>@activity.Type</td>
+                                                 <td>@(activity.LastUsed?.ToString("MMM dd, yyyy hh:mm tt") ?? "Never")</td>
+                                             </tr>
+                                         }
+                                     </tbody>
+                                 </table>
+                             </div>
+                         }
+                         else
+                         {
+                             <div class="alert alert-info">
+                                 <i class="fa fa-info-circle"></i> No recent 2FA activities found.
+                             </div>
+                         }
+                     }
+                     else
+                     {
+                         <div class="alert alert-info">
+                             <i class="fa fa-info-circle"></i> No recent 2FA activities found.
+                         </div>
+                     }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Links -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-link"></i> Quick Links
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("StaffAttendance", "Admin")" class="btn btn-default btn-block">
+                                <i class="fa fa-users"></i> Staff Attendance
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("AllWaitreses", "Admin")" class="btn btn-default btn-block">
+                                <i class="fa fa-user"></i> Manage Waitresses
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("SystemSettings", "Admin")" class="btn btn-default btn-block">
+                                <i class="fa fa-cogs"></i> System Settings
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Index", "Admin")" class="btn btn-default btn-block">
+                                <i class="fa fa-dashboard"></i> Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

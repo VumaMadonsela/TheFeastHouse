@@ -1,0 +1,155 @@
+@model _2025Grp005.Models.ShiftScheduleViewModel
+
+@{
+    ViewBag.Title = "Edit Shift";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Edit Scheduled Shift</h2>
+            <hr />
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <div class="alert alert-info">
+                <strong>Currently Editing:</strong> @ViewBag.OriginalStaffName's shift on @ViewBag.OriginalShiftDate
+            </div>
+
+            @using (Html.BeginForm("EditShift", "Admin", new { id = ViewBag.ShiftId }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.StaffId, htmlAttributes: new { @class = "control-label col-md-3" })
+                        <div class="col-md-9">
+                            @Html.DropDownListFor(model => model.StaffId, Model.StaffMembers, "-- Select Staff Member --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.StaffId, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ShiftDate, htmlAttributes: new { @class = "control-label col-md-3" })
+                        <div class="col-md-9">
+                            @Html.EditorFor(model => model.ShiftDate, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                            @Html.ValidationMessageFor(model => model.ShiftDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ShiftType, htmlAttributes: new { @class = "control-label col-md-3" })
+                        <div class="col-md-9">
+                            @Html.DropDownListFor(model => model.ShiftType, Model.ShiftTypes, "-- Select Shift Type --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ShiftType, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Notes, htmlAttributes: new { @class = "control-label col-md-3" })
+                        <div class="col-md-9">
+                            @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", @rows = "3", @placeholder = "Optional notes about this shift..." })
+                            @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-3 col-md-9">
+                            <input type="submit" value="Update Shift" class="btn btn-warning" />
+                            @Html.ActionLink("Cancel", "ViewShifts", null, new { @class = "btn btn-default" })
+                            @Html.ActionLink("View All Shifts", "ViewShifts", null, new { @class = "btn btn-info" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h4>Edit Guidelines</h4>
+                </div>
+                <div class="panel-body">
+                    <p><strong>What you can edit:</strong></p>
+                    <ul>
+                        <li>Assign shift to different staff member</li>
+                        <li>Change shift date</li>
+                        <li>Modify shift type and times</li>
+                        <li>Update or add notes</li>
+                    </ul>
+                    
+                    <p><strong>Validation Rules:</strong></p>
+                    <ul>
+                        <li>Staff cannot have overlapping shifts</li>
+                        <li>Times are determined by selected shift type</li>
+                        <li>All changes are tracked</li>
+                    </ul>
+                    
+                    <div class="alert alert-warning" style="margin-top: 15px;">
+                        <small><strong>Note:</strong> Changes will be applied immediately after saving. Staff will see updated schedules.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h4>Shift Types</h4>
+                </div>
+                <div class="panel-body">
+                    <p><strong>Available Shifts:</strong></p>
+                    <ul>
+                        <li><strong>Morning:</strong> 6:00 AM - 2:00 PM</li>
+                        <li><strong>Afternoon:</strong> 2:00 PM - 10:00 PM</li>
+                        <li><strong>Evening:</strong> 6:00 PM - 12:00 AM</li>
+                        <li><strong>Night:</strong> 10:00 PM - 6:00 AM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-populate times based on shift type selection
+    $(document).ready(function() {
+        $('#ShiftType').change(function() {
+            var shiftType = $(this).val();
+            var startTime = $('#StartTime');
+            var endTime = $('#EndTime');
+            
+            switch(shiftType) {
+                case 'Morning':
+                    startTime.val('06:00');
+                    endTime.val('14:00');
+                    break;
+                case 'Afternoon':
+                    startTime.val('14:00');
+                    endTime.val('22:00');
+                    break;
+                case 'Evening':
+                    startTime.val('18:00');
+                    endTime.val('00:00');
+                    break;
+                case 'Night':
+                    startTime.val('22:00');
+                    endTime.val('06:00');
+                    break;
+            }
+        });
+    });
+</script>

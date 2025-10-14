@@ -1,0 +1,296 @@
+@model _2025Grp005.Models.LeaveRequestViewModel
+
+@{
+    ViewBag.Title = "Request Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-calendar-plus-o"></i> Request Leave
+                    <small>Submit a new leave request</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Navigation -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="@Url.Action("Index", "Driver")" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="@Url.Action("MyLeaveRequests")" class="btn btn-info">
+                        <i class="fa fa-list"></i> My Leave Requests
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Leave Request Form -->
+                <div class="col-md-8">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-edit"></i> Leave Request Form
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            @using (Html.BeginForm("RequestLeave", "Driver", FormMethod.Post, new { @class = "form-horizontal" }))
+                            {
+                                @Html.AntiForgeryToken()
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.LeaveType, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.DropDownListFor(m => m.LeaveType, Model.LeaveTypes, new { @class = "form-control", id = "leaveType" })
+                                        @Html.ValidationMessageFor(m => m.LeaveType, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.StartDate, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.EditorFor(m => m.StartDate, new { htmlAttributes = new { @class = "form-control", @type = "date", id = "startDate" } })
+                                        @Html.ValidationMessageFor(m => m.StartDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.EndDate, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "form-control", @type = "date", id = "endDate" } })
+                                        @Html.ValidationMessageFor(m => m.EndDate, "", new { @class = "text-danger" })
+                                        <p class="help-block">
+                                            <span id="totalDays" class="text-info"></span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Reason, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.TextAreaFor(m => m.Reason, new { @class = "form-control", rows = "4", placeholder = "Please provide a detailed reason for your leave request..." })
+                                        @Html.ValidationMessageFor(m => m.Reason, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Notes, new { @class = "col-sm-3 control-label" })
+                                    <div class="col-sm-9">
+                                        @Html.TextAreaFor(m => m.Notes, new { @class = "form-control", rows = "3", placeholder = "Any additional information or special circumstances (optional)..." })
+                                        @Html.ValidationMessageFor(m => m.Notes, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-9">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fa fa-paper-plane"></i> Submit Leave Request
+                                        </button>
+                                        <a href="@Url.Action("Index", "Driver")" class="btn btn-default btn-lg">
+                                            <i class="fa fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guidelines and Information -->
+                <div class="col-md-4">
+                    <!-- Leave Balance Panel -->
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-calculator"></i> Your Leave Balance
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="text-center">
+                                @{
+                                    var leaveBalance = (decimal)(ViewBag.LeaveBalance ?? 0);
+                                }
+                                <h2 class="@(leaveBalance >= 1 ? "text-success" : leaveBalance >= 0 ? "text-warning" : "text-danger")">
+                                    @leaveBalance.ToString("F1") Days
+                                </h2>
+                                <p><strong>Available Leave Balance</strong></p>
+                            </div>
+                            
+                            <hr />
+                            
+                            <dl class="dl-horizontal">
+                                <dt>Days Worked:</dt>
+                                <dd>@(ViewBag.TotalDaysWorked ?? 0) days</dd>
+                                
+                                <dt>Earn Rate:</dt>
+                                <dd>1 day per @(ViewBag.DaysWorkedPerLeaveDay ?? "20") days worked</dd>
+                                
+                                <dt>Last Updated:</dt>
+                                <dd>
+                                    @if (ViewBag.LastBalanceUpdate != null)
+                                    {
+                                        @(((DateTime?)ViewBag.LastBalanceUpdate)?.ToString("dd MMM yyyy"))
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Never</span>
+                                    }
+                                </dd>
+                            </dl>
+                            
+                            @if (leaveBalance < 1)
+                            {
+                                <div class="alert alert-warning" style="margin-top: 15px;">
+                                    <i class="fa fa-exclamation-triangle"></i>
+                                    <strong>Low Balance:</strong> Work more days to earn additional leave.
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-info-circle"></i> Leave Request Guidelines
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <h5><i class="fa fa-truck"></i> Driver Considerations:</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fa fa-check text-success"></i> Check delivery schedules</li>
+                                <li><i class="fa fa-check text-success"></i> Consider route assignments</li>
+                                <li><i class="fa fa-check text-success"></i> Plan for vehicle availability</li>
+                                <li><i class="fa fa-check text-success"></i> Submit at least 72 hours ahead</li>
+                            </ul>
+                            
+                            <hr />
+                            
+                            <h5><i class="fa fa-list"></i> Leave Types:</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Annual Leave:</strong> Vacation time</li>
+                                <li><strong>Sick Leave:</strong> Health-related</li>
+                                <li><strong>Emergency:</strong> Urgent matters</li>
+                                <li><strong>Personal:</strong> Personal reasons</li>
+                                <li><strong>Maternity/Paternity:</strong> Family leave</li>
+                                <li><strong>Study Leave:</strong> Educational purposes</li>
+                            </ul>
+                            
+                            <hr />
+                            
+                            <h5><i class="fa fa-clock-o"></i> Processing Time:</h5>
+                            <p>
+                                <i class="fa fa-info-circle text-info"></i> 
+                                Leave requests are typically reviewed within 24-48 hours. 
+                                You will be notified of the decision via the system.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-warning">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-exclamation-triangle"></i> Important Notes
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <ul class="list-unstyled">
+                                <li><i class="fa fa-warning text-warning"></i> Cannot request leave for past dates</li>
+                                <li><i class="fa fa-warning text-warning"></i> End date must be after start date</li>
+                                <li><i class="fa fa-warning text-warning"></i> Consider delivery commitments</li>
+                                <li><i class="fa fa-warning text-warning"></i> Emergency requests need justification</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Calculate total days when dates change
+        function calculateTotalDays() {
+            var startDate = new Date($('#startDate').val());
+            var endDate = new Date($('#endDate').val());
+            
+            if (startDate && endDate && !isNaN(startDate) && !isNaN(endDate)) {
+                if (endDate >= startDate) {
+                    var timeDiff = endDate.getTime() - startDate.getTime();
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+                    $('#totalDays').text('Total days: ' + daysDiff + ' day(s)');
+                } else {
+                    $('#totalDays').text('End date must be after start date').addClass('text-danger');
+                }
+            } else {
+                $('#totalDays').text('');
+            }
+        }
+        
+        // Bind to date change events
+        $('#startDate, #endDate').on('change', calculateTotalDays);
+        
+        // Initial calculation
+        calculateTotalDays();
+        
+        // Set minimum date to tomorrow
+        var tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        var tomorrowString = tomorrow.toISOString().split('T')[0];
+        $('#startDate, #endDate').attr('min', tomorrowString);
+        
+        // Form validation
+        $('form').on('submit', function(e) {
+            var startDate = new Date($('#startDate').val());
+            var endDate = new Date($('#endDate').val());
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (startDate < today) {
+                alert('Cannot request leave for past dates.');
+                e.preventDefault();
+                return false;
+            }
+            
+            if (endDate < startDate) {
+                alert('End date must be on or after start date.');
+                e.preventDefault();
+                return false;
+            }
+            
+            var leaveType = $('#leaveType').val();
+            if (!leaveType) {
+                alert('Please select a leave type.');
+                e.preventDefault();
+                return false;
+            }
+        });
+    });
+</script>

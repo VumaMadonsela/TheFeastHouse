@@ -1,0 +1,320 @@
+﻿@section Styles {
+    <link href="/Content/modern-landing.css" rel="stylesheet" type="text/css">
+    <style>
+        body { 
+            margin: 0 !important; 
+            padding: 0 !important; 
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        #wrapper {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://res.cloudinary.com/do0brz4wo/image/upload/restaurantoutdoor_t7paz7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .contact-content {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            width: 100%;
+            color: white;
+        }
+        
+        .contact-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+        
+        .contact-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .contact-card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .contact-card-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .contact-card-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card-link:hover {
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+        
+        .social-section {
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .social-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .back-home-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        
+        @@media (max-width: 768px) {
+            .contact-content {
+                padding: 0 2rem;
+            }
+            
+            .contact-title {
+                font-size: 2.5rem;
+            }
+            
+            .contact-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem;
+            }
+            
+            .social-links {
+                gap: 1rem;
+            }
+            
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .back-home-btn {
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+    </style>
+}
+
+<div class="contact-hero">
+    <a href="/" class="back-home-btn">← Back to Home</a>
+    
+    <div class="contact-content">
+        <div class="contact-text">
+            <h1 class="contact-title fade-in">Get In Touch</h1>
+            <p class="contact-subtitle slide-up">
+                We'd love to hear from you. Reach out to us for reservations, feedback, or any questions you might have.
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📞</div>
+                    <h3 class="contact-card-title">Phone</h3>
+                    <p class="contact-card-text">
+                        <a href="tel:0693800269" class="contact-card-link">069 380 0269</a><br>
+                        <small>(Toll free)</small>
+                    </p>
+                </div>
+                
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📍</div>
+                    <h3 class="contact-card-title">Address</h3>
+                    <p class="contact-card-text">
+                        37 Port Shepstone<br>
+                        City, Country<br>
+                        South Africa
+                    </p>
+                </div>
+                
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">✉️</div>
+                    <h3 class="contact-card-title">Email</h3>
+                    <p class="contact-card-text">
+                        <a href="mailto:info@TheFeastHouse.com" class="contact-card-link">info@TheFeastHouse.com</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="social-section">
+                <h3 class="social-title slide-up">Share The Taste</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fa fa-twitter" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fa fa-youtube" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add home-page class to body and animation delays for staggered effect
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add home-page class to body
+        document.body.classList.add('home-page');
+        
+        // Hide any existing header/footer elements
+        const header = document.querySelector('#header');
+        const footer = document.querySelector('.footer-3-bg, .footer-pay-bg');
+        const errorImg = document.querySelector('.error-img');
+        
+        if (header) header.style.display = 'none';
+        if (footer) footer.style.display = 'none';
+        if (errorImg) errorImg.style.display = 'none';
+        
+        // Ensure body takes full height
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        
+        // Add animation delays for staggered effect
+        const animatedElements = document.querySelectorAll('.fade-in, .slide-up');
+        
+        animatedElements.forEach((element, index) => {
+            element.style.animationDelay = (index * 0.2) + 's';
+        });
+    });
+</script>

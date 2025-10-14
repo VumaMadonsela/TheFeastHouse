@@ -1,0 +1,66 @@
+@model List<_2025Grp005.Models.PerformanceReview>
+@{
+    ViewBag.Title = "My Performance Reviews";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2><i class="fa fa-star"></i> My Performance Reviews</h2>
+            <hr />
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Status</th>
+                                <th>Your Rating</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model)
+                            {
+                                <tr>
+                                    <td>@r.PeriodStart.ToString("dd MMM yyyy") - @r.PeriodEnd.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <span class="label @(r.Status == "Review Complete" ? "label-success" : r.StaffSubmittedDate.HasValue ? "label-info" : "label-warning")">
+                                            @(r.StaffSubmittedDate.HasValue ? (r.Status ?? "In Progress") : "Pending Staff Input")
+                                        </span>
+                                    </td>
+                                    <td>@(r.StaffSelfRatingOverall.HasValue ? r.StaffSelfRatingOverall.Value.ToString() : "-")</td>
+                                    <td>@(r.StaffSubmittedDate.HasValue ? r.StaffSubmittedDate.Value.ToString("dd MMM yyyy") : "-")</td>
+                                    <td>
+                                        <a href="@Url.Action("FillSelfAssessment", "Driver", new { id = r.Id })" class="btn btn-xs btn-primary">
+                                            <i class="fa fa-pencil"></i> Fill / Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fa fa-info-circle"></i> You have no performance reviews at this time.
+                </div>
+            }
+        </div>
+    </div>
+</div> 

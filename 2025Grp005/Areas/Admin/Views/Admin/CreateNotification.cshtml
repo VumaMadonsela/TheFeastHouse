@@ -1,0 +1,231 @@
+@model _2025Grp005.Models.Notification
+@{
+    ViewBag.Title = "Create Notification";
+    var staffOptions = ViewBag.StaffOptions as List<SelectListItem> ?? new List<SelectListItem>();
+    var staffWithEmails = ViewBag.StaffWithEmails as List<_2025Grp005.Models.User> ?? new List<_2025Grp005.Models.User>();
+}
+
+<div class="card" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h3 class="mb-0"><i class="fa fa-envelope-o"></i> Create New Notification</h3>
+        <a href="@Url.Action("Communications", "Admin", new { area = "Admin" })" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Back to List
+        </a>
+                </div>
+                <div class="card-body">
+        @using (Html.BeginForm("CreateNotification", "Admin", FormMethod.Post, new { area = "Admin", @class = "needs-validation" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Title</label>
+                <div class="col-md-10">
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Notification title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                </div>
+                        </div>
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Message</label>
+                <div class="col-md-10">
+                    @Html.TextAreaFor(m => m.Message, new { @class = "form-control", rows = 5, placeholder = "Notification message", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Message, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Recipient Type</label>
+                <div class="col-md-10">
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_all" name="RecipientType" value="All" class="form-check-input" checked />
+                        <label class="form-check-label" for="recipientType_all">All Staff</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_users" name="RecipientType" value="Users" class="form-check-input" />
+                        <label class="form-check-label" for="recipientType_users">Select Staff Members</label>
+                                    </div>
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_emails" name="RecipientType" value="Emails" class="form-check-input" />
+                        <label class="form-check-label" for="recipientType_emails">Custom Email Addresses</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+            <div id="usersSection" class="form-group row d-none">
+                <label class="col-md-2 col-form-label">Select Staff <span class="text-danger">*</span></label>
+                <div class="col-md-10">
+                    <select id="selectedUsers" class="form-control" multiple style="height: 200px;">
+                        @foreach (var staff in staffWithEmails)
+                        {
+                            <option value="@staff.Id" data-email="@(staff.Email ?? "")">@staff.Fullname (@staff.GetUserTypeDisplay())</option>
+                                            }
+                                        </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple staff members. Selected staff emails will be automatically populated below.</small>
+                    @Html.HiddenFor(m => m.RecipientUserIds)
+                                    </div>
+                                </div>
+
+            <div id="emailsSection" class="form-group row d-none">
+                <label class="col-md-2 col-form-label">Email Addresses <span class="text-danger">*</span></label>
+                <div class="col-md-10">
+                    @Html.TextAreaFor(m => m.RecipientEmails, new { @class = "form-control", rows = 4, placeholder = "Enter email addresses (one per line or comma-separated)" })
+                    <small class="form-text text-muted">Enter one email per line or separate with commas. You can also select staff members above to auto-populate this field.</small>
+                                </div>
+                            </div>
+
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <div class="custom-control custom-checkbox">
+                        @Html.CheckBoxFor(m => m.SaveAsDraft, new { @class = "custom-control-input", id = "saveAsDraft", @checked = "checked" })
+                        <label class="custom-control-label" for="saveAsDraft">Save as Draft</label>
+                            </div>
+                            </div>
+                        </div>
+
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary" onclick="return validateForm();">
+                        <i class="fa fa-save"></i> Save Notification
+                    </button>
+                    <button type="button" id="sendNowBtn" class="btn btn-success">
+                        <i class="fa fa-paper-plane"></i> Send Now
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-check-input:checked + .form-check-label {
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .form-group.row.d-none {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+        
+        .form-group.row:not(.d-none) {
+            opacity: 1;
+        }
+        
+        .text-danger {
+            font-weight: bold;
+        }
+        
+        #selectedUsers option:checked {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            var $j = window.jQuery || window.$;
+            if (!$j) { return; }
+
+            function refreshStaffSelection() {
+                var selectedIds = [];
+                var emails = [];
+                $j('#selectedUsers option:selected').each(function () {
+                    var id = $j(this).val();
+                    var email = $j(this).data('email');
+                    selectedIds.push(id);
+                    if (email && email.toString().trim() !== '') {
+                        emails.push(email.toString().trim());
+                    }
+                });
+                $j('#RecipientUserIds').val(selectedIds.join(','));
+                $j('#RecipientEmails').val(emails.join('\n'));
+            }
+
+            // Handle recipient type selection
+            $j('input[name="RecipientType"]').on('change', function () {
+                var selectedType = $j('input[name="RecipientType"]:checked').val();
+                $j('#usersSection, #emailsSection').addClass('d-none');
+                
+                // Clear validation messages
+                $j('.text-danger').remove();
+                
+                // Clear form fields when switching types to avoid confusion
+                if (selectedType !== 'Users') {
+                    $j('#selectedUsers option').prop('selected', false);
+                    $j('#RecipientUserIds').val('');
+                }
+                if (selectedType !== 'Emails') {
+                    $j('#RecipientEmails').val('');
+                }
+                
+                if (selectedType === 'Users') {
+                    $j('#usersSection').removeClass('d-none');
+                    $j('#emailsSection').removeClass('d-none');
+                    // Add required validation for user selection
+                    $j('#selectedUsers').attr('required', 'required');
+                    // Populate immediately on switch
+                    refreshStaffSelection();
+                } else if (selectedType === 'Emails') {
+                    $j('#emailsSection').removeClass('d-none');
+                    // Add required validation for email input
+                    $j('#RecipientEmails').attr('required', 'required');
+                } else {
+                    // All Staff - no additional validation needed
+                    $j('#selectedUsers, #RecipientEmails').removeAttr('required');
+                }
+            });
+
+            // Update on any interaction with the multi-select
+            $j('#selectedUsers').on('change keyup click', function () {
+                refreshStaffSelection();
+            });
+
+            // Send now behavior
+            $j('#sendNowBtn').on('click', function () {
+                $j('#saveAsDraft').prop('checked', false);
+                if (validateForm()) {
+                    $j('form').submit();
+                }
+            });
+            
+            // Form validation
+            function validateForm() {
+                var selectedType = $j('input[name="RecipientType"]:checked').val();
+                var isValid = true;
+                
+                // Clear previous validation messages
+                $j('.text-danger').remove();
+                
+                if (selectedType === 'Users') {
+                    if ($j('#selectedUsers option:selected').length === 0) {
+                        $j('#selectedUsers').after('<span class="text-danger">Please select at least one staff member</span>');
+                        isValid = false;
+                    }
+                } else if (selectedType === 'Emails') {
+                    if (!$j('#RecipientEmails').val().trim()) {
+                        $j('#RecipientEmails').after('<span class="text-danger">Please enter at least one email address</span>');
+                        isValid = false;
+                    }
+                }
+                
+                return isValid;
+            }
+
+            // Initialize sections on page load
+            $j('input[name="RecipientType"]:checked').trigger('change');
+            
+            // Set default recipient type to "All" if none selected
+            if (!$j('input[name="RecipientType"]:checked').length) {
+                $j('#recipientType_all').prop('checked', true).trigger('change');
+            }
+        })();
+    </script>
+}
+
+

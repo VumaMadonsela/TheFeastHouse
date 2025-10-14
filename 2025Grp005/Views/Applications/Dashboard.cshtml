@@ -1,0 +1,112 @@
+﻿@{
+    ViewBag.Title = "Analytics Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Analytics Dashboard</h2>
+    <hr />
+
+    <div class="row">
+        <!-- Applications Over Time -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-center">Applications Over Time</h5>
+                <canvas id="applicationsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Gender Distribution -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-center">Gender Distribution</h5>
+                <canvas id="genderChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Quiz Results -->
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-center">Quiz Results</h5>
+                <canvas id="quizChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <!-- Applications by Vacancy -->
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm p-3">
+            <h5 class="text-center">Applications by Vacancy</h5>
+            <canvas id="vacancyChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Applications over time (Line Chart)
+    var ctx1 = document.getElementById('applicationsChart').getContext('2d');
+    var applicationsChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ApplicationMonths)),
+            datasets: [{
+                label: 'Applications',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ApplicationCounts)),
+                borderColor: '#36A2EB',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // Gender Distribution (Pie Chart)
+    var ctx2 = document.getElementById('genderChart').getContext('2d');
+    var genderChart = new Chart(ctx2, {
+        type: 'pie',
+        data: {
+            labels: ['Male', 'Female', 'Other'],
+            datasets: [{
+                data: [@ViewBag.MaleCount, @ViewBag.FemaleCount, @ViewBag.OtherCount],
+                backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56']
+            }]
+        }
+    });
+
+    // Quiz Results (Bar Chart)
+    var ctx3 = document.getElementById('quizChart').getContext('2d');
+    var quizChart = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: ['Passed', 'Failed'],
+            datasets: [{
+                label: 'Candidates',
+                data: [@ViewBag.PassedCount, @ViewBag.FailedCount],
+                backgroundColor: ['#4CAF50', '#F44336']
+            }]
+        }
+    });
+     // Applications by Vacancy (Bar Chart)
+    var ctx4 = document.getElementById('vacancyChart').getContext('2d');
+    var vacancyChart = new Chart(ctx4, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.JobTitles)),
+            datasets: [{
+                label: 'Applications',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.JobCounts)),
+                backgroundColor: '#2196F3'
+            }]
+        },
+        options: {
+            indexAxis: 'y', // Horizontal bar chart
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>

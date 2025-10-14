@@ -1,0 +1,316 @@
+﻿<!doctype html>
+<html>
+<!-- restora/index.html   11:47:42 GMT -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link href="/new/css/style.css" rel="stylesheet" type="text/css">
+
+    <link rel="icon" href="img/favicon.png" sizes="16x16">
+    <link href="/new/css/jquery.colorpanel.css" rel="stylesheet">
+    <link href="/new/css/skins-default.css" id="cpswitch" rel="stylesheet">
+    <link href="/new/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <link href="/new/font/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Pacifico" rel="stylesheet">
+    <link href="/new/font/font/flaticon.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" href="/new/css/mega_menu.css" />
+    <link rel="stylesheet" type="text/css" href="/new/css/settings.css">
+    <link rel="stylesheet" type="text/css" href="/new/css/navigation.css">
+    <link rel="stylesheet" type="text/css" href="/new/css/slider.css" />
+    <link rel="stylesheet" type="text/css" href="/new/css/responsive.css">
+    <link rel="stylesheet" href="/new/css/jquery.bxslider.css" type="text/css" />
+    <link href="/new/css/animate.html" rel="stylesheet">
+    <link href="/new/css/tilt.css" rel="stylesheet" type="text/css">
+    <link href="/new/css/carousel.min.css" rel="stylesheet">
+    <link href="/new/css/theme.min.css" rel="stylesheet">
+    <link href="/new/css/transitions.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/new/css/image-grid.css" />
+    <script type="text/javascript" src="/new/js/modernizr.custom.26633.js"></script>
+    <noscript>
+        <link rel="stylesheet" type="text/css" href="/new/css/fallback.css" />
+    </noscript>
+    @RenderSection("Styles", required: false)
+    <style>
+        /* Style The Dropdown Button */
+        .dropbtn {
+            background-color: orangered;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* The container <div> - needed to position the dropdown content */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown Content (Hidden by Default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            /* Links inside the dropdown */
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                /* Change color of dropdown links on hover */
+                .dropdown-content a:hover {
+                    background-color: #f1f1f1
+                }
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Change the background color of the dropdown button when the dropdown content is shown */
+        .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="back-to-top"> <a class="top arrow" href="#top"><i class="fa fa-long-arrow-up"></i></a></div>
+    @*<div id="loading">
+            <div id="preloader"></div>
+        </div>*@
+    <div id="colorPanel" class="colorPanel">
+        <a id="cpToggle" href="#"></a>
+        <ul>
+            <li><a class="linka" href="css/skins-default.css" style="background-color: rgb(255, 87, 34);"></a></li>
+        </ul>
+    </div>
+    <div id="wrapper">
+        <header id="header" class="header">
+            <div class="menu">
+                <nav id="menu-1" class="mega-menu ">
+                    <section class="menu-list-items">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <ul class="menu-logo">
+                                        <li class="head-info">
+                                            <a href="/">
+                                                <h2 style="color:white">
+                                                    The Feast House
+                                                </h2>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <ul class="menu-links">
+                                        <li>@Html.ActionLink("Vacancies", "Vacancies", "Home")</li>
+
+                                        <li>
+                                            <a href="/">
+                                                HOME <i class="fa fa-angle-down fa-indicator"></i>
+                                            </a>
+
+                                        </li>
+                                        <li class="dropdown">
+                                            <button class="dropbtn" style="margin-top: 6px; margin-bottom: 6px; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-bottom-left-radius: 8px;">SHOP</button>
+                                            <div class="dropdown-content">
+                                                <a href="/home/products">Shop-Grid</a>
+                                                <a href="/home/cart">Cart</a>
+
+                                            </div>
+                                        </li>
+                                        <li class="dropdown" >
+                                            <button class="dropbtn" style="margin-top: 6px; margin-bottom: 6px; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-bottom-left-radius: 8px;">ACCOUNT</button>
+                                            <div class="dropdown-content">
+                                                @if (!Request.IsAuthenticated)
+                                                {
+                                                    <a class="menu-li-a-drop" href="/account/login">Login</a>
+
+                                                }
+                                                else
+                                                {
+                                                    <a class="menu-li-a-drop" href="/account/MyProfile">Orders</a>
+                                                    <a class="menu-li-a-drop" href="/account/logout">LogOut</a>
+                                                }
+
+                                            </div>
+                                        </li>
+
+
+                                        <li class="dropdown" >
+                                            <button class="dropbtn" style="margin-top: 6px; margin-bottom: 6px; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-bottom-left-radius: 8px;">EVENT</button>
+                                            <div class="dropdown-content">
+                                                <a href="/resturant/Index">Start Event Booking</a>
+                                                <a href="/resturant/EventbookingRequests">Event booking Requests</a>
+                                            </div>
+                                        </li>
+                                        @if (Request.IsAuthenticated)
+                                        {
+                                            <li><a class="menu-style menu-li-a" href="/Account/myprofile"> @User.Identity.Name </a></li>
+                                        }
+                                        <li>
+                                            <a class="menu-book-table-btn btn-bg" href="/home/products"
+                                               style="padding:8px 20px; line-height:30px; margin-top:10px; color:#FFF; margin-bottom:8px;">
+                                                ORDER HERE
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </nav>
+            </div>
+        </header>
+
+        @if (ViewBag.Title != "Home" || ViewBag.Title != "Booking  Summary")
+        {
+            <div class="error-img text-center">
+                <div class="error-img-black">
+                    <div class="container">
+                        <h2>@ViewBag.Title</h2>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @RenderBody()
+        <hr />
+        <div class="container-fluid footer-3-bg">
+            <div class="footer-3-bg-black">
+                <div class="container padd-50">
+                    <div class="col-md-12 text-center footer">
+                        <div class="foot-3-logo">
+                            <div class="foot-logo">
+                                <a href="/">
+                                    <h2 style="color:white">
+                                        The Feast House
+                                    </h2>
+                                </a>
+                            </div>
+                        </div><br />
+                        <p>The Feast House!! Now That Your Tastes Have Grown Up!</p>
+                    </div>
+                    <div class="col-md-12 text-center footer-3-btm">
+                        <h2 class="text-uppercase">CONTACT INFORMATION</h2>
+                        <div class="col-sm-6 col-md-4 footer-3-mar-tp text-center">
+                            <i class="flaticon-phone-call"></i>
+                            <h4>PHONE</h4> <span class="btn-bg"></span><br />
+                            <p>069 380 0269 (Toll free).</p>
+                        </div>
+                        <div class="col-sm-6 col-md-4 footer-3-mar-tp text-center">
+                            <i class="flaticon-placeholder"></i>
+                            <h4>ADDRESS</h4> <span class="btn-bg"></span><br />
+                            <p>37 Port Shepstone,City,Country.South Africa.</p>
+                        </div>
+                        <div class="col-sm-12 col-md-4 footer-3-mar-tp text-center">
+                            <i class="flaticon-envelope"></i>
+                            <h4>EMAIL</h4> <span class="btn-bg"></span><br />
+                            <p>info@TheFeastHouse.com.</p>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="col-md-12 text-center footer">
+                        <h3 class="text-uppercase foot-logo-h3">Share The Taste</h3>
+                        <ul>
+                            <li>
+                                <a class="footer-soc-a" href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                            </li>
+                            <li>
+                                <a class="footer-soc-a" href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+                            </li>
+                            <li>
+                                <a class="footer-soc-a" href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                            </li>
+                            <li>
+                                <a class="footer-soc-a" href="#"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                            </li>
+                            <div class="clearfix"></div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid footer-pay-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <p class="footer-btm-p">©@DateTime.Now.Year <b class="content-subhead">The Feast House</b>. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- jQuery Core Library - MUST be loaded first (always available) -->
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    
+    <!-- Bootstrap JS - Required for modals and other components -->
+    <script src="/new/js/bootstrap.min.js" type="text/javascript"></script>
+    
+    @if (ViewBag.Title == "Home")
+    {
+        <script src="/new/js/ajax.js"></script>
+        <script src="/new/js/jquery.colorpanel.js"></script>
+        <script>$('#colorPanel').ColorPanel({ styleSheet: '#cpswitch', animateContainer: '#wrapper', colors: { '#c62828': 'css/skins-pink.css', '#f9a825': 'css/skins-seagreen.css', } });</script>
+        <script src="/new/js/wow.min.html"></script>
+        <script>new WOW().init();</script>
+        <script type="text/javascript" src="/new/js/jquery.gridrotator.js"></script>
+        <script>$(function () { $('#ri-grid').gridrotator({ rows: 3, columns: 15, animType: 'fadeInOut', animSpeed: 1000, interval: 600, step: 1, w320: { rows: 3, columns: 4 }, w240: { rows: 3, columns: 4 } }); });</script>
+        <script>
+            $('.counter-num').each(function () {
+                var $this = $(this), countTo = $this.attr('data-count'); $({ countNum: $this.text() }).animate({ countNum: countTo }, {
+                    duration: 100000, easing: 'linear', step: function () { $this.text(Math.floor(this.countNum)); }, complete: function () {
+                        $this.text(this.countNum); //alert('finished');}});});</script>
+        <script type="text/javascript" src="/new/js/mega_menu.js"></script>
+        <script type="text/javascript" src="/new/js/jquery.themepunch.tools.min.js"></script>
+        <script type="text/javascript" src="/new/js/jquery.themepunch.revolution.min.js"></script>
+        <!-- SLIDER REVOLUTION 5.0 EXTENSIONS(Load Extensions only on Local File Systems !The following part can be removed on Server for On Demand Loading) -->
+        <script type="text/javascript" src="/new/js/revolution.extension.layeranimation.min.js"></script>
+        <script type="text/javascript" src="/new/js/revolution.extension.navigation.min.js"></script>
+        <script type="text/javascript" src="/new/js/revolution.extension.slideanims.min.js"></script>
+        <script type="text/javascript" src="/new/js/revolution-custom.js"></script>
+        <script type="text/javascript" src="/new/js/custom-slider.js"></script>
+        <script src="/new/js/jquery.bxslider.min.js"></script>
+        <script>$('.bxslider').bxSlider({ minSlides: 2, maxSlides: 5, slideWidth: 234, auto: true });</script>
+        <script src="/new/js/imagesloaded.pkgd.min.js"></script>
+    }
+
+    <script src="/new/js/main.js"></script>
+    @RenderSection("Scripts", required: false)
+    <script>
+        (function () {
+            var tiltSettings = [{},]; function init() { var idx = 0;[].slice.call(document.querySelectorAll('a.tilter')).forEach(function (el, pos) { idx = pos % 2 === 0 ? idx + 1 : idx; new TiltFx(el, tiltSettings[idx - 1]); }); }// Preload all images.imagesLoaded(document.querySelector('main'), function(){document.body.classList.remove('loading');init();});// REMOVE THIS!// For Demo purposes only. Prevent the click event.[].slice.call(document.querySelectorAll('a[href="#"]')).forEach(function(el){el.addEventListener('click', function(ev){ev.preventDefault();});});var pater=document.querySelector('.pater'),paterSVG=pater.querySelector('.pater__svg'),pathEl=paterSVG.querySelector('path'),paths={default: pathEl.getAttribute('d'), active: paterSVG.getAttribute('data-path-hover')};pater.addEventListener('mouseenter', function(){anime.remove(pathEl);anime({targets: pathEl,d: paths.active,duration: 400,easing: 'easeOutQuad'});});pater.addEventListener('mouseleave', function(){anime.remove(pathEl);anime({targets: pathEl,d: paths.default,duration: 400,easing: 'easeOutExpo'});});})();</script>
+    <script language=JavaScript><!--                    var message = "";///////////////////////////////////function clickIE(){if (document.all){(message);return false;}}function clickNS(e){if (document.layers||(document.getElementById&&!document.all)){if (e.which==2||e.which==3){(message);return false;}}}if (document.layers){document.captureEvents(Event.MOUSEDOWN);document.onmousedown=clickNS;}else{document.onmouseup=clickNS;document.oncontextmenu=clickIE;}document.oncontextmenu=new Function("return false")// --</script>
+</body>
+<!-- restora/index.html   11:47:42 GMT -->
+
+</html>
+
+
+
+<script language=JavaScript>
+
+    $(document).keydown(function (event) {
+        if (event.keyCode == 123) { // Prevent F12
+            return false;
+        } else if (event.ctrlKey && event.shiftKey && event.keyCode == 73) { // Prevent Ctrl+Shift+I
+            return false;
+        }
+    });
+
+    $(document).on("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+</script>

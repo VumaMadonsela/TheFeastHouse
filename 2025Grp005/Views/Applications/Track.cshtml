@@ -1,0 +1,96 @@
+﻿@model _2025Grp005.Models.JobApplication
+@{
+    ViewBag.Title = "Track Application Status";
+    string currentStatus = Model.Status ?? "Submitted";
+
+    // progress scale
+    int progress = currentStatus switch
+    {
+        "Submitted" => 20,
+        "Shortlisted" => 40,
+        "Quiz Invited" => 50,
+        "Passed Quiz" => 55,
+        "Video Requested" => 60,
+        "Video Uploaded" => 80,
+        "Interview Scheduled" => 90,
+        "Accepted" => 100,
+        "Rejected" => 100,
+        _ => 10
+    };
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary"> Track Your Application</h2>
+    <h4 class="text-center text-muted mb-4">@Model.JobVacancy.Title</h4>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress mb-4" style="height: 25px;">
+        <div class="progress-bar
+            @(currentStatus == "Rejected" ? "bg-danger" : "bg-success")"
+             role="progressbar"
+             style="width:@progress%"
+             aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100">
+            @progress%
+        </div>
+    </div>
+
+    <!-- STATUS LIST -->
+    <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item @(progress >= 20 ? "text-success fw-bold" : "text-muted")">
+            ✅ Application Submitted
+        </li>
+        <li class="list-group-item @(progress >= 40 ? "text-success fw-bold" : "text-muted")">
+            📘 Quiz Invitation Sent
+        </li>
+        <li class="list-group-item @(progress >= 60 ? "text-success fw-bold" : "text-muted")">
+            🎥 Video Interview Requested
+        </li>
+        <li class="list-group-item @(progress >= 80 ? "text-success fw-bold" : "text-muted")">
+            🕐 Video Uploaded & Awaiting Interview
+        </li>
+        <li class="list-group-item @(progress == 100 && currentStatus == "Rejected" ? "text-danger fw-bold" :
+                                     progress == 100 && currentStatus == "Accepted" ? "text-success fw-bold" :
+                                     progress >= 100 ? "text-success fw-bold" : "text-muted")">
+            @(currentStatus == "Rejected" ? "❌ Application Rejected" :
+              currentStatus == "Accepted" ? "🏆 Application Accepted" :
+              "✅ Interview Completed")
+        </li>
+    </ul>
+
+    <!-- ACTION BUTTONS (Unlocks by Status) -->
+    <div class="card shadow-sm mt-4">
+        <div class="card-body text-center">
+            @if (currentStatus == "Quiz Invited")
+            {
+                <a href="@Url.Action("Start", "Quiz", new { applicationId = Model.Id })"
+                   class="btn btn-primary btn-lg">📘 Take Quiz</a>
+            }
+            else if (currentStatus == "Video Requested")
+            {
+                <a href="@Url.Action("UploadVideo", "Applications", new { applicationId = Model.Id })"
+                   class="btn btn-success btn-lg">🎥 Upload Video Interview</a>
+            }
+            else if (currentStatus == "Interview Scheduled" && !string.IsNullOrEmpty(Model.InterviewLink))
+            {
+                <a href="@Model.InterviewLink" target="_blank"
+                   class="btn btn-info btn-lg">🗓 Join Interview</a>
+            }
+            else if (currentStatus == "Accepted")
+            {
+                <div class="alert alert-success fw-bold mt-3">🏆 Congratulations! You’ve been accepted!</div>
+            }
+            else if (currentStatus == "Rejected")
+            {
+                <div class="alert alert-danger fw-bold mt-3">❌ We regret to inform you that your application was not successful.</div>
+            }
+            else
+            {
+                <p class="text-muted">⏳ Waiting for the next stage of your application...</p>
+            }
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Vacancies", "Home")" class="btn btn-secondary">← Back to Vacancies</a>
+    </div>
+</div>

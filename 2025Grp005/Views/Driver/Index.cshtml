@@ -1,0 +1,297 @@
+@{
+    ViewBag.Title = "Driver Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-tachometer"></i> Driver Dashboard
+                    <small>Welcome back, @ViewBag.CurrentUser.Fullname</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <i class="fa fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Time Tracking Panel -->
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-clock-o"></i> Time Tracking
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (ViewBag.IsCurrentlyClockedIn)
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p><strong>Currently Clocked In</strong></p>
+                                <p>Clock In Time: <span class="text-info">@(((DateTime?)ViewBag.ClockInTime)?.ToString("hh:mm tt"))</span></p>
+                                <p>Duration: <span id="liveDuration" class="text-success">Calculating...</span></p>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <a href="@Url.Action("ClockOut", "Driver")" class="btn btn-danger btn-lg" 
+                                   onclick="return confirm('Are you sure you want to clock out?')">
+                                    <i class="fa fa-sign-out"></i> Clock Out
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p><strong>Not Currently Clocked In</strong></p>
+                                <p>Ready to start your shift?</p>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <a href="@Url.Action("ClockIn", "Driver")" class="btn btn-success btn-lg">
+                                    <i class="fa fa-sign-in"></i> Clock In
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="@Url.Action("TimeRecords", "Driver")" class="btn btn-info">
+                                <i class="fa fa-history"></i> View Time Records
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <a href="@Url.Action("MySchedule", "Driver")" class="btn btn-info">
+                                <i class="fa fa-calendar"></i> View My Schedule
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Overview -->
+            <div class="row">
+                <!-- Today's Shifts -->
+                <div class="col-md-6">
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-calendar-check-o"></i> Today's Shifts
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            @if (ViewBag.TodaysShifts != null && ((List<_2025Grp005.Models.Shift>)ViewBag.TodaysShifts).Any())
+                            {
+                                foreach (var shift in (List<_2025Grp005.Models.Shift>)ViewBag.TodaysShifts)
+                                {
+                                    <div class="media">
+                                        <div class="media-left">
+                                            <span class="fa fa-clock-o fa-2x text-info"></span>
+                                        </div>
+                                        <div class="media-body">
+                                            <h5 class="media-heading">@shift.ShiftType</h5>
+                                            <p>
+                                                <strong>Time:</strong> @shift.StartTime.ToString(@"hh\:mm") - @shift.EndTime.ToString(@"hh\:mm")<br />
+                                                @if (!string.IsNullOrEmpty(shift.Notes))
+                                                {
+                                                    <strong>Notes:</strong> @shift.Notes
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-muted"><em>No shifts scheduled for today.</em></p>
+                            }
+                            
+                            <a href="@Url.Action("MySchedule", "Driver")" class="btn btn-sm btn-info">
+                                <i class="fa fa-calendar"></i> View All Shifts
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="col-md-6">
+                    <div class="panel panel-warning">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-tasks"></i> Today's Tasks
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            @if (ViewBag.TodaysTasks != null && ((List<_2025Grp005.Models.Task>)ViewBag.TodaysTasks).Any())
+                            {
+                                foreach (var task in (List<_2025Grp005.Models.Task>)ViewBag.TodaysTasks)
+                                {
+                                    <div class="media">
+                                        <div class="media-left">
+                                            @if (task.Priority == "High")
+                                            {
+                                                <span class="fa fa-exclamation-circle fa-2x text-danger"></span>
+                                            }
+                                            else if (task.Priority == "Medium")
+                                            {
+                                                <span class="fa fa-exclamation-triangle fa-2x text-warning"></span>
+                                            }
+                                            else
+                                            {
+                                                <span class="fa fa-info-circle fa-2x text-info"></span>
+                                            }
+                                        </div>
+                                        <div class="media-body">
+                                            <h5 class="media-heading">
+                                                @task.Title
+                                                <span class="label label-@(task.Status == "Completed" ? "success" : task.Status == "In Progress" ? "warning" : "default")">
+                                                    @task.Status
+                                                </span>
+                                            </h5>
+                                            <p>
+                                                @if (task.DueTime.HasValue)
+                                                {
+                                                    <text><strong>Due:</strong> @task.DueTime.Value.ToString("HH:mm") | </text>
+                                                }
+                                                <strong>Priority:</strong> @task.Priority |
+                                                <strong>Assigned by:</strong> @(task.AssignedByUser?.Fullname ?? "Unknown")
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-muted"><em>No tasks assigned for today.</em></p>
+                            }
+                            
+                            <a href="@Url.Action("MyTasks", "Driver")" class="btn btn-sm btn-warning">
+                                <i class="fa fa-tasks"></i> View All Tasks
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bolt"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <a href="@Url.Action("NewDeliveries", "Driver")" class="btn btn-primary btn-block">
+                                <i class="fa fa-truck"></i><br />
+                                View Deliveries
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("MyTasks", "Driver")" class="btn btn-warning btn-block">
+                                <i class="fa fa-tasks"></i><br />
+                                My Tasks
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("MySchedule", "Driver")" class="btn btn-info btn-block">
+                                <i class="fa fa-calendar"></i><br />
+                                My Schedule
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("TimeRecords", "Driver")" class="btn btn-success btn-block">
+                                <i class="fa fa-history"></i><br />
+                                Time Records
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("RequestLeave", "Driver")" class="btn btn-danger btn-block">
+                                <i class="fa fa-calendar-plus-o"></i><br />
+                                Request Leave
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("MyLeaveRequests", "Driver")" class="btn btn-default btn-block">
+                                <i class="fa fa-calendar-times-o"></i><br />
+                                Leave Requests
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("CurrentMonthPayroll", "Driver")" class="btn btn-success btn-block">
+                                <i class="fa fa-calendar"></i><br />
+                                Current Month Payroll
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("MyPayrollHistory", "Driver")" class="btn btn-primary btn-block">
+                                <i class="fa fa-money"></i><br />
+                                Payroll History
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <a href="@Url.Action("SelfAssessments", "Driver")" class="btn btn-info btn-block">
+                                <i class="fa fa-star"></i><br />
+                                My Performance Reviews
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.IsCurrentlyClockedIn && ViewBag.ClockInTime != null)
+{
+    <script>
+        $(document).ready(function() {
+            var clockInTime = new Date('@(((DateTime)ViewBag.ClockInTime).ToString("yyyy-MM-ddTHH:mm:ss"))');
+            
+            function updateDuration() {
+                var now = new Date();
+                var diff = now - clockInTime;
+                
+                var hours = Math.floor(diff / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                var durationText;
+                if (hours > 0) {
+                    durationText = hours + ":" + (minutes < 10 ? "0" : "") + minutes;
+                } else {
+                    durationText = minutes + " minutes";
+                }
+                
+                $('#liveDuration').text(durationText);
+            }
+            
+            // Update immediately and then every minute
+            updateDuration();
+            setInterval(updateDuration, 60000);
+        });
+    </script>
+}

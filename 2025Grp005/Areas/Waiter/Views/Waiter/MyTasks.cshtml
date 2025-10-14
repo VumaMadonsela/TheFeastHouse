@@ -1,0 +1,299 @@
+@model IEnumerable<_2025Grp005.Models.Task>
+
+@{
+    ViewBag.Title = "My Tasks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-tasks"></i> My Tasks
+                    <small>View and manage your assigned tasks</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Date Filter -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-calendar"></i> Filter by Date
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("MyTasks", "Waiter", FormMethod.Get, new { @class = "form-inline" }))
+                    {
+                        <div class="form-group">
+                            <label for="filterDate">Task Date:</label>
+                            @Html.TextBox("filterDate", ViewBag.FilterDate != null ? ((DateTime)ViewBag.FilterDate).ToString("yyyy-MM-dd") : "", new { @class = "form-control", @type = "date" })
+                        </div>
+
+                        <button type="submit" class="btn btn-info">
+                            <i class="fa fa-search"></i> Filter
+                        </button>
+                        <a href="@Url.Action("MyTasks", "Waiter")" class="btn btn-default">
+                            <i class="fa fa-refresh"></i> Show All
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Task Summary -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-tasks fa-3x"></i>
+                            <h3>@ViewBag.TotalTasks</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-clock-o fa-3x"></i>
+                            <h3>@ViewBag.PendingTasks</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-spinner fa-3x"></i>
+                            <h3>@ViewBag.InProgressTasks</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <i class="fa fa-check-circle fa-3x"></i>
+                            <h3>@ViewBag.CompletedTasks</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Tasks List -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-list"></i> My Assigned Tasks
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var task in Model)
+                        {
+                            var priorityClass = task.Priority == "Urgent" ? "danger" : 
+                                               task.Priority == "High" ? "warning" : 
+                                               task.Priority == "Medium" ? "info" : "default";
+                            
+                            var statusClass = task.Status == "Completed" ? "success" :
+                                             task.Status == "In Progress" ? "info" :
+                                             task.Status == "Cancelled" ? "danger" : "warning";
+                            
+                            var isToday = task.TaskDate.Date == DateTime.Today;
+                            var isOverdue = task.DueTime.HasValue && 
+                                           task.TaskDate.Date == DateTime.Today && 
+                                           DateTime.Now.TimeOfDay > task.DueTime.Value && 
+                                           task.Status != "Completed";
+
+                            <div class="panel panel-@(isToday ? "primary" : "default") @(isOverdue ? "panel-danger" : "")">
+                                <div class="panel-heading">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <h4 class="panel-title">
+                                                <i class="fa fa-tasks"></i> @task.Title
+                                                @if (isToday)
+                                                {
+                                                    <span class="label label-primary">Today</span>
+                                                }
+                                                @if (isOverdue)
+                                                {
+                                                    <span class="label label-danger">Overdue</span>
+                                                }
+                                            </h4>
+                                        </div>
+                                        <div class="col-md-4 text-right">
+                                            <span class="label label-@priorityClass">@task.Priority Priority</span>
+                                            <span class="label label-@statusClass">@task.Status</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <p><strong>Description:</strong></p>
+                                            <p>@task.Description</p>
+                                            
+                                            @if (!string.IsNullOrEmpty(task.Notes))
+                                            {
+                                                <p><strong>Additional Notes:</strong></p>
+                                                <p class="text-info">@task.Notes</p>
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(task.CompletionNotes))
+                                            {
+                                                <p><strong>Completion Notes:</strong></p>
+                                                <p class="text-success">@task.CompletionNotes</p>
+                                            }
+                                        </div>
+                                        <div class="col-md-4">
+                                            <p><strong>Task Date:</strong> @task.TaskDate.ToString("dddd, MMM dd, yyyy")</p>
+                                            
+                                            @if (task.DueTime.HasValue)
+                                            {
+                                                <p><strong>Due Time:</strong> 
+                                                   <span class="label label-@(isOverdue ? "danger" : "info")">
+                                                       @task.DueTime.Value.ToString(@"hh\:mm")
+                                                   </span>
+                                                </p>
+                                            }
+
+                                            <p><strong>Assigned By:</strong> @(string.IsNullOrWhiteSpace(task.AssignedByUser?.Fullname) ? (string.IsNullOrWhiteSpace(task.AssignedByUser?.Email) ? ("User #" + task.AssignedByUserId) : task.AssignedByUser.Email) : task.AssignedByUser.Fullname)</p>
+                                            <p><strong>Created:</strong> @task.CreatedDate.ToString("MMM dd, hh:mm")</p>
+
+                                            @if (task.CompletedDate.HasValue)
+                                            {
+                                                <p><strong>Completed:</strong> @task.CompletedDate.Value.ToString("MMM dd, hh:mm")</p>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    @if (task.Status != "Completed" && task.Status != "Cancelled")
+                                    {
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <h5><i class="fa fa-cogs"></i> Task Actions:</h5>
+                                                
+                                                @if (task.Status == "Assigned")
+                                                {
+                                                    using (Html.BeginForm("UpdateMyTaskStatus", "Waiter", new { area = "Waiter" }, FormMethod.Post, new { style = "display:inline-block; margin-right: 10px;" }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        @Html.Hidden("taskId", task.Id)
+                                                        @Html.Hidden("status", "In Progress")
+                                                        <button type="submit" class="btn btn-info" onclick="return confirm('Start working on this task?')">
+                                                            <i class="fa fa-play"></i> Start Task
+                                                        </button>
+                                                    }
+                                                }
+
+                                                @if (task.Status == "In Progress" || task.Status == "Assigned")
+                                                {
+                                                    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#completeModal@(task.Id)">
+                                                        <i class="fa fa-check"></i> Mark as Completed
+                                                    </button>
+
+                                                    <!-- Complete Task Modal -->
+                                                    <div class="modal fade" id="completeModal@(task.Id)" tabindex="-1" role="dialog">
+                                                        <div class="modal-dialog" role="document">
+                                                            <div class="modal-content">
+                                                                @using (Html.BeginForm("UpdateMyTaskStatus", "Waiter", new { area = "Waiter" }, FormMethod.Post))
+                                                                {
+                                                                    @Html.AntiForgeryToken()
+                                                                    @Html.Hidden("taskId", task.Id)
+                                                                    @Html.Hidden("status", "Completed")
+                                                                    
+                                                                    <div class="modal-header">
+                                                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                        <h4 class="modal-title">Complete Task: @task.Title</h4>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <div class="form-group">
+                                                                            <label for="completionNotes">Completion Notes (Optional):</label>
+                                                                            <textarea name="completionNotes" class="form-control" rows="3" 
+                                                                                      placeholder="Add any notes about how you completed this task..."></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                                        <button type="submit" class="btn btn-success">
+                                                                            <i class="fa fa-check"></i> Mark as Completed
+                                                                        </button>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-info text-center">
+                            <i class="fa fa-info-circle fa-3x"></i>
+                            <h4>No Tasks Assigned</h4>
+                            <p>You don't have any tasks assigned for the selected date. Check back later or contact your supervisor if you need tasks assigned.</p>
+                            <a href="@Url.Action("Index", "Waiter")" class="btn btn-primary">
+                                <i class="fa fa-arrow-left"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center">
+                <a href="@Url.Action("Index", "Waiter")" class="btn btn-primary">
+                    <i class="fa fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <a href="@Url.Action("MySchedule", "Waiter")" class="btn btn-info">
+                    <i class="fa fa-calendar"></i> View My Schedule
+                </a>
+                <a href="@Url.Action("TimeRecords", "Waiter")" class="btn btn-default">
+                    <i class="fa fa-clock-o"></i> Time Records
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-group {
+        margin-right: 15px;
+    }
+    .form-group label {
+        margin-right: 5px;
+        font-weight: bold;
+    }
+    .panel-danger {
+        border-color: #d43f3a;
+    }
+    .panel-danger > .panel-heading {
+        background-color: #f2dede;
+        border-color: #d43f3a;
+    }
+</style>

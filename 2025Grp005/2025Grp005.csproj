@@ -1,0 +1,929 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{28C4578E-4A28-45EA-AA66-E3CEEB0E68BE}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>_2025Grp005</RootNamespace>
+    <AssemblyName>2025Grp005</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="JWT, Version=11.0.0.0, Culture=neutral, PublicKeyToken=6f98bca0f40f2ecf, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.11.0.0\lib\net462\JWT.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.9\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\lib\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.3\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.3\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.3\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.6.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.6.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Pipelines, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.9.0.9\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.9.0.9\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.9.0.9\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Twilio, Version=7.11.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Twilio.7.11.0\lib\net462\Twilio.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AdminController.cs" />
+    <Compile Include="Areas\Waiter\Controllers\TwoFactorAuthController.cs" />
+    <Compile Include="Areas\Waiter\Controllers\WaiterController.cs" />
+    <Compile Include="Areas\Waiter\WaiterAreaRegistration.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ApplicationsController.cs" />
+    <Compile Include="Controllers\DriverController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\JobVacanciesController.cs" />
+    <Compile Include="Controllers\QuizController.cs" />
+    <Compile Include="Controllers\ResturantController.cs" />
+    <Compile Include="Controllers\TwoFactorAuthController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202508011704359_MyMigration.cs" />
+    <Compile Include="Migrations\202508011704359_MyMigration.Designer.cs">
+      <DependentUpon>202508011704359_MyMigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202508080241410_AddPAYEandUIF.cs" />
+    <Compile Include="Migrations\202508080241410_AddPAYEandUIF.Designer.cs">
+      <DependentUpon>202508080241410_AddPAYEandUIF.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202508080324477_AddTwoFactorAuth.cs" />
+    <Compile Include="Migrations\202508080324477_AddTwoFactorAuth.Designer.cs">
+      <DependentUpon>202508080324477_AddTwoFactorAuth.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509260647053_AddJobVacancy.cs" />
+    <Compile Include="Migrations\202509260647053_AddJobVacancy.Designer.cs">
+      <DependentUpon>202509260647053_AddJobVacancy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509271220282_AddJobApplication.cs" />
+    <Compile Include="Migrations\202509271220282_AddJobApplication.Designer.cs">
+      <DependentUpon>202509271220282_AddJobApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509291119216_AddQuizScoreToJobApplication.cs" />
+    <Compile Include="Migrations\202509291119216_AddQuizScoreToJobApplication.Designer.cs">
+      <DependentUpon>202509291119216_AddQuizScoreToJobApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509291131598_AddVideoFileToJobApplication.cs" />
+    <Compile Include="Migrations\202509291131598_AddVideoFileToJobApplication.Designer.cs">
+      <DependentUpon>202509291131598_AddVideoFileToJobApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510010313069_AddGenderAndDOBToJobApplication.cs" />
+    <Compile Include="Migrations\202510010313069_AddGenderAndDOBToJobApplication.Designer.cs">
+      <DependentUpon>202510010313069_AddGenderAndDOBToJobApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\DashboardViewModel.cs" />
+    <Compile Include="Models\Db.cs" />
+    <Compile Include="Models\JobApplication.cs" />
+    <Compile Include="Models\JobVacancy.cs" />
+    <Compile Include="Models\Models.cs" />
+    <Compile Include="Models\QuizViewModel.cs" />
+    <Compile Include="Models\UploadVideo.cs" />
+    <Compile Include="Models\ViewModels.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\modern-landing.css" />
+    <Content Include="Content\modern-login.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="new-use-cases.md" />
+    <Content Include="Content\Site.css" />
+    <Content Include="html5-qrcode.min.js" />
+    <Content Include="Images\1.png" />
+    <Content Include="Images\10.png" />
+    <Content Include="Images\11.png" />
+    <Content Include="Images\12.png" />
+    <Content Include="Images\3.png" />
+    <Content Include="Images\4.png" />
+    <Content Include="Images\5.png" />
+    <Content Include="Images\6.png" />
+    <Content Include="Images\7.png" />
+    <Content Include="Images\8.png" />
+    <Content Include="Images\9.png" />
+    <Content Include="Images\Uploads\BarCodes\fksijem.png" />
+    <Content Include="Images\Uploads\BarCodes\MSAKDEWE.png" />
+    <Content Include="Images\Uploads\Products\1\col-2-img-1.jpg" />
+    <Content Include="Images\Uploads\Products\1\Thumbs\col-2-img-1.jpg" />
+    <Content Include="Images\Uploads\Products\2\Thumbs\young-waitress-1493919185LUe.jpg" />
+    <Content Include="Images\Uploads\Products\2\young-waitress-1493919185LUe.jpg" />
+    <Content Include="Images\Uploads\waitresses\1\young-waitress-1493919185LUe.jpg" />
+    <Content Include="Images\Uploads\waitresses\2\young-waitress-1493919185LUe.jpg" />
+    <Content Include="Images\Verify\Test%40gmail.com10ebqrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com12ebqrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com1qrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com2qrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com4qrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com5qrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com7qrcode.png" />
+    <Content Include="Images\Verify\Test%40gmail.com8ebqrcode.png" />
+    <Content Include="new\assets\coloredbg.html" />
+    <Content Include="new\assets\gridtile.html" />
+    <Content Include="new\assets\gridtile_3x3.html" />
+    <Content Include="new\assets\gridtile_3x3_white.html" />
+    <Content Include="new\assets\gridtile_white.html" />
+    <Content Include="new\assets\loader.html" />
+    <Content Include="new\css\AjaxLoader.html" />
+    <Content Include="new\css\animate.html" />
+    <Content Include="new\css\bootstrap.css" />
+    <Content Include="new\css\carousel.min.css" />
+    <Content Include="new\css\chef-image-hover.css" />
+    <Content Include="new\css\closedhand.html" />
+    <Content Include="new\css\common.css" />
+    <Content Include="new\css\component.css" />
+    <Content Include="new\css\datepicker.css" />
+    <Content Include="new\css\demo.css" />
+    <Content Include="new\css\fallback.css" />
+    <Content Include="new\css\grabbing.html" />
+    <Content Include="new\css\icon.css" />
+    <Content Include="new\css\image-grid.css" />
+    <Content Include="new\css\images\bx_loader.html" />
+    <Content Include="new\css\images\controls.html" />
+    <Content Include="new\css\jquery.bxslider.css" />
+    <Content Include="new\css\jquery.colorpanel.css" />
+    <Content Include="new\css\mega_menu.css" />
+    <Content Include="new\css\menu-gallery.css" />
+    <Content Include="new\css\navigation.css" />
+    <Content Include="new\css\normalize.css" />
+    <Content Include="new\css\openhand.html" />
+    <Content Include="new\css\owl.carousel.min.css" />
+    <Content Include="new\css\recipe-gallery.css" />
+    <Content Include="new\css\responsive.css" />
+    <Content Include="new\css\settings.css" />
+    <Content Include="new\css\skins-default.css" />
+    <Content Include="new\css\slider.css" />
+    <Content Include="new\css\style.css" />
+    <Content Include="new\css\testimonial.css" />
+    <Content Include="new\css\theme.min.css" />
+    <Content Include="new\css\tilt.css" />
+    <Content Include="new\css\transitions.css" />
+    <Content Include="new\fonts\codropsicons\codropsicons-2.html" />
+    <Content Include="new\fonts\codropsicons\codropsicons-3.html" />
+    <Content Include="new\fonts\codropsicons\codropsicons-4.html" />
+    <Content Include="new\fonts\codropsicons\codropsicons.html" />
+    <Content Include="new\fonts\codropsicons\codropsiconsd41d.html" />
+    <Content Include="new\fonts\fontawesome-webfont-2.html" />
+    <Content Include="new\fonts\fontawesome-webfont-3.html" />
+    <Content Include="new\fonts\fontawesome-webfont-4.html" />
+    <Content Include="new\fonts\fontawesome-webfont.html" />
+    <Content Include="new\fonts\fontawesome-webfontd41d.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regular-2.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regular-3.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regular-4.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regular-5.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regular.html" />
+    <Content Include="new\fonts\glyphicons-halflings-regulard41d.html" />
+    <Content Include="new\fonts\revicons\revicons90c690c6-2.html" />
+    <Content Include="new\fonts\revicons\revicons90c690c6-3.html" />
+    <Content Include="new\fonts\revicons\revicons90c690c6-4.html" />
+    <Content Include="new\fonts\revicons\revicons90c690c6.html" />
+    <Content Include="new\font\font-awesome-4.7.0\css\font-awesome.min.css" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfont3e6e.svg" />
+    <Content Include="new\font\font\flaticon.css" />
+    <Content Include="new\font\font\Flaticon.svg" />
+    <Content Include="new\font\font\Flaticon1.svg" />
+    <Content Include="new\font\font\Flaticon2.svg" />
+    <Content Include="new\images\bg.html" />
+    <Content Include="new\images\glyphicons_halflings-2.html" />
+    <Content Include="new\images\glyphicons_halflings-white-2.html" />
+    <Content Include="new\images\glyphicons_halflings-white.html" />
+    <Content Include="new\images\glyphicons_halflings.html" />
+    <Content Include="new\images\loading.html" />
+    <Content Include="new\images\menu\menu-cover.html" />
+    <Content Include="new\img\about-head-img.jpg" />
+    <Content Include="new\img\blog-1.jpg" />
+    <Content Include="new\img\blog-2.jpg" />
+    <Content Include="new\img\blog-3.jpg" />
+    <Content Include="new\img\blog-comment-1.jpg" />
+    <Content Include="new\img\blog-comment-2.jpg" />
+    <Content Include="new\img\blog-comment-3.jpg" />
+    <Content Include="new\img\blog-post-1.jpg" />
+    <Content Include="new\img\blog-post-2.jpg" />
+    <Content Include="new\img\blog-post-3.jpg" />
+    <Content Include="new\img\blog-right-1.jpg" />
+    <Content Include="new\img\blog-right-2.jpg" />
+    <Content Include="new\img\blog-right-3.jpg" />
+    <Content Include="new\img\cart-1.jpg" />
+    <Content Include="new\img\cart-2.jpg" />
+    <Content Include="new\img\check-out-payment.png" />
+    <Content Include="new\img\chef-1.png" />
+    <Content Include="new\img\chef-2.png" />
+    <Content Include="new\img\chef-3.png" />
+    <Content Include="new\img\client\1.png" />
+    <Content Include="new\img\client\2.png" />
+    <Content Include="new\img\client\3.png" />
+    <Content Include="new\img\client\4.png" />
+    <Content Include="new\img\client\5.png" />
+    <Content Include="new\img\contact-btm-1.jpg" />
+    <Content Include="new\img\contact-btm-2.jpg" />
+    <Content Include="new\img\contact-btm-3.jpg" />
+    <Content Include="new\img\event-left.jpg" />
+    <Content Include="new\img\event-right.jpg" />
+    <Content Include="new\img\favicon.png" />
+    <Content Include="new\img\gallery-1.jpg" />
+    <Content Include="new\img\gallery-2.jpg" />
+    <Content Include="new\img\gallery-3.jpg" />
+    <Content Include="new\img\gallery-4.jpg" />
+    <Content Include="new\img\gallery-5.jpg" />
+    <Content Include="new\img\gallery-big-1.jpg" />
+    <Content Include="new\img\gallery-big-2.jpg" />
+    <Content Include="new\img\gallery-big-3.jpg" />
+    <Content Include="new\img\gallery-big-4.jpg" />
+    <Content Include="new\img\gallery-big-5.jpg" />
+    <Content Include="new\img\gallery-big-6.jpg" />
+    <Content Include="new\img\gallery-big-7.jpg" />
+    <Content Include="new\img\gallery-big-8.jpg" />
+    <Content Include="new\img\gallery-tab-10.jpg" />
+    <Content Include="new\img\gallery-tab-11.jpg" />
+    <Content Include="new\img\gallery-tab-12.jpg" />
+    <Content Include="new\img\gallery-tab-14.jpg" />
+    <Content Include="new\img\gallery-tab-16.jpg" />
+    <Content Include="new\img\gallery-tab-6.jpg" />
+    <Content Include="new\img\gallery-tab-7.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-1.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-2.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-3.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-4.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-5.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-6.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-7.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-8.jpg" />
+    <Content Include="new\img\Gallery\col-2-img-9.jpg" />
+    <Content Include="new\img\home-2-1.jpg" />
+    <Content Include="new\img\home-2-2.jpg" />
+    <Content Include="new\img\home-2-3.jpg" />
+    <Content Include="new\img\home-2-4.jpg" />
+    <Content Include="new\img\home-2-5.jpg" />
+    <Content Include="new\img\home-2-6.jpg" />
+    <Content Include="new\img\home-2-7.jpg" />
+    <Content Include="new\img\home-2-8.jpg" />
+    <Content Include="new\img\home-2-back.jpg" />
+    <Content Include="new\img\image-grid\1.jpg" />
+    <Content Include="new\img\image-grid\2.jpg" />
+    <Content Include="new\img\image-grid\3.jpg" />
+    <Content Include="new\img\image-grid\4.jpg" />
+    <Content Include="new\img\image-grid\5.jpg" />
+    <Content Include="new\img\image-grid\6.jpg" />
+    <Content Include="new\img\image-grid\7.jpg" />
+    <Content Include="new\img\image-grid\8.jpg" />
+    <Content Include="new\img\image-grid\grid-1.jpg" />
+    <Content Include="new\img\image-grid\grid-10.jpg" />
+    <Content Include="new\img\image-grid\grid-2.jpg" />
+    <Content Include="new\img\image-grid\grid-3.jpg" />
+    <Content Include="new\img\image-grid\grid-4.jpg" />
+    <Content Include="new\img\image-grid\grid-5.jpg" />
+    <Content Include="new\img\image-grid\grid-6.jpg" />
+    <Content Include="new\img\image-grid\grid-7.jpg" />
+    <Content Include="new\img\image-grid\grid-8.jpg" />
+    <Content Include="new\img\image-grid\grid-9.jpg" />
+    <Content Include="new\img\index-3-head.jpg" />
+    <Content Include="new\img\index-4-1.jpg" />
+    <Content Include="new\img\index-4-2.jpg" />
+    <Content Include="new\img\index-4-3.jpg" />
+    <Content Include="new\img\index-4-4.jpg" />
+    <Content Include="new\img\index-4-btm-1.jpg" />
+    <Content Include="new\img\index-4-btm-2.jpg" />
+    <Content Include="new\img\index-4-btm-3.jpg" />
+    <Content Include="new\img\index-4-btm-4.jpg" />
+    <Content Include="new\img\index-4-top.jpg" />
+    <Content Include="new\img\info-bg.html" />
+    <Content Include="new\img\leading-1.jpg" />
+    <Content Include="new\img\leading-2.jpg" />
+    <Content Include="new\img\leading-3.jpg" />
+    <Content Include="new\img\leading-4.jpg" />
+    <Content Include="new\img\leading-5.jpg" />
+    <Content Include="new\img\leading-6.jpg" />
+    <Content Include="new\img\logo-text-blc.png" />
+    <Content Include="new\img\logo-text.png" />
+    <Content Include="new\img\menu-1.jpg" />
+    <Content Include="new\img\menu-2.jpg" />
+    <Content Include="new\img\menu-3.jpg" />
+    <Content Include="new\img\menu-bg.jpg" />
+    <Content Include="new\img\menu-caption.jpg" />
+    <Content Include="new\img\menu\menu-1.jpg" />
+    <Content Include="new\img\menu\menu-10.jpg" />
+    <Content Include="new\img\menu\menu-3.jpg" />
+    <Content Include="new\img\menu\menu-4.jpg" />
+    <Content Include="new\img\menu\menu-5.jpg" />
+    <Content Include="new\img\menu\menu-6.jpg" />
+    <Content Include="new\img\menu\menu-7.jpg" />
+    <Content Include="new\img\menu\menu-8.jpg" />
+    <Content Include="new\img\menu\menu-9.jpg" />
+    <Content Include="new\img\pay-1.png" />
+    <Content Include="new\img\pay-2.png" />
+    <Content Include="new\img\pay-3.png" />
+    <Content Include="new\img\pay-4.png" />
+    <Content Include="new\img\pay-5.png" />
+    <Content Include="new\img\settings-icon-17.png" />
+    <Content Include="new\img\shop-1.jpg" />
+    <Content Include="new\img\shop-2.jpg" />
+    <Content Include="new\img\shop-3.jpg" />
+    <Content Include="new\img\shop-4.jpg" />
+    <Content Include="new\img\shop-5.jpg" />
+    <Content Include="new\img\shop-6.jpg" />
+    <Content Include="new\img\shop-7.jpg" />
+    <Content Include="new\img\shop-8.jpg" />
+    <Content Include="new\img\shop-9.jpg" />
+    <Content Include="new\img\shop-by-cat.jpg" />
+    <Content Include="new\img\slider\1-min.jpg" />
+    <Content Include="new\img\slider\12-min.jpg" />
+    <Content Include="new\img\slider\14-min.jpg" />
+    <Content Include="new\img\slider\15-min.jpg" />
+    <Content Include="new\img\slider\16-min.jpg" />
+    <Content Include="new\img\slider\8-min.jpg" />
+    <Content Include="new\img\slider\head-icon.png" />
+    <Content Include="new\img\slider\slider-1.jpg.jpg" />
+    <Content Include="new\img\slider\slider-2.jpg" />
+    <Content Include="new\img\slider\slider-3.jpg" />
+    <Content Include="new\img\special-front.jpg" />
+    <Content Include="new\img\story-bg.jpg" />
+    <Content Include="new\img\story-front.jpg" />
+    <Content Include="new\img\story-top.jpg" />
+    <Content Include="new\img\testimonial-1.jpg" />
+    <Content Include="new\img\testimonial-2.jpg" />
+    <Content Include="new\img\testimonial-3.jpg" />
+    <Content Include="new\img\testimonial-bg.jpg" />
+    <Content Include="new\img\top-1.jpg" />
+    <Content Include="new\img\top-2.jpg" />
+    <Content Include="new\img\top-3.jpg" />
+    <Content Include="new\js\ajax.js" />
+    <Content Include="new\js\bootstrap-datepicker.js" />
+    <Content Include="new\js\bootstrap.min.js" />
+    <Content Include="new\js\classie.js" />
+    <Content Include="new\js\cookie.js" />
+    <Content Include="new\js\custom-slider.js" />
+    <Content Include="new\js\custom.js" />
+    <Content Include="new\js\gallery-offline.js" />
+    <Content Include="new\js\hammer.min.js" />
+    <Content Include="new\js\history.js" />
+    <Content Include="new\js\imagesloaded.pkgd.min.js" />
+    <Content Include="new\js\jquery.accordion.js" />
+    <Content Include="new\js\jquery.bxslider.min.js" />
+    <Content Include="new\js\jquery.colorpanel.js" />
+    <Content Include="new\js\jquery.gridrotator.js" />
+    <Content Include="new\js\jquery.themepunch.revolution.min.js" />
+    <Content Include="new\js\jquery.themepunch.tools.min.js" />
+    <Content Include="new\js\main-gallery.js" />
+    <Content Include="new\js\main.js" />
+    <Content Include="new\js\masonry.pkgd.min.js" />
+    <Content Include="new\js\mega_menu.js" />
+    <Content Include="new\js\modernizr.custom.26633.js" />
+    <Content Include="new\js\modernizr.custom.79639.js" />
+    <Content Include="new\js\modernizr.custom.js" />
+    <Content Include="new\js\plugins.js" />
+    <Content Include="new\js\revolution-custom.js" />
+    <Content Include="new\js\revolution.extension.layeranimation.min.js" />
+    <Content Include="new\js\revolution.extension.navigation.min.js" />
+    <Content Include="new\js\revolution.extension.slideanims.min.js" />
+    <Content Include="new\js\testimonial.js" />
+    <Content Include="new\js\wow.min.html" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfont3e6e.eot" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfont3e6e.ttf" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfont3e6e.woff" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfont3e6e.woff2" />
+    <Content Include="new\font\font-awesome-4.7.0\fonts\fontawesome-webfontd41d.eot" />
+    <Content Include="new\font\font\Flaticon.eot" />
+    <Content Include="new\font\font\Flaticon.ttf" />
+    <Content Include="new\font\font\Flaticon.woff" />
+    <Content Include="new\font\font\Flaticon1.eot" />
+    <Content Include="new\font\font\Flaticon1.ttf" />
+    <Content Include="new\font\font\Flaticon1.woff" />
+    <Content Include="new\font\font\Flaticon1d41d.eot" />
+    <Content Include="new\font\font\Flaticon2.eot" />
+    <Content Include="new\font\font\Flaticon2.ttf" />
+    <Content Include="new\font\font\Flaticon2.woff" />
+    <Content Include="new\font\font\Flaticon2d41d.eot" />
+    <Content Include="new\font\font\Flaticond41d.eot" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddCategories.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Categories.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Products.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddProduct.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ProductDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Orders.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddDelivery.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Adddriver.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Drivers.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Deliveries.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Serviceratings.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\RatingOverview.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Suppliers.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddSupplier.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddIngredient.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ProductIgredients.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\NewIngredients.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Ingredients.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Neweventbookings.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Neweventbookingdetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventManu.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventIngredients.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Approvebooking.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddWaitress.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Waitreses.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Assignwaitress.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AllWaitreses.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventWaitress.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Roater.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventCostSummary.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventWaitresses.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Languages.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddLanguage.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\UpdateIngredientinfo.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Eventmenuinfo.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\MenuItemIgres.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Declinebooking.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\BookingRefundRequest.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EventExtra.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ScheduleShift.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ViewShifts.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditShift.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\SystemSettings.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\StaffAttendance.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\DailyAttendanceSummary.cshtml" />
+    <Content Include="Areas\Waiter\Views\web.config" />
+    <Content Include="Areas\Waiter\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Waiter\Views\TwoFactorAuth\Setup.cshtml" />
+    <Content Include="Areas\Waiter\Views\TwoFactorAuth\Status.cshtml" />
+    <Content Include="Areas\Waiter\Views\TwoFactorAuth\Validate.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\Index.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\TimeRecords.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\MySchedule.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\MyTasks.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\ClockIn.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\ClockOut.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AssignTask.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ViewTasks.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ViewLeaveRequests.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ProcessLeaveRequest.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\LeaveStatistics.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\LeaveBalanceSettings.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\RequestLeave.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\MyLeaveRequests.cshtml" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="2025Grp00520251013220251.PublishSettings" />
+    <None Include="Properties\PublishProfiles\2025Grp00520251013220251 - Web Deploy.pubxml" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Views\Driver\MyTasks.cshtml" />
+    <Content Include="Views\Driver\RequestLeave.cshtml" />
+    <Content Include="Views\Driver\MyLeaveRequests.cshtml" />
+    <Content Include="Images\1.pdf" />
+    <Content Include="Images\10.pdf" />
+    <Content Include="Images\10eb.pdf" />
+    <Content Include="Images\11.pdf" />
+    <Content Include="Images\12.pdf" />
+    <Content Include="Images\12eb.pdf" />
+    <Content Include="Images\4.pdf" />
+    <Content Include="Images\5.pdf" />
+    <Content Include="Images\6.pdf" />
+    <Content Include="Images\7.pdf" />
+    <Content Include="Images\8.pdf" />
+    <Content Include="Images\8eb.pdf" />
+    <Content Include="Images\9.pdf" />
+    <Content Include="Images\CKKFIASYOPMHYKSSGFFV.pdf" />
+    <Content Include="Images\CSPCNCFURHFVJSOQPTDB.pdf" />
+    <Content Include="Images\CYOSRRKEHEOOCRVQLRGO.pdf" />
+    <Content Include="Images\DAEYVSHCIKNEJYELLTJP.pdf" />
+    <Content Include="Images\DDSFPKJVPQTVLQHIBKVU.pdf" />
+    <Content Include="Images\GUJBVUBDBRKHPOELVNLP.pdf" />
+    <Content Include="Images\HEPUUPAIRWTLJKJWEQAU.pdf" />
+    <Content Include="Images\JSXOITUWOXGGHCOWTFWP.pdf" />
+    <Content Include="Images\KTQTJAHXDVABQSIVGAXK.pdf" />
+    <Content Include="Images\MJEGRMBJKLSUDOLMPBCA.pdf" />
+    <Content Include="Images\NDCKTXQXKJNGEEEDVKVO.pdf" />
+    <Content Include="Images\OOSSFPADCIKFUANLPIHL.pdf" />
+    <Content Include="Images\OWBDMDQYQMMAQYQAJWPF.pdf" />
+    <Content Include="Images\QBJMMBQUWHGAECPBYCVP.pdf" />
+    <Content Include="Images\RSSOGEOSIWMXXYIWUGIP.pdf" />
+    <Content Include="Images\RYRWTAOMAGYAPROQEQJP.pdf" />
+    <Content Include="Images\SSVTWYOQCAXLMIXVEBFE.pdf" />
+    <Content Include="Images\SXNYYHQEQLVFNPSKTGTL.pdf" />
+    <Content Include="Images\TUTIMMAEHFHPQVGBYMSC.pdf" />
+    <Content Include="Images\VNLWCCIYIYPXFROSXAWQ.pdf" />
+    <Content Include="Images\YFCAYDOWJXCAFRYWBMYO.pdf" />
+    <None Include="Properties\PublishProfiles\2025grp005 - FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\2025grp005 - Web Deploy.pubxml" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Sign\index.html" />
+    <Content Include="Sign\process.php" />
+    <Content Include="Sign\signature_pad.js" />
+    <Content Include="Sign\w3.css" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\TwoFactorAuth\Setup.cshtml" />
+    <Content Include="Views\TwoFactorAuth\Status.cshtml" />
+    <Content Include="Views\TwoFactorAuth\Validate.cshtml" />
+    <Content Include="Views\Account\Createaccount.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Home\Products.cshtml" />
+    <Content Include="Views\Home\ProductDetails.cshtml" />
+    <Content Include="Views\Home\Cart.cshtml" />
+    <Content Include="Views\Home\PaymentOptions.cshtml" />
+    <Content Include="Views\Account\MyProfile.cshtml" />
+    <Content Include="Views\Account\Orders.cshtml" />
+    <Content Include="Views\Account\GetOrderAddress.cshtml" />
+    <Content Include="Views\Home\viewslip.cshtml" />
+    <Content Include="Views\Driver\NewDeliveries.cshtml" />
+    <Content Include="Views\Driver\SignDelivery.cshtml" />
+    <Content Include="Views\Driver\Signfailed.cshtml" />
+    <Content Include="Views\Driver\SignResult.cshtml" />
+    <Content Include="Views\Driver\StartDelivery.cshtml" />
+    <Content Include="Views\Account\Track.cshtml" />
+    <Content Include="Views\Home\RateService.cshtml" />
+    <Content Include="Views\Home\Thankyouforyourfeedback.cshtml" />
+    <Content Include="Views\Home\Categories.cshtml" />
+    <Content Include="Views\Home\Camera.cshtml" />
+    <Content Include="Views\Driver\Scan.cshtml" />
+    <Content Include="Views\Driver\Index.cshtml" />
+    <Content Include="Views\Driver\TimeRecords.cshtml" />
+    <Content Include="Views\Driver\MySchedule.cshtml" />
+    <Content Include="Views\Home\del.cshtml" />
+    <Content Include="Views\Home\o.cshtml" />
+    <Content Include="Views\Resturant\Index.cshtml" />
+    <Content Include="Views\Resturant\Startbooking.cshtml" />
+    <Content Include="Views\Resturant\EventbookingRequests.cshtml" />
+    <Content Include="Views\Resturant\AddGuestList.cshtml" />
+    <Content Include="Views\Resturant\GuestLists.cshtml" />
+    <Content Include="Views\Resturant\Products.cshtml" />
+    <Content Include="Views\Resturant\EventManu.cshtml" />
+    <Content Include="Views\Resturant\EventMenus.cshtml" />
+    <Content Include="Views\Resturant\Addmenuinfo.cshtml" />
+    <Content Include="Views\Resturant\ProductDetails.cshtml" />
+    <Content Include="Views\Resturant\Eventcheckin.cshtml" />
+    <Content Include="Views\Resturant\CheckedIn.cshtml" />
+    <Content Include="Views\Resturant\CheckinFailed.cshtml" />
+    <Content Include="Views\Resturant\ViewCheckedinGuestLists.cshtml" />
+    <Content Include="Views\Resturant\ModifyItemIgres.cshtml" />
+    <Content Include="Views\Resturant\EventExtras.cshtml" />
+    <Content Include="Views\Resturant\BookingSummary.cshtml" />
+    <Content Include="Views\Resturant\EventExtra.cshtml" />
+    <Content Include="Views\Resturant\EventBookingPayment.cshtml" />
+    <Content Include="Views\Resturant\EventBookingPayed.cshtml" />
+    <Content Include="Views\Resturant\Cancelbooking.cshtml" />
+    <Content Include="Views\Resturant\AddRefundInfo.cshtml" />
+    <Content Include="Views\Resturant\RefundRequested.cshtml" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <Content Include="Areas\Admin\Views\Admin\PayrollDashboard.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PayrollSettings.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ProcessPayroll.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Communications.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\CreateNotification.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditNotification.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PayrollHistory.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\_PayrollDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PrintPayroll.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\MyPayrollHistory.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\CurrentMonthPayroll.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\FillSelfAssessment.cshtml" />
+    <Content Include="Areas\Waiter\Views\Waiter\SelfAssessments.cshtml" />
+    <Content Include="Views\Driver\MyPayrollHistory.cshtml" />
+    <Content Include="Views\Driver\CurrentMonthPayroll.cshtml" />
+    <Content Include="Views\Driver\FillSelfAssessment.cshtml" />
+    <Content Include="Views\Driver\SelfAssessments.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Chefs.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Cleaners.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Security.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\BusinessReports.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PerformanceReviews.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\CreatePerformanceReview.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditPerformanceReview.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ManageStaff2FA.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditWaitress.cshtml" />
+    <Content Include="Views\JobVacancies\Index.cshtml" />
+    <Content Include="Views\JobVacancies\Create.cshtml" />
+    <Content Include="Views\Home\Vacancies.cshtml" />
+    <Content Include="Views\Applications\Apply.cshtml" />
+    <Content Include="Views\Applications\ThankYou.cshtml" />
+    <Content Include="Views\Applications\Index.cshtml" />
+    <Content Include="Views\Applications\Edit.cshtml" />
+    <Content Include="Views\Applications\InviteToQuiz.cshtml" />
+    <Content Include="Views\Quiz\Start.cshtml" />
+    <Content Include="Views\Quiz\Result.cshtml" />
+    <Content Include="Views\Applications\UploadVideo.cshtml" />
+    <Content Include="Views\Applications\ScheduleInterview.cshtml" />
+    <Content Include="Views\Applications\Interviews.cshtml" />
+    <Content Include="Views\Applications\Dashboard.cshtml" />
+    <Content Include="Views\JobVacancies\Details.cshtml" />
+    <Content Include="Views\JobVacancies\Edit.cshtml" />
+    <Content Include="Views\JobVacancies\Delete.cshtml" />
+    <Content Include="Views\Applications\Details.cshtml" />
+    <Content Include="Views\Applications\Track.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Models\" />
+    <Folder Include="Images\Uploads\Products\1\Gallery\Thumbs\" />
+    <Folder Include="Images\Uploads\Products\2\Gallery\Thumbs\" />
+    <Folder Include="Images\Uploads\Test\" />
+    <Folder Include="Images\Uploads\waitresses\3\" />
+    <Folder Include="Images\Verify\Test\" />
+    <Folder Include="Uploads\Licenses\" />
+    <Folder Include="Uploads\Resumes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202508011704359_MyMigration.resx">
+      <DependentUpon>202508011704359_MyMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202508080241410_AddPAYEandUIF.resx">
+      <DependentUpon>202508080241410_AddPAYEandUIF.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202508080324477_AddTwoFactorAuth.resx">
+      <DependentUpon>202508080324477_AddTwoFactorAuth.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509260647053_AddJobVacancy.resx">
+      <DependentUpon>202509260647053_AddJobVacancy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509271220282_AddJobApplication.resx">
+      <DependentUpon>202509271220282_AddJobApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509291119216_AddQuizScoreToJobApplication.resx">
+      <DependentUpon>202509291119216_AddQuizScoreToJobApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509291131598_AddVideoFileToJobApplication.resx">
+      <DependentUpon>202509291131598_AddVideoFileToJobApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510010313069_AddGenderAndDOBToJobApplication.resx">
+      <DependentUpon>202510010313069_AddGenderAndDOBToJobApplication.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>56623</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:56623/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <Import Project="..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

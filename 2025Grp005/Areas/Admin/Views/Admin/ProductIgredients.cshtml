@@ -1,0 +1,90 @@
+﻿@model IEnumerable<_2025Grp005.Models.ProductIngredient>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IngredientId)
+            </th>
+            <th>
+                Name
+            </th>
+
+            <th>
+                Price
+            </th>
+            <th>
+                Barcode
+            </th>
+            <th>
+                Barcode Image
+            </th>
+            <th>
+                Is Optional?
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.isActive)
+            </th>
+            <th>Active / Deactivate</th>
+
+        </tr>
+    
+        @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IngredientId)
+            </td>
+            <td>
+                @item.Ingredient.Name
+            </td>
+            <td>
+                @item.Ingredient.Price
+            </td>
+            <td>
+                @item.Ingredient.Barcode
+            </td>
+            <td>
+                <img src="/images/uploads/barcodes/@item.Ingredient.BarcodeImage" style="height:50px;width:100px" />
+            </td>
+            <td>
+                @if (item.isOptional)
+                {
+                    <a href="/admin/admin/IsIngredientOptional?ingrid=@item.Id">✖️</a>
+
+                }
+                else
+                {
+                    <a href="/admin/admin/IsIngredientOptional?ingrid=@item.Id">☑️</a>
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.isActive)
+            </td>
+            <td>
+                @if (item.isActive)
+                {
+                    <a href="/admin/admin/ActivateDeactivateIngredient?ingrid=@item.Id">❌</a>
+                }
+                else
+                {
+                    <a href="/admin/admin/ActivateDeactivateIngredient?ingrid=@item.Id">✅</a>
+                }
+            </td>
+        </tr>
+        }
+    
+    </table>
+
+</body>
+</html>

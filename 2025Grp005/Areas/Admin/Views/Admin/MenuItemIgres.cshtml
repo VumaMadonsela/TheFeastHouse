@@ -1,0 +1,30 @@
+﻿@model IEnumerable<_2025Grp005.Models.CustomMenuItemIngre>
+
+@{
+    Layout = null;
+}
+
+<table class="table">
+    <tr>
+        <th>
+            Name
+        </th>
+        <th>
+            Price
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @item.Ingredient.Name
+            </td>
+            <td>
+                R @item.Ingredient.Price
+            </td>
+            
+        </tr>
+    }
+
+</table>

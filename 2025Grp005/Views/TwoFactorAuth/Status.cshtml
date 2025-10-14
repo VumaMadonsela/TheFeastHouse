@@ -1,0 +1,106 @@
+@{
+    ViewBag.Title = "Two-Factor Authentication Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Two-Factor Authentication Status</h2>
+            <hr />
+            
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+            
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-shield"></i> Security Status
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (ViewBag.TwoFactorEnabled)
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="alert alert-success">
+                                    <h4><i class="fa fa-check-circle"></i> Two-Factor Authentication is Enabled</h4>
+                                    <p>Your account is protected with an additional layer of security. You will need to enter a verification code from your authenticator app when clocking in.</p>
+                                </div>
+                                
+                                <h4>What does this mean?</h4>
+                                <ul>
+                                    <li>Your account is more secure against unauthorized access</li>
+                                    <li>When clocking in, you will need to provide a verification code from your authenticator app</li>
+                                    <li>Keep your authenticator app secure and accessible</li>
+                                </ul>
+                                
+                                @using (Html.BeginForm("Disable", "TwoFactorAuth", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to disable two-factor authentication? This will reduce the security of your account.');">
+                                            <i class="fa fa-times"></i> Disable Two-Factor Authentication
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div style="font-size: 100px; color: #5cb85c;">
+                                    <i class="fa fa-lock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="alert alert-warning">
+                                    <h4><i class="fa fa-exclamation-triangle"></i> Two-Factor Authentication is Disabled</h4>
+                                    <p>Your account is not protected with two-factor authentication. We recommend enabling this feature for enhanced security.</p>
+                                </div>
+                                
+                                <h4>Why enable two-factor authentication?</h4>
+                                <ul>
+                                    <li>Adds an extra layer of security to your account</li>
+                                    <li>Protects against unauthorized access even if your password is compromised</li>
+                                    <li>Helps ensure only you can clock in under your account</li>
+                                </ul>
+                                
+                                <div class="form-group">
+                                    <a href="@Url.Action("Setup", "TwoFactorAuth")" class="btn btn-primary">
+                                        <i class="fa fa-lock"></i> Set Up Two-Factor Authentication
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div style="font-size: 100px; color: #f0ad4e;">
+                                    <i class="fa fa-unlock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            
+            <div class="well">
+                <h4>Need Help?</h4>
+                <p>If you have any questions or need assistance with two-factor authentication, please contact your administrator.</p>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,73 @@
+﻿@model IEnumerable<_2025Grp005.Models.EventBooking>
+
+@{
+    ViewBag.Title = "Event booking Requests";
+}
+
+
+<p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NumberofGuests)
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.Eventdatetime)
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.End)
+        </th>
+        <th>
+            Status
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NumberofGuests)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.Eventdatetime)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.End)
+        </td>
+       
+       <td>
+           @item.Trackingstatus
+       </td>
+       
+       <td>
+           
+           @if ( item.Statusnum >= 4 && item.Statusnum > 0)
+           {
+               <a href="/resturant/AddGuestList?evid=@item.Id" class="btn btn-warning btn-sm">Add Guest List</a>
+           }
+
+           @if (item.Statusnum > 3)
+           {
+               <a href="/resturant/ViewCheckedinGuestLists?evid=@item.Id" class="btn btn-info btn-sm">Checked In Guests</a>
+           }
+           @if (item.Statusnum > 3)
+           {
+               <a href="/resturant/Cancelbooking?evid=@item.Id" class="btn btn-danger btn-sm">Cancel booking</a>
+           }
+       </td>
+
+    </tr>
+}
+
+</table>

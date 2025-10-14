@@ -1,0 +1,65 @@
+﻿@model _2025Grp005.Models.EventBooking
+
+@{
+    ViewBag.Title = "Event Booking Details";
+}
+
+
+<div class="card shadow-sm p-4 mb-4 bg-white rounded">
+    <h4 class="card-title mb-3">Booking Summary</h4>
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <td>@Html.DisplayFor(model => model.Email)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.NumberofGuests)</th>
+                <td>@Html.DisplayFor(model => model.NumberofGuests)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Date)</th>
+                <td>@Html.DisplayFor(model => model.Date)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Eventdatetime)</th>
+                <td>@Html.DisplayFor(model => model.Eventdatetime)</td>
+            </tr>
+           
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.End)</th>
+                <td>@Html.DisplayFor(model => model.End)</td>
+            </tr>
+           
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <td>@Html.DisplayFor(model => model.Status)</td>
+            </tr>
+           
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Description)</th>
+                <td>@Html.DisplayFor(model => model.Description)</td>
+            </tr>
+           
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-3">
+    @Html.ActionLink("BACK", "Neweventbookings", new { id = Model.Id }, new { @class = "btn btn-primary me-2" })
+    @Html.ActionLink("CONTINUE TO INGREDIRENTS", "EventIngredients", new { evid = Model.Id }, new { @class = "btn btn-info me-2" })
+    @Html.ActionLink("VIEW EVENT EXTRAS", "EventExtra", new { evid = Model.Id }, new { @class = "btn btn-info me-2" })
+
+    @if (Model.Statusnum == 4)
+    {
+        @Html.ActionLink("ASSIGN WAITRESSES", "AutoAssignWaitresses", new { evid = Model.Id }, new { @class = "btn btn-warning me-2" })
+
+    }
+
+
+</div>
+<br />
+<div>
+    <h4 class="card-title mb-3">Event Menu</h4>
+    @Html.Action("EventManu", "Admin")
+</div>

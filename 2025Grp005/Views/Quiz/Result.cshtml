@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Quiz Result";
+}
+
+<center><h2>Quiz Results</h2></center>
+
+<center><p>Your score: <strong>@ViewBag.Score %</strong></p></center>
+<center><p>Status: <strong>@ViewBag.Status</strong></p></center>
+
+@if (ViewBag.Status == "Passed Quiz")
+{
+    <center><p class="text-success">🎉 Congratulations! You passed the quiz!!.</p></center>
+}
+else
+{
+<center><p class="text-danger">❌ Unfortunately, you did not pass the Quiz, Please Feel free to re-apply for any other Vacancy available.</p></center>
+}

@@ -1,0 +1,216 @@
+@model _2025Grp005.Models.Staff2FAViewModel
+@{
+    ViewBag.Title = "Manage Two-Factor Authentication";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Manage Two-Factor Authentication</h2>
+            <h4>Staff Member: @Model.UserName</h4>
+            <hr />
+            
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-user-shield"></i> Staff 2FA Status
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <dl class="dl-horizontal">
+                                <dt>Staff ID:</dt>
+                                <dd>@Model.UserId</dd>
+                                
+                                <dt>Name:</dt>
+                                <dd>@Model.UserName</dd>
+                                
+                                <dt>Email:</dt>
+                                <dd>@Model.Email</dd>
+                                
+                                <dt>2FA Status:</dt>
+                                <dd>
+                                    @if (Model.TwoFactorEnabled)
+                                    {
+                                        <span class="label label-success">
+                                            <i class="fa fa-check-circle"></i> Enabled
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="label label-warning">
+                                            <i class="fa fa-times-circle"></i> Disabled
+                                        </span>
+                                    }
+                                </dd>
+                                
+                                <dt>Secret Key:</dt>
+                                <dd>
+                                    @if (Model.HasSecretKey)
+                                    {
+                                        <span class="label label-info">
+                                            <i class="fa fa-key"></i> Set Up
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="label label-default">
+                                            <i class="fa fa-times"></i> Not Set Up
+                                        </span>
+                                    }
+                                </dd>
+                            </dl>
+                            
+                            <hr />
+                            
+                            <div class="alert alert-info">
+                                <h4><i class="fa fa-info-circle"></i> About Two-Factor Authentication</h4>
+                                <p>Two-factor authentication adds an extra layer of security to staff accounts. When enabled, staff will need to enter a verification code from their authenticator app when clocking in.</p>
+                                <p>Staff members need to set up 2FA themselves by accessing the Two-Factor Authentication setup page.</p>
+                            </div>
+                            
+                            @using (Html.BeginForm("ResetStaff2FA", "Admin", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@Model.UserId" />
+                                
+                                <button type="submit" class="btn btn-warning" 
+                                        onclick="return confirm('Are you sure you want to reset two-factor authentication for this staff member? This will disable 2FA and remove their current setup.');">
+                                    <i class="fa fa-undo"></i> Reset 2FA for this Staff Member
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-cogs"></i> System 2FA Settings
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <h4>Require 2FA for Clock-In</h4>
+                            <p>You can require all staff members to set up two-factor authentication before they can clock in.</p>
+                            
+                            @{
+                                var require2FA = false;
+                                var setting = ViewBag.Require2FA as string;
+                                if (!string.IsNullOrEmpty(setting))
+                                {
+                                    require2FA = setting.ToLower() == "true";
+                                }
+                            }
+                            
+                            <div class="well">
+                                <strong>Current Setting:</strong>
+                                @if (require2FA)
+                                {
+                                    <span class="label label-success">
+                                        <i class="fa fa-check"></i> Required
+                                    </span>
+                                    <p class="help-block">Staff members must set up 2FA before they can clock in.</p>
+                                }
+                                else
+                                {
+                                    <span class="label label-default">
+                                        <i class="fa fa-times"></i> Optional
+                                    </span>
+                                    <p class="help-block">Staff members can choose whether to use 2FA.</p>
+                                }
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("RequireStaff2FA", "Admin", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@Model.UserId" />
+                                        <input type="hidden" name="require" value="true" />
+                                        
+                                        <button type="submit" class="btn btn-success btn-block">
+                                            <i class="fa fa-lock"></i> Make 2FA Required
+                                        </button>
+                                    }
+                                </div>
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("RequireStaff2FA", "Admin", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@Model.UserId" />
+                                        <input type="hidden" name="require" value="false" />
+                                        
+                                        <button type="submit" class="btn btn-default btn-block">
+                                            <i class="fa fa-unlock"></i> Make 2FA Optional
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <i class="fa fa-question-circle"></i> Staff Instructions
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <h4>How Staff Members Set Up 2FA</h4>
+                            <ol>
+                                <li>Staff should visit the Two-Factor Authentication setup page</li>
+                                <li>They will need to download an authenticator app like Google Authenticator or Microsoft Authenticator</li>
+                                <li>They scan the QR code or enter the secret key manually</li>
+                                <li>They enter the verification code to complete setup</li>
+                            </ol>
+                            
+                            <p>
+                                <a href="@Url.Action("StaffAttendance", "Admin")" class="btn btn-info">
+                                    <i class="fa fa-arrow-left"></i> Back to Staff Attendance
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .panel-title {
+        font-weight: 600;
+    }
+    
+    .dl-horizontal dt {
+        text-align: left;
+        width: 120px;
+    }
+    
+    .dl-horizontal dd {
+        margin-left: 140px;
+    }
+    
+    .label {
+        font-size: 85%;
+        padding: 0.3em 0.6em;
+    }
+</style> 

@@ -1,0 +1,19 @@
+﻿@model _2025Grp005.Models.JobVacancy
+
+@{
+    ViewBag.Title = "Delete Job Vacancy";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4 border-danger">
+        <h3 class="text-danger">Delete Job Vacancy</h3>
+        <p>Are you sure you want to delete the vacancy <strong>@Model.Title</strong>?</p>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+        }
+    </div>
+</div>

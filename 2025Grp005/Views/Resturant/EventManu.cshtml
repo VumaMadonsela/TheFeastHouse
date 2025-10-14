@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewBag.Title = "Event Menu";
+}
+
+@Html.Action("EventMenus", "Resturant")
+@if(ViewBag.ms > 0)
+{
+    <a href="/Resturant/EventExtras?@Request.QueryString" class="btn btn-success" style="width:100%">Continue to add Extras</a>
+}
+@Html.Action("Products", "Resturant")

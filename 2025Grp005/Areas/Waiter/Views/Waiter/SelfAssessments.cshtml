@@ -1,0 +1,88 @@
+@model List<_2025Grp005.Models.PerformanceReview>
+@{
+    ViewBag.Title = "My Performance Reviews";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2><i class="fa fa-star"></i> My Performance Reviews</h2>
+            <hr />
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-plus"></i> Create New Self-Assessment</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("CreateSelfAssessment", "Waiter", FormMethod.Post, new { area = "Waiter", @class = "form-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="form-group" style="margin-right: 10px;">
+                            <label for="start">Start:</label>
+                            <input type="date" id="start" name="start" class="form-control" value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="form-group" style="margin-right: 10px;">
+                            <label for="end">End:</label>
+                            <input type="date" id="end" name="end" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa fa-plus"></i> Create Self-Assessment
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Status</th>
+                                <th>Your Rating</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model)
+                            {
+                                <tr>
+                                    <td>@r.PeriodStart.ToString("dd MMM yyyy") - @r.PeriodEnd.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <span class="label @(r.Status == "Review Complete" ? "label-success" : r.StaffSubmittedDate.HasValue ? "label-info" : "label-warning")">
+                                            @(r.StaffSubmittedDate.HasValue ? (r.Status ?? "In Progress") : "Pending Staff Input")
+                                        </span>
+                                    </td>
+                                    <td>@(r.StaffSelfRatingOverall.HasValue ? r.StaffSelfRatingOverall.Value.ToString() : "-")</td>
+                                    <td>@(r.StaffSubmittedDate.HasValue ? r.StaffSubmittedDate.Value.ToString("dd MMM yyyy") : "-")</td>
+                                    <td>
+                                        <a href="@Url.Action("FillSelfAssessment", "Waiter", new { area = "Waiter", id = r.Id })" class="btn btn-xs btn-primary">
+                                            <i class="fa fa-pencil"></i> Fill / Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fa fa-info-circle"></i> You have no performance reviews at this time.
+                </div>
+            }
+        </div>
+    </div>
+</div> 

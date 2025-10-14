@@ -1,0 +1,95 @@
+﻿@model _2025Grp005.Models.JobApplication
+
+@{
+    ViewBag.Title = "Schedule Interview";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-calendar-check"></i> Schedule Interview
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">
+                        You are scheduling an interview for:
+                        <strong>@Model.FullName</strong> (<em>@Model.Email</em>)
+                        applying for <strong>@Model.JobVacancy.Title</strong>.
+                    </p>
+
+                    @using (Html.BeginForm("ScheduleInterview", "Applications", FormMethod.Post, new { @class = "mt-3" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+
+                        <div class="mb-3">
+                            <label for="interviewDate" class="form-label fw-bold">Interview Date & Time</label>
+                            <input type="datetime-local" name="interviewDate" id="interviewDate" class="form-control" required />
+                            <small class="form-text text-muted">
+                                📌 Select a future date and time suitable for both interviewer and candidate.
+                            </small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="interviewLink" class="form-label fw-bold">Interview Platform Link</label>
+                            <select name="interviewLink" id="interviewLink" class="form-control" required>
+                                <option value="">-- Select Interview Platform --</option>
+                                <option value="https://teams.microsoft.com/l/team/19%3AFyo5mBmNUtaUy7vIi3YaZdstgUnAB9jt892BzhSxhNY1%40thread.tacv2/conversations?groupId=aac0064c-f1f0-4f0d-9105-76fc3a80002e&tenantId=4b1930d1-12f4-40b5-b48c-bd86117429d8">Teams</option>
+                            </select>
+                            <small class="form-text text-muted">
+                                Select your preferred platform. The candidate will receive this link.
+                            </small>
+                        </div>
+
+                        <!-- Optional: Custom Link Field -->
+                        <div class="mb-3" id="customLinkSection" style="display:none;">
+                            <label for="customLink" class="form-label fw-bold">Custom Meeting Link</label>
+                            <input type="url" name="customLink" id="customLink" class="form-control" placeholder="https://yourcustomlink.com" />
+                            <small class="form-text text-muted">
+                                Enter your custom meeting link if not using one of the platforms above.
+                            </small>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="@Url.Action("Index", "Applications")" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-calendar-plus"></i> Schedule Interview
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Restrict past dates
+        const interviewDateInput = document.getElementById("interviewDate");
+        const now = new Date();
+        const localISOTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        interviewDateInput.min = localISOTime;
+
+        // Show custom link field when "Other" is chosen
+        const linkSelect = document.getElementById("interviewLink");
+        const customLinkSection = document.getElementById("customLinkSection");
+        linkSelect.addEventListener("change", function () {
+            if (linkSelect.value === "custom") {
+                customLinkSection.style.display = "block";
+            } else {
+                customLinkSection.style.display = "none";
+            }
+        });
+
+        // Add custom option to dropdown dynamically
+        const customOption = document.createElement("option");
+        customOption.value = "custom";
+        customOption.textContent = "Other (Enter Custom Link)";
+        linkSelect.appendChild(customOption);
+    });
+</script>

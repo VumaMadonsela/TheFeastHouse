@@ -1,0 +1,173 @@
+@model _2025Grp005.Models.Notification
+@{
+    ViewBag.Title = "Edit Notification";
+    var staffOptions = ViewBag.StaffOptions as List<SelectListItem> ?? new List<SelectListItem>();
+    var staffWithEmails = ViewBag.StaffWithEmails as List<_2025Grp005.Models.User> ?? new List<_2025Grp005.Models.User>();
+    var selectedUserIds = !string.IsNullOrEmpty(Model.RecipientUserIds) ? 
+        Model.RecipientUserIds.Split(',').Select(int.Parse).ToList() : 
+        new List<int>();
+    var roles = new List<SelectListItem>
+    {
+        new SelectListItem { Value = "Waiter", Text = "Waiters" },
+        new SelectListItem { Value = "Driver", Text = "Drivers" },
+        new SelectListItem { Value = "Chef", Text = "Chefs" },
+        new SelectListItem { Value = "Cleaner", Text = "Cleaners" }
+    };
+}
+
+<div class="card">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h3 class="mb-0"><i class="fa fa-envelope-o"></i> Edit Notification</h3>
+        <a href="@Url.Action("Communications", "Admin", new { area = "Admin" })" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm("EditNotification", "Admin", FormMethod.Post, new { area = "Admin" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Title</label>
+                <div class="col-md-10">
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Message</label>
+                <div class="col-md-10">
+                    @Html.TextAreaFor(m => m.Message, new { @class = "form-control", rows = 5, required = "required" })
+                    @Html.ValidationMessageFor(m => m.Message, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Recipient Type</label>
+                <div class="col-md-10">
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_all" name="RecipientType" value="All" class="form-check-input" @(Model.RecipientType == "All" ? "checked" : "") />
+                        <label class="form-check-label" for="recipientType_all">All Staff</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_role" name="RecipientType" value="Role" class="form-check-input" @(Model.RecipientType == "Role" ? "checked" : "") />
+                        <label class="form-check-label" for="recipientType_role">By Role</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_users" name="RecipientType" value="Users" class="form-check-input" @(Model.RecipientType == "Users" ? "checked" : "") />
+                        <label class="form-check-label" for="recipientType_users">Select Staff Members</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" id="recipientType_emails" name="RecipientType" value="Emails" class="form-check-input" @(Model.RecipientType == "Emails" ? "checked" : "") />
+                        <label class="form-check-label" for="recipientType_emails">Custom Email Addresses</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="roleSection" class="form-group row @(Model.RecipientType != "Role" ? "d-none" : "")">
+                <label class="col-md-2 col-form-label">Select Role</label>
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.RecipientRole, roles, "-- Select Role --", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div id="usersSection" class="form-group row @(Model.RecipientType != "Users" ? "d-none" : "")">
+                <label class="col-md-2 col-form-label">Select Staff</label>
+                <div class="col-md-10">
+                    <select id="selectedUsers" class="form-control" multiple style="height: 200px;">
+                        @foreach (var user in staffWithEmails.Where(u => u.Type == "W" || u.Type == "D" || u.Type == "C" || u.Type == "CL").OrderBy(u => u.Fullname))
+                        {
+                            <option value="@user.Id" data-email="@(user.Email ?? "")" @(selectedUserIds.Contains(user.Id) ? "selected" : "")>@user.Fullname (@user.GetUserTypeDisplay())</option>
+                        }
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple staff members</small>
+                    @Html.HiddenFor(m => m.RecipientUserIds)
+                </div>
+            </div>
+
+            <div id="emailsSection" class="form-group row @(Model.RecipientType != "Emails" && Model.RecipientType != "Users" ? "d-none" : "")">
+                <label class="col-md-2 col-form-label">Email Addresses</label>
+                <div class="col-md-10">
+                    @Html.TextAreaFor(m => m.RecipientEmails, new { @class = "form-control", rows = 4, placeholder = "Enter email addresses (one per line or comma-separated)" })
+                    <small class="form-text text-muted">Enter one email per line or separate with commas</small>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Save Changes
+                    </button>
+                    @if (Model.Status == "Draft")
+                    {
+                        <button type="submit" class="btn btn-success" formaction="@Url.Action("SendNotification", "Admin", new { area = "Admin" })" formmethod="post">
+                            <i class="fa fa-paper-plane"></i> Send Now
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function() {
+            // Handle recipient type selection
+            $('input[name="RecipientType"]').change(function() {
+                var selectedType = $('input[name="RecipientType"]:checked').val();
+                
+                // Hide all sections first
+                $('#roleSection, #usersSection, #emailsSection').addClass('d-none');
+                
+                // Show the appropriate section
+                if (selectedType === 'Role') {
+                    $('#roleSection').removeClass('d-none');
+                } else if (selectedType === 'Users') {
+                    $('#usersSection').removeClass('d-none');
+                    // Also show email section when staff are selected
+                    $('#emailsSection').removeClass('d-none');
+                } else if (selectedType === 'Emails') {
+                    $('#emailsSection').removeClass('d-none');
+                }
+            });
+            
+            // Update hidden field with selected user IDs and populate email addresses
+            $('#selectedUsers').change(function() {
+                var selectedOptions = $('#selectedUsers option:selected');
+                var selectedIds = [];
+                var emails = [];
+                
+                // Get IDs and emails from selected options
+                selectedOptions.each(function() {
+                    var id = $(this).val();
+                    var email = $(this).data('email');
+                    
+                    selectedIds.push(id);
+                    if (email && email.trim() !== "") {
+                        emails.push(email);
+                    }
+                });
+                
+                // Update hidden field with IDs
+                $('#RecipientUserIds').val(selectedIds.join(','));
+                
+                // Update email textarea
+                $('#RecipientEmails').val(emails.join('\n'));
+            });
+            
+            // Trigger the change event on page load to set up the correct sections
+            $('input[name="RecipientType"]:checked').change();
+            
+            // If we have pre-selected users, populate the emails on page load
+            if ($('#RecipientUserIds').val()) {
+                $('#selectedUsers').change();
+            }
+        });
+    </script>
+}
+
+

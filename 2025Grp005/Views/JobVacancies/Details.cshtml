@@ -1,0 +1,25 @@
+﻿@model _2025Grp005.Models.JobVacancy
+
+@{
+    ViewBag.Title = "Job Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3 class="text-primary">@Model.Title</h3>
+        <hr />
+
+        <p><strong>Department:</strong> @Model.Department</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+        <p><strong>Closing Date:</strong> @Model.ClosingDate.ToString("dd MMM yyyy")</p>
+        <p>
+            <strong>Requires Driver’s License:</strong>
+            @(Model.RequiresDriverLicense ? "Yes" : "No")
+        </p>
+        <p><strong>Description:</strong><br /> @Model.Description</p>
+
+        <hr />
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning">Edit</a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Back</a>
+    </div>
+</div>

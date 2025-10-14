@@ -1,0 +1,475 @@
+@model _2025Grp005.Models.BusinessReportsViewModel
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Business Analytics & Forecasting";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fa fa-bar-chart"></i> Business Analytics & Forecasting
+                    <small>Comprehensive performance and financial insights</small>
+                </h1>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-check"></i> @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <i class="fa fa-exclamation-triangle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Report Controls -->
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    @using (Html.BeginForm("BusinessReports", "Admin", FormMethod.Get, new { @class = "form-inline" }))
+                    {
+                        <div class="form-group">
+                            <label for="startDate">Period:</label>
+                            @Html.TextBox("startDate", Model.PeriodStart.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control" })
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">to</label>
+                            @Html.TextBox("endDate", Model.PeriodEnd.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control" })
+                        </div>
+                        <div class="form-group">
+                            <label for="reportType">Report Type:</label>
+                            @Html.DropDownList("reportType", Model.ReportTypes, new { @class = "form-control" })
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-refresh"></i> Update Report
+                        </button>
+                        <a href="@Url.Action("GenerateCsvReport", new { startDate = Model.PeriodStart, endDate = Model.PeriodEnd, reportType = Model.SelectedReportType })" 
+                           class="btn btn-success">
+                            <i class="fa fa-file-text-o"></i> Download CSV
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Executive Summary Cards -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <h2>@Model.StaffPerformance.OverallPerformanceScore.ToString("F1")%</h2>
+                            <p><strong>Overall Performance</strong></p>
+                            <p><small>@Model.StaffPerformance.TotalStaffAnalyzed staff analyzed</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <h2>R @Model.FinancialMetrics.TotalPayrollCost.ToString("N0")</h2>
+                            <p><strong>Total Payroll Cost</strong></p>
+                            <p><small>
+                                @if (Model.FinancialMetrics.PayrollTrendPercentage > 0)
+                                {
+                                    <span class="text-danger"><i class="fa fa-arrow-up"></i> +@Model.FinancialMetrics.PayrollTrendPercentage.ToString("F1")%</span>
+                                }
+                                else if (Model.FinancialMetrics.PayrollTrendPercentage < 0)
+                                {
+                                    <span class="text-success"><i class="fa fa-arrow-down"></i> @Model.FinancialMetrics.PayrollTrendPercentage.ToString("F1")%</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No change</span>
+                                }
+                            </small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <h2>@Model.OperationalInsights.OverallOperationalEfficiency.ToString("F1")%</h2>
+                            <p><strong>Operational Efficiency</strong></p>
+                            <p><small>Combined effectiveness score</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <h2>@Model.FinancialMetrics.StaffUtilizationRate.ToString("F1")%</h2>
+                            <p><strong>Staff Utilization</strong></p>
+                            <p><small>Scheduled vs actual hours</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Content Based on Type -->
+            @if (Model.SelectedReportType == "overview" || Model.SelectedReportType == "performance")
+            {
+                <!-- Staff Performance Analytics -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-users"></i> Staff Performance Analytics
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <!-- Performance Trends -->
+                        <h4>Performance Trends</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Staff Member</th>
+                                        <th>Role</th>
+                                        <th class="text-center">Performance Score</th>
+                                        <th class="text-center">Trend</th>
+                                        <th class="text-center">Days Worked</th>
+                                        <th class="text-center">Avg Hours/Day</th>
+                                        <th class="text-center">Task Completion</th>
+                                        <th class="text-center">Punctuality</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var trend in Model.StaffPerformance.PerformanceTrends)
+                                    {
+                                        <tr>
+                                            <td>@trend.StaffName</td>
+                                            <td>
+                                                <span class="label @(trend.Role == "Driver" ? "label-info" : trend.Role == "Waiter" ? "label-success" : "label-default")">
+                                                    @trend.Role
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge @(trend.PerformanceScore >= 80 ? "badge-success" : trend.PerformanceScore >= 60 ? "badge-warning" : "badge-danger")">
+                                                    @trend.PerformanceScore.ToString("F1")%
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                @if (trend.TrendDirection == "up")
+                                                {
+                                                    <span class="text-success"><i class="fa fa-arrow-up"></i> @trend.TrendPercentage.ToString("F1")%</span>
+                                                }
+                                                else if (trend.TrendDirection == "down")
+                                                {
+                                                    <span class="text-danger"><i class="fa fa-arrow-down"></i> @Math.Abs(trend.TrendPercentage).ToString("F1")%</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted"><i class="fa fa-minus"></i> Stable</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">@trend.DaysWorked</td>
+                                            <td class="text-center">@trend.AverageHoursPerDay.ToString("F1")</td>
+                                            <td class="text-center">@trend.TaskCompletionRate.ToString("F1")%</td>
+                                            <td class="text-center">@trend.PunctualityRate.ToString("F1")%</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Punctuality Metrics -->
+                        <h4>Punctuality Analysis</h4>
+                        <div class="row">
+                            @foreach (var metric in Model.StaffPerformance.PunctualityMetrics.Take(6))
+                            {
+                                <div class="col-md-4">
+                                    <div class="panel @(metric.PunctualityPercentage >= 90 ? "panel-success" : metric.PunctualityPercentage >= 75 ? "panel-warning" : "panel-danger")">
+                                        <div class="panel-body">
+                                            <h5>@metric.StaffName <small>(@metric.Role)</small></h5>
+                                            <p>
+                                                <strong>@metric.PunctualityPercentage.ToString("F1")%</strong> punctuality<br />
+                                                <small>
+                                                    On time: @metric.OnTimeShifts/@metric.TotalShifts shifts<br />
+                                                    @if (metric.AverageLatnessMinutes > 0)
+                                                    {
+                                                        <span>Avg lateness: @metric.AverageLatnessMinutes.ToString("F0") min</span>
+                                                    }
+                                                </small>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.SelectedReportType == "overview" || Model.SelectedReportType == "financial")
+            {
+                <!-- Financial Metrics -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-money"></i> Financial Metrics & Forecasting
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <!-- Cost by Role -->
+                            <div class="col-md-6">
+                                <h4>Cost Distribution by Role</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Role</th>
+                                                <th class="text-right">Total Cost</th>
+                                                <th class="text-center">Staff Count</th>
+                                                <th class="text-right">Avg Cost/Person</th>
+                                                <th class="text-center">Utilization</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var role in Model.FinancialMetrics.CostByRole)
+                                            {
+                                                <tr>
+                                                    <td>@role.Role</td>
+                                                    <td class="text-right">R @role.TotalCost.ToString("N2")</td>
+                                                    <td class="text-center">@role.StaffCount</td>
+                                                    <td class="text-right">R @role.AverageCostPerPerson.ToString("N2")</td>
+                                                    <td class="text-center">
+                                                        <span class="badge @(role.UtilizationRate >= 80 ? "badge-success" : role.UtilizationRate >= 60 ? "badge-warning" : "badge-danger")">
+                                                            @role.UtilizationRate.ToString("F1")%
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Financial KPIs -->
+                            <div class="col-md-6">
+                                <h4>Key Financial Indicators</h4>
+                                <div class="list-group">
+                                    <div class="list-group-item">
+                                        <strong>Average Cost per Hour:</strong>
+                                        <span class="pull-right">R @Model.FinancialMetrics.AverageCostPerHour.ToString("N2")</span>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <strong>Cost Efficiency Score:</strong>
+                                        <span class="pull-right">
+                                            <span class="badge @(Model.FinancialMetrics.CostEfficiencyScore >= 70 ? "badge-success" : Model.FinancialMetrics.CostEfficiencyScore >= 50 ? "badge-warning" : "badge-danger")">
+                                                @Model.FinancialMetrics.CostEfficiencyScore.ToString("F1")%
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <strong>Predicted Next Month:</strong>
+                                        <span class="pull-right">R @Model.FinancialMetrics.PredictedNextMonthCost.ToString("N2")</span>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <strong>Staff Utilization Rate:</strong>
+                                        <span class="pull-right">@Model.FinancialMetrics.StaffUtilizationRate.ToString("F1")%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Forecast Chart Placeholder -->
+                                <h5>Payroll Forecast (Next 3 Months)</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-condensed">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <th class="text-right">Predicted Cost</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var forecast in Model.FinancialMetrics.PayrollForecast)
+                                            {
+                                                <tr>
+                                                    <td>@forecast.Month.ToString("MMM yyyy")</td>
+                                                    <td class="text-right">R @forecast.PredictedCost.ToString("N2")</td>
+                                                    <td><span class="label label-info">@forecast.ForecastAccuracy</span></td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.SelectedReportType == "overview" || Model.SelectedReportType == "operational")
+            {
+                <!-- Operational Insights -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-cogs"></i> Operational Insights & Recommendations
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <!-- Recommendation Summary -->
+                        <div class="alert alert-info">
+                            <h4><i class="fa fa-lightbulb-o"></i> Key Recommendations</h4>
+                            <p>@Model.OperationalInsights.RecommendationSummary</p>
+                        </div>
+
+                        <div class="row">
+                            <!-- Staffing Recommendations -->
+                            <div class="col-md-6">
+                                <h4>Staffing Optimization</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Role</th>
+                                                <th class="text-center">Current</th>
+                                                <th class="text-center">Recommended</th>
+                                                <th>Action</th>
+                                                <th class="text-right">Impact</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var rec in Model.OperationalInsights.StaffingRecommendations)
+                                            {
+                                                <tr>
+                                                    <td>@rec.Role</td>
+                                                    <td class="text-center">@rec.CurrentStaffCount</td>
+                                                    <td class="text-center">@rec.RecommendedStaffCount</td>
+                                                    <td>
+                                                        <span class="label @(rec.OptimizationType == "increase" ? "label-warning" : rec.OptimizationType == "decrease" ? "label-success" : "label-default")">
+                                                            @rec.OptimizationType.ToUpper()
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @if (rec.PotentialSavings > 0)
+                                                        {
+                                                            <span class="text-success">+R @rec.PotentialSavings.ToString("N0")</span>
+                                                        }
+                                                        else if (rec.PotentialSavings < 0)
+                                                        {
+                                                            <span class="text-danger">R @rec.PotentialSavings.ToString("N0")</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No change</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Leave Pattern Analysis -->
+                            <div class="col-md-6">
+                                <h4>Leave Pattern Analysis</h4>
+                                @if (Model.OperationalInsights.LeavePatterns.Any())
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-condensed">
+                                            <thead>
+                                                <tr>
+                                                    <th>Month</th>
+                                                    <th class="text-center">Leave Rate</th>
+                                                    <th class="text-center">Impact</th>
+                                                    <th>Common Type</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var leave in Model.OperationalInsights.LeavePatterns)
+                                                {
+                                                    <tr>
+                                                        <td>@leave.Month</td>
+                                                        <td class="text-center">@leave.LeaveRate.ToString("F1")%</td>
+                                                        <td class="text-center">
+                                                            <span class="label @(leave.ImpactLevel == "high" ? "label-danger" : leave.ImpactLevel == "medium" ? "label-warning" : "label-success")">
+                                                                @leave.ImpactLevel.ToUpper()
+                                                            </span>
+                                                        </td>
+                                                        <td>@leave.MostCommonLeaveType</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="text-muted">No leave data available for the selected period.</p>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Peak Staffing Analysis -->
+                        <h4>Peak Staffing Requirements</h4>
+                        <div class="row">
+                            @foreach (var peak in Model.OperationalInsights.PeakStaffingNeeds)
+                            {
+                                <div class="col-md-6">
+                                    <div class="panel @(peak.StaffingGap > 0 ? "panel-warning" : peak.StaffingGap < -2 ? "panel-info" : "panel-success")">
+                                        <div class="panel-body">
+                                            <h5>@peak.ShiftType Shift</h5>
+                                            <p>
+                                                <strong>Required:</strong> @peak.RequiredStaff staff<br />
+                                                <strong>Available:</strong> @peak.AverageAvailableStaff staff<br />
+                                                @if (peak.StaffingGap != 0)
+                                                {
+                                                    <strong>Gap:</strong> <span class="@(peak.StaffingGap > 0 ? "text-warning" : "text-info")">@peak.StaffingGap</span><br />
+                                                }
+                                            </p>
+                                            <small>@peak.Recommendation</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Action Buttons -->
+            <div class="panel panel-default">
+                <div class="panel-body text-center">
+                    <a href="@Url.Action("BusinessReports", new { startDate = Model.PeriodStart.AddDays(-30), endDate = Model.PeriodStart.AddDays(-1), reportType = Model.SelectedReportType })" 
+                       class="btn btn-default">
+                        <i class="fa fa-chevron-left"></i> Previous Period
+                    </a>
+                    <a href="@Url.Action("PayrollDashboard")" class="btn btn-info">
+                        <i class="fa fa-money"></i> Payroll Dashboard
+                    </a>
+                    <a href="@Url.Action("PerformanceReviews")" class="btn btn-warning">
+                        <i class="fa fa-star"></i> Performance Reviews
+                    </a>
+                    <a href="@Url.Action("StaffAttendance")" class="btn btn-success">
+                        <i class="fa fa-clock-o"></i> Attendance Reports
+                    </a>
+                    <a href="@Url.Action("BusinessReports", new { startDate = Model.PeriodEnd.AddDays(1), endDate = Model.PeriodEnd.AddDays(31), reportType = Model.SelectedReportType })" 
+                       class="btn btn-default">
+                        Next Period <i class="fa fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge-success { background-color: #5cb85c; }
+    .badge-warning { background-color: #f0ad4e; }
+    .badge-danger { background-color: #d9534f; }
+    .panel-body h4 { margin-top: 0; color: #337ab7; }
+    .panel-body h5 { color: #666; }
+    .list-group-item { border-left: none; border-right: none; }
+    .list-group-item:first-child { border-top: none; }
+    .list-group-item:last-child { border-bottom: none; }
+</style> 

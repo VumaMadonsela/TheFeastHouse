@@ -1,0 +1,230 @@
+@{
+    ViewBag.Title = "Current Month Payroll";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="page-header">
+                <h2><i class="fa fa-calendar"></i> Current Month Payroll Status</h2>
+                <p class="text-muted">View your payroll status for @ViewBag.StartOfMonth.ToString("MMMM yyyy")</p>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fa fa-check-circle"></i> @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="fa fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Current Month Summary -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="panel panel-info">
+                        <div class="panel-body text-center">
+                            <h3>@ViewBag.DaysWorked</h3>
+                            <p><strong>Days Worked</strong></p>
+                            <small class="text-muted">This Month</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-primary">
+                        <div class="panel-body text-center">
+                            <h3>@ViewBag.TotalHours.ToString("0.0")</h3>
+                            <p><strong>Total Hours</strong></p>
+                            <small class="text-muted">This Month</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-success">
+                        <div class="panel-body text-center">
+                            <h3>@ViewBag.StartOfMonth.ToString("dd MMM")</h3>
+                            <p><strong>Period Start</strong></p>
+                            <small class="text-muted">@ViewBag.EndOfMonth.ToString("dd MMM yyyy")</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="panel panel-warning">
+                        <div class="panel-body text-center">
+                            <h3>@Math.Round((double)ViewBag.DaysWorked / 30 * 100, 1)%</h3>
+                            <p><strong>Work Percentage</strong></p>
+                            <small class="text-muted">of 30 days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (ViewBag.HasPayroll)
+            {
+                var payroll = ViewBag.Payroll as _2025Grp005.Models.PayrollHistoryViewModel;
+                
+                <!-- Payroll Status -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-money"></i> Payroll Status for @ViewBag.StartOfMonth.ToString("MMMM yyyy")
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <dl class="dl-horizontal">
+                                    <dt>Status:</dt>
+                                    <dd>
+                                        @if (payroll.Status == "Paid")
+                                        {
+                                            <span class="label label-success">@payroll.Status</span>
+                                        }
+                                        else if (payroll.Status == "Approved")
+                                        {
+                                            <span class="label label-warning">@payroll.Status</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="label label-default">@payroll.Status</span>
+                                        }
+                                    </dd>
+                                    
+                                    <dt>Days Worked:</dt>
+                                    <dd><strong>@payroll.DaysWorked</strong> out of 30 days</dd>
+                                    
+                                    <dt>Base Salary:</dt>
+                                    <dd>R @payroll.BaseSalary.ToString("N2")</dd>
+                                    
+                                    @if (payroll.BonusAmount > 0)
+                                    {
+                                        <dt>Bonus:</dt>
+                                        <dd class="text-success">+R @payroll.BonusAmount.ToString("N2")</dd>
+                                    }
+                                    
+                                    @if (payroll.DeductionAmount > 0)
+                                    {
+                                        <dt>Deductions:</dt>
+                                        <dd class="text-danger">-R @payroll.DeductionAmount.ToString("N2")</dd>
+                                    }
+                                    
+                                    <dt>Net Salary:</dt>
+                                    <dd><strong class="text-primary">R @payroll.NetSalary.ToString("N2")</strong></dd>
+                                    
+                                    <dt>Created:</dt>
+                                    <dd>@payroll.CreatedDate.ToString("dd MMM yyyy HH:mm") by @payroll.CreatedByName</dd>
+                                    
+                                    @if (payroll.ApprovedDate.HasValue)
+                                    {
+                                        <dt>Approved:</dt>
+                                        <dd>@payroll.ApprovedDate.Value.ToString("dd MMM yyyy HH:mm") by @payroll.ApprovedByName</dd>
+                                    }
+                                    
+                                    @if (payroll.PaidDate.HasValue)
+                                    {
+                                        <dt>Paid:</dt>
+                                        <dd>@payroll.PaidDate.Value.ToString("dd MMM yyyy")</dd>
+                                        
+                                        if (!string.IsNullOrEmpty(payroll.PaymentReference))
+                                        {
+                                            <dt>Reference:</dt>
+                                            <dd>@payroll.PaymentReference</dd>
+                                        }
+                                    }
+                                </dl>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-info">
+                                    <h4><i class="fa fa-info-circle"></i> Payment Status</h4>
+                                    @if (payroll.Status == "Paid")
+                                    {
+                                        <p><strong>Payment Complete!</strong></p>
+                                        <p>Your salary has been processed and paid.</p>
+                                    }
+                                    else if (payroll.Status == "Approved")
+                                    {
+                                        <p><strong>Approved for Payment</strong></p>
+                                        <p>Your payroll has been approved and is ready for payment.</p>
+                                    }
+                                    else
+                                    {
+                                        <p><strong>Under Review</strong></p>
+                                        <p>Your payroll is being reviewed by management.</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- No Payroll Yet -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-clock-o"></i> Payroll Status for @ViewBag.StartOfMonth.ToString("MMMM yyyy")
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="text-center">
+                            <i class="fa fa-clock-o fa-3x text-muted"></i>
+                            <h4>No Payroll Processed Yet</h4>
+                            <p class="text-muted">@ViewBag.Message</p>
+                            
+                            <div class="alert alert-info">
+                                <h5><i class="fa fa-info-circle"></i> What happens next?</h5>
+                                <ul class="text-left">
+                                    <li>Payrolls are typically processed at the end of each month</li>
+                                    <li>Your salary is calculated based on your actual days worked</li>
+                                    <li>Any bonuses or deductions will be applied</li>
+                                    <li>You'll be notified once your payroll is processed</li>
+                                </ul>
+                            </div>
+                            
+                            <p><strong>Current Month Summary:</strong></p>
+                            <ul class="list-inline">
+                                <li><strong>Days Worked:</strong> @ViewBag.DaysWorked</li>
+                                <li><strong>Total Hours:</strong> @ViewBag.TotalHours.ToString("0.0")</li>
+                                <li><strong>Work Percentage:</strong> @Math.Round((double)ViewBag.DaysWorked / 30 * 100, 1)%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Quick Actions -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-cogs"></i> Quick Actions
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <a href="@Url.Action("MyPayrollHistory", "Driver")" class="btn btn-primary btn-block">
+                                <i class="fa fa-history"></i> View All Payroll History
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("TimeRecords", "Driver")" class="btn btn-info btn-block">
+                                <i class="fa fa-clock-o"></i> View Time Records
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("Index", "Driver")" class="btn btn-default btn-block">
+                                <i class="fa fa-home"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
