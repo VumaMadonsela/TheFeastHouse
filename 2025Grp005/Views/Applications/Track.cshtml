@@ -13,6 +13,7 @@
         "Video Requested" => 60,
         "Video Uploaded" => 80,
         "Interview Scheduled" => 90,
+        "Interview Completed" => 100, // Added this line
         "Accepted" => 100,
         "Rejected" => 100,
         _ => 10
@@ -72,8 +73,12 @@
             }
             else if (currentStatus == "Interview Scheduled" && !string.IsNullOrEmpty(Model.InterviewLink))
             {
-                <a href="@Model.InterviewLink" target="_blank"
-                   class="btn btn-info btn-lg">🗓 Join Interview</a>
+                <a href="@Model.InterviewLink"
+                   class="btn btn-success w-100"
+                   target="_blank"
+                   onclick="markInterviewComplete(@Model.Id)">
+                    🎥 Join Interview
+                </a>
             }
             else if (currentStatus == "Accepted")
             {
@@ -94,3 +99,23 @@
         <a href="@Url.Action("Vacancies", "Home")" class="btn btn-secondary">← Back to Vacancies</a>
     </div>
 </div>
+<script>
+    function markInterviewComplete(applicationId) {
+        fetch('/Applications/MarkInterviewComplete?id=' + applicationId, {
+            method: 'POST'
+        })
+        .then(response => {
+            if (response.ok) {
+                // Optional: Update the progress bar visually
+                const progressBar = document.getElementById('progressBar');
+                if (progressBar) {
+                    progressBar.style.width = '100%';
+                    progressBar.textContent = '100% - Interview Completed 🎯';
+                    progressBar.classList.remove('bg-warning');
+                    progressBar.classList.add('bg-success');
+                }
+            }
+        })
+        .catch(err => console.error('Error updating interview progress:', err));
+    }
+</script>

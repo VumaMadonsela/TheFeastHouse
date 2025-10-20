@@ -119,36 +119,22 @@
                         <td>
                             @if (!string.IsNullOrEmpty(app.VideoFile))
                             {
-                                <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#videoModal@app.Id">
-                                    🎥 Watch
-                                </button>
-
-                                <div class="modal fade" id="videoModal@app.Id" tabindex="-1" aria-labelledby="videoModalLabel@app.Id" aria-hidden="true">
-                                    <div class="modal-dialog modal-lg modal-dialog-centered">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title">Candidate Video - @app.FullName</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body text-center">
-                                                <video width="100%" controls>
-                                                    <source src="@Url.Content("~/Uploads/Videos/" + app.VideoFile)" type="video/mp4">
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <a href="@Url.Content("~/Uploads/Videos/" + app.VideoFile)"
+                                   download
+                                   class="btn btn-sm btn-outline-dark">
+                                    🎥 Download Video
+                                </a>
                             }
                             else if (app.Status == "Video Requested")
                             {
-                                <span class="text-warning">Awaiting Upload</span>
+                                <span class="text-warning fw-bold">Awaiting Upload</span>
                             }
                             else
                             {
                                 <span class="text-muted">No Video</span>
                             }
                         </td>
+
 
 
                         <!-- Actions -->

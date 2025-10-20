@@ -630,6 +630,19 @@ namespace _2025Grp005.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpPost]
+        [Authorize]
+        public ActionResult MarkInterviewComplete(int id)
+        {
+            var app = db.JobApplications.Find(id);
+            if (app == null) return HttpNotFound();
+
+            app.Status = "Interview Completed";
+            db.Entry(app).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return new HttpStatusCodeResult(HttpStatusCode.OK);
+        }
 
 
 
